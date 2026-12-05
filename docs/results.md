@@ -32,7 +32,9 @@ Proof: [quadratic distribution theorem](../research/quadratic-bets/quadratic_bet
 - An arithmetic norm-form expression for the exact common-tail endpoint.
 - For $b=\sqrt2$, the endpoint
 
-  $$\delta_*^3=\frac{27(27\sqrt2-38)}{56}.$$
+  ```math
+  \delta_*^3=\frac{27(27\sqrt2-38)}{56}.
+  ```
 
 - An exact field-arithmetic certificate distinguishing two phase CDFs at $z=47/100$; the corresponding set of deck sizes has no natural density, while its logarithmic density exists.
 
@@ -48,14 +50,18 @@ Proofs: [value, correction, and saturation](../research/newman/newman_extension_
 - For every integer cap $b\ge2$, the periodic correction is nonpositive, vanishes exactly in residues $0,1$ modulo the source's period, and is invariant under $n\mapsto1-n$ modulo that period.
 - Exact finite-deck bet-saturation cutoff and the asymptotic least sufficient cap
 
-  $$b_{\mathrm{sat}}(n)\sim\sqrt{\frac3{\pi^2-9}}\sqrt n.$$
+  ```math
+  b_{\mathrm{sat}}(n)\sim\sqrt{\frac3{\pi^2-9}}\sqrt n.
+  ```
 
 - Strict approach to the continuous integer-bet limit with error $\Theta(n^{-3/2})$ for the unlimited-cap finite game.
 - Complete classification of Player 2's separate pure optimality for all integer caps $b\ge2$, including the exceptional pairs $(b,n)=(2,5),(3,9),(4,14)$ and the two-card game.
 
 For example, when $b=2$, Player 2 has a pure optimal strategy exactly for
 
-$$n\in\{2,5\}\quad\text{or}\quad n\bmod41\in\{0,1,7,14,21,28,35\}.$$
+```math
+n\in\{2,5\}\quad\text{or}\quad n\bmod41\in\{0,1,7,14,21,28,35\}.
+```
 
 The notes contain the proofs and finite reductions. Two standard-library checkers independently compare the formulas with the source objective and reproduce exact certificates. Player 1's separate pure-optimality classification remains open here.
 
@@ -63,7 +69,9 @@ The notes contain the proofs and finite reductions. Two standard-library checker
 
 For the Farlie–Gumbel–Morgenstern density $1+\theta(1-2x)(1-2y)$ with $0<\theta\le1$ and $b>0$, the source's parameter $\mu$ is strictly negative. The proof establishes the stronger endpoint inequality
 
-$$b(1-m_2)>(b+2)m_1.$$
+```math
+b(1-m_2)>(b+2)m_1.
+```
 
 The calling probability on the middle interval is consequently strictly above $1/(b+1)$, with its unique maximum at $1/2$. See [the sign proof](../research/dependent-hands/fgm_positive_sign_proof.md).
 

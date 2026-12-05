@@ -29,51 +29,51 @@ Source-code snapshot examined: https://github.com/jaakkokulhia/game-theory-pack/
 
 Write V(n,b) for the finite Newman game's value, with n distinct cards dealt without replacement, ante one, allowed opening bets 1,...,b, and no raises. Set
 
-$$
+```math
 T_s=(s+1)(s+2)/2,\qquad
 u_b=\left(1+\sum_{s=1}^bT_s^{-2}\right)^{-1},\qquad
 a_b=1-u_b.
-$$
+```
 
 The key representation is
 
-$$
+```math
 n(n-1)V(n,b)=\min_x\left[\phi(n-1/2-x)+\sum_{s=1}^b\phi(x/T_s)\right],
 \qquad
-\phi(z)=z^2-\operatorname{dist}(z,\mathbb Z)^2.
-$$
+\phi(z)=z^2-\operatorname{dist}(z,\mathbb{Z})^2.
+```
 
 All minimizers lie within distance one of u_b(n-1/2); a minimizing breakpoint lies on the half-integer grid. Consequently four explicitly chosen half-integers suffice, independent of deck size or correction period. This is O(b) rational arithmetic operations, not a linear bit-complexity bound.
 
 For every b>=2, the correction
 
-$$
+```math
 \kappa_b(n)=n(n-1)[V(n,b)-a_b]
-$$
+```
 
 is nonpositive, vanishes exactly for n congruent to 0 or 1 modulo the paper's period L_b, and is symmetric under n -> 1-n modulo L_b. The notes give a general half-integer lattice inequality proving these statements.
 
 The exact saturation cutoff is
 
-$$
+```math
 h_b=(b+2)(b+3)/4,\qquad
 S_b=1+\lfloor h_b\rfloor+
 \left\lfloor\sum_{s=1}^b\frac{\lfloor h_b/T_s+1/2\rfloor}{T_s}\right\rfloor.
-$$
+```
 
 Then V(n,b)=V(n,infinity) exactly when n<=S_b. The least necessary cap satisfies
 
-$$
+```math
 b_{\rm sat}(n)\sim\sqrt{\frac3{\pi^2-9}}\sqrt n
 =1.8573757147\ldots\sqrt n.
-$$
+```
 
 The unlimited-cap value approaches the paper's continuous-integer-bet limit strictly from below, with
 
-$$
+```math
 0<V_\infty-V(n,\infty)=\Theta(n^{-3/2}),\qquad
 V_\infty=\frac{4\pi^2-39}{4\pi^2-36}.
-$$
+```
 
 These deductions are accompanied by proofs. Finite tests are supporting checks rather than their justification. None is claimed to have been accepted by a proof assistant or established as novel in all prior literature.
 

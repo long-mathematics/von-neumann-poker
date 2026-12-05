@@ -16,10 +16,10 @@ The proof gives an explicit fixed quadratic lattice, an elementary cost function
 
 All these laws share an exact lower tail C_b*z^(3/2) up to an explicitly determined positive endpoint. The same lower-tail frequencies converge along the full unweighted sequence despite failure of convergence for the whole distribution. For b=sqrt(2), the common-tail endpoint is
 
-$$
+```math
 \delta_* = \left(\frac{27(27\sqrt2-38)}{56}\right)^{1/3}
 =0.445807234082549\ldots.
-$$
+```
 
 The coefficient is C_b=2.026780773884129... in this example. The common tail contains approximately 60.329% of the mass. At the threshold 47/100, the set of deck sizes satisfying Y_n<=47/100 has no natural density, while its logarithmic density exists.
 

@@ -16,7 +16,7 @@ This runs three supplied exact checkers and compares their JSON with the retaine
 |---|---|
 | Newman extensions | 880 objective identities, 390 exact values, 275 arithmetic cases, 48 saturation-boundary cases |
 | Pure Player 2 | 25 finite-reduction levels, 165 rounding-witness comparisons, 401 independent objective/threshold comparisons, 44 canonical strategies |
-| Quadratic overlap | Exact field inequalities in $\mathbb Q(\sqrt2)$, two distinct local CDFs at $47/100$, and common-tail constants |
+| Quadratic overlap | Exact field inequalities in $\mathbb{Q}(\sqrt2)$, two distinct local CDFs at $47/100$, and common-tail constants |
 
 The same command independently verifies both retained raise witnesses by evaluating every ordered deal and every per-hand plan with `fractions.Fraction`. This part does not use the MILP or a solver. A report is written to `build/exact_verification.json`.
 

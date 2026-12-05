@@ -845,5 +845,10 @@
   },
   "figure_regeneration": "PNG pixel-identical to retained figure; optional output directory tested.",
   "python_version": "3.12.16",
-  "scope": "Research proofs and exact finite certificates; not proof-assistant formalization or external peer review."
+  "scope": "Research proofs and exact finite certificates; not proof-assistant formalization or external peer review.",
+  "markdown_math_review": {
+    "display_equations_compared_with_original_packages": 401,
+    "comparison": "Equal modulo documented proxy notation and one-letter math-font bracing",
+    "presentation": "GitHub math fences preserve norm bars, set delimiters, and multiline formulas; explicit inline delimiters avoid Markdown escaping."
+  }
 }

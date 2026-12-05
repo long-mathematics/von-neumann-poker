@@ -6,26 +6,26 @@ These notes concern extensions of Kulhia and Kuikanmäki, *Solutions to Twenty-E
 
 Set
 
-$$
+```math
 p_1(x)=1-2x,\qquad p_2(x)=6x^2-6x+1,
-$$
+```
 
 and consider
 
-$$
+```math
 h_{\theta,\eta}(x,y)=1+\theta p_1(x)p_1(y)+\eta p_2(x)p_2(y),
 \qquad 0\le x,y\le1.
-$$
+```
 
 Both polynomials have zero integral and absolute value at most one. Thus
 $|\theta|+|\eta|\le1$ is a sufficient positivity condition, and strict inequality gives a density bounded away from zero. Both marginal distributions are uniform.
 
 Orthogonality gives
 
-$$
+```math
 \operatorname{Cov}(X,Y)=\frac{\theta}{36},\qquad
 \operatorname{Corr}(X,Y)=\frac{\theta}{3},
-$$
+```
 
 independently of $\eta$. Varying $\eta$ therefore changes the dependence structure while preserving Pearson correlation. The line $\eta=0$ is the paper's FGM family. A useful next target is a certified classification of equilibrium interval patterns in this larger family, beginning with fixed bet $b=2$.
 
@@ -33,37 +33,37 @@ independently of $\eta$. Varying $\eta$ therefore changes the dependence structu
 
 Divide the unit interval into $N$ equal cells, indexed by $i=0,\ldots,N-1$. Let $f_{ki}$ be the cell average of basis function $f_k$, with $f_0=1$, $\lambda_0=1$. The exact cell probability is
 
-$$
+```math
 q_{ij}=\frac1{N^2}\sum_{k=0}^r\lambda_k f_{ki}f_{kj}.
-$$
+```
 
 For the proposed family, $(f_1,f_2)=(p_1,p_2)$ and $(\lambda_1,\lambda_2)=(\theta,\eta)$. Polynomial antiderivatives compute the cell averages exactly for rational parameters and grid endpoints.
 
 Let $\gamma_i\in[0,1]$ be the second player's calling probability. Introduce
 
-$$
+```math
 P_{k,i}=\frac1N\sum_{j<i}f_{kj}\gamma_j,\qquad S_k=P_{k,N},
-$$
+```
 
 with sparse recurrences
 
-$$
+```math
 P_{k,0}=0,\qquad P_{k,i+1}=P_{k,i}+\frac{f_{ki}}N\gamma_i.
-$$
+```
 
 The first player's conditional gain from betting rather than checking at cell $i$ is
 
-$$
+```math
 \Delta_i=a_i+\sum_{k=0}^r\lambda_k f_{ki}
 \left(2(b+1)P_{k,i}-(b+2)S_k+\frac{b+1}{N}f_{ki}\gamma_i\right),
-$$
+```
 
 where the precomputed constant is
 
-$$
+```math
 a_i=\sum_{k=0}^r\lambda_k f_{ki}
 \left(\frac{f_{ki}}N+\frac2N\sum_{j>i}f_{kj}\right).
-$$
+```
 
 The minimax LP minimizes $N^{-1}\sum_i t_i$, subject to
 $t_i\ge0$, $t_i\ge\Delta_i$, the probability bounds, and the prefix recurrences. Symmetry makes the always-check expected payoff zero. In this symmetric family, the discrete model with zero tie payoff also gives exactly the payoff of continuum strategies that are constant on these cells: the antisymmetric showdown term integrates to zero within each diagonal cell.
@@ -101,10 +101,10 @@ This certifies performance against all measurable continuum deviations, rather t
 
 A useful local analytic observation is available for a rank-one kernel $1+\eta f(x)f(y)$. On a common interval where both players are indifferent, differentiating their cumulative-moment equations yields profiles
 
-$$
+```math
 \beta(x)=\frac{\eta A f'(x)}{2(b+1)(1+\eta f(x)^2)^{3/2}},\qquad
 \gamma(x)=\frac1{b+1}-\frac{\eta B f'(x)}{2(b+1)(1+\eta f(x)^2)^{3/2}},
-$$
+```
 
 for constants $A,B$. Endpoint conditions and the outside strategy regions determine these constants. This generalizes the shape of the FGM mixing formulas, but is only a local indifference identity. It does not prove that the candidate probabilities lie in $[0,1]$, that endpoints exist, or that the strategy is globally optimal. Several basis functions lead to a low-dimensional linear ODE for the cumulative moments.
 
@@ -114,9 +114,9 @@ A direct construction from the paper's positive-FGM theorem gives uniform margin
 
 Partition the unit interval into $L=[0,1/4]$, $M=[1/4,3/4]$, $H=[3/4,1]$. Put probability $1/4$ on each of $L\times H$ and $H\times L$, using independent uniform coordinates within those rectangles. Put probability $1/2$ on $M\times M$, with a rescaled FGM density of positive parameter one. The marginals are uniform, and
 
-$$
+```math
 \operatorname{Cov}(X,Y)=-\frac9{128}+\frac1{288}=-\frac{77}{1152}.
-$$
+```
 
 Own interval membership reveals the opponent's interval. Consequently $M\times M$ is a common-knowledge subgame identical, after rescaling, to the paper's positive-FGM game. Both players must randomize there, so a global pure optimum is impossible. This concerns ordinary correlation, not stronger order-theoretic definitions of negative dependence. No novelty claim is made for this construction.
 

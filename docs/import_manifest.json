@@ -20,42 +20,42 @@
       "path": "papers/diophantine-distributions/audits/audit_growth.md",
       "source_package": "poker_finished/audit_growth.md",
       "original_sha256": "6f398ae9538c1b442a9252e5f7c4b844de88e8ad3efa0ec9a22089752fa237bf",
-      "public_sha256": "c3b414530561f173061e2ea54db73156120d7f29c2defcce9ec624e83651da98",
+      "public_sha256": "ff752bdab7152b61b211447d0b1a884400de17a3b96e0bbe7e070cb530bbf3f4",
       "changed_for_publication": true
     },
     {
       "path": "papers/diophantine-distributions/audits/audit_escape_source.md",
       "source_package": "poker_finished/audit_escape_source.md",
       "original_sha256": "5459ddc4ccf68e0015fb9ceb077e89b1f461ef5937d925de001a5340d10237e7",
-      "public_sha256": "5459ddc4ccf68e0015fb9ceb077e89b1f461ef5937d925de001a5340d10237e7",
-      "changed_for_publication": false
+      "public_sha256": "5b614312b3dc350abf58113378cbe15da1c5a8e7a9e3177af474e35f84c092cb",
+      "changed_for_publication": true
     },
     {
       "path": "papers/diophantine-distributions/audits/audit_bounded_distribution.md",
       "source_package": "poker_finished/audit_bounded_distribution.md",
       "original_sha256": "8229237a6639b9d1fc30c332a6ffdd8ca70141ee970bbfc10f5640a01c7b5ff0",
-      "public_sha256": "ed15ffbbdde894b48c0f272f9fa165cd263b82406edd39a7e5188c2442c63bb6",
+      "public_sha256": "de1f24c6786338da7e7864df79d17646eda6e00b8ede40f83b75c57ca6e93756",
       "changed_for_publication": true
     },
     {
       "path": "research/quadratic-bets/README.md",
       "source_package": "restored_poker/quadratic_bet_distribution/README.md",
       "original_sha256": "9c3c48b79661c406224cd31195c284ae75b22e8a69de60cffd1cfbf06d35394a",
-      "public_sha256": "8a8180dc20bb709c42a4919811dd5a1d0dac563f0ce58ff820b3262b378a0e05",
+      "public_sha256": "3980210f3da772ad301e0dce588618b5171bb2fe06cbc6c15cbb8b83fbbbe93a",
       "changed_for_publication": true
     },
     {
       "path": "research/quadratic-bets/numerical_and_overlap_notes.md",
       "source_package": "restored_poker/quadratic_bet_distribution/numerical_and_overlap_notes.md",
       "original_sha256": "985ec2ca56b281dbd9732166d5be00ea1c189a5356b74771c44f04c21a0e2114",
-      "public_sha256": "0d86547ae709e367ecdfcf67ea0b77d50a5b7ecb57341756954b6502c8ed289d",
+      "public_sha256": "da7217d82183912ab889d778a4db1be815356555a9585cf1acbb23200cb9d6b6",
       "changed_for_publication": true
     },
     {
       "path": "research/quadratic-bets/phase_nonconstancy_proof.md",
       "source_package": "restored_poker/quadratic_bet_distribution/phase_nonconstancy_proof.md",
       "original_sha256": "3268b897aa75e6d6b58284ab5745661a98c5ceaa1996a4db53578cc715c9fd89",
-      "public_sha256": "90205f67a51b768b2c42b1513b5c682557a4e178f79c92f25ea190383dbee8d3",
+      "public_sha256": "d8f8cedb31ec1a6ba2a702e51f51c9d870a28e276d2e43afe11a3c4adb0f53ed",
       "changed_for_publication": true
     },
     {
@@ -69,7 +69,7 @@
       "path": "research/quadratic-bets/quadratic_bet_distribution_theorem.md",
       "source_package": "restored_poker/quadratic_bet_distribution/quadratic_bet_distribution_theorem.md",
       "original_sha256": "b58b24c1771b43298cecacb46ca63ea8199060538efada05030d8a26e00a6c63",
-      "public_sha256": "01b65e3b8ab69f3786c3b51e0c07b9ca87f9a7a6a1ae986d4bfbd1573bce249f",
+      "public_sha256": "888cb378e6eead6fcd8ffcc761ff0db0ec5983ec51ee13f4ace02a433444c642",
       "changed_for_publication": true
     },
     {
@@ -118,14 +118,14 @@
       "path": "research/newman/newman_extension_notes.md",
       "source_package": "restored_poker/poker_further_conjectures/newman_extension_notes.md",
       "original_sha256": "d19ad73985fabe24a56470a93834fd9c19b4591a62c7a0c194c1cd27c481ce98",
-      "public_sha256": "5bcb2b8625ac2828aa2325a28f001ca7e9f6adf1bcf33eae4e0e50b12674405f",
+      "public_sha256": "4a87d5fb3ebd19427ae11a02c88540188e57040f4645233027721f23b831e5f2",
       "changed_for_publication": true
     },
     {
       "path": "research/newman/newman_pure_player2_notes.md",
       "source_package": "restored_poker/poker_further_conjectures/newman_pure_player2_notes.md",
       "original_sha256": "bdb0db83261ad7375d6f72591a98620fcfb63981b0e145eb1d8aa42c01de2af2",
-      "public_sha256": "f2a7739edb7bc5268960a0957c649f5b6a5efad78cd9f4fe1f37eddce5aee0ac",
+      "public_sha256": "109138ba3dcc293abdceddefd50c8d1a2e3103eab5a219c28c7ac6958dd95ca1",
       "changed_for_publication": true
     },
     {
@@ -160,7 +160,7 @@
       "path": "research/dependent-hands/dependent_hands_research_notes.md",
       "source_package": "restored_poker/additional/poker_optimization_research/dependent_hands_research_notes.md",
       "original_sha256": "7c6d6adabe077a7f21978cbed93d3bf116c1891c2b304b4130175b179114ac7f",
-      "public_sha256": "6954dc348ba0def90f58abbcdc409b4852ed9605187fae8f292a8ee610c2ae4a",
+      "public_sha256": "3bc50dadcb42d0f0b2dc92361aedc2718e48c2d02c837c42bfb3b13e86155275",
       "changed_for_publication": true
     },
     {
@@ -174,8 +174,8 @@
       "path": "research/dependent-hands/fgm_positive_sign_proof.md",
       "source_package": "restored_poker/poker_further_conjectures/fgm_positive_sign_proof.md",
       "original_sha256": "d74cb362f133d1bd5bcd8c169a26c144c7c5a8c4f16c63d65d455ccf260fbe71",
-      "public_sha256": "d74cb362f133d1bd5bcd8c169a26c144c7c5a8c4f16c63d65d455ccf260fbe71",
-      "changed_for_publication": false
+      "public_sha256": "5a9c9e9aef38ec3124c8dc8f25697ddc8738fe40293222b46cf900bda3cb6acf",
+      "changed_for_publication": true
     },
     {
       "path": "research/raises/raise_pure_search.py",
@@ -230,21 +230,21 @@
       "path": "research/history/irrational_growth_and_distribution_theorem.md",
       "source_package": "restored_poker/poker_further_conjectures/irrational_growth_and_distribution_theorem.md",
       "original_sha256": "424e1ba4f8b4e5d976c71b1f4790693d179aa25b6dd32fc1c46744bd3d929cc3",
-      "public_sha256": "dde057e7610b4b79c916b2fb2ed36a853a9a5f86991e5ff60b86541d82dc76d7",
+      "public_sha256": "f0e8dada086d37015b73078c1c1739d0782be0d708f8f125502d9429b56041a6",
       "changed_for_publication": true
     },
     {
       "path": "research/history/further_conjectures_overview.md",
       "source_package": "restored_poker/poker_further_conjectures/README.md",
       "original_sha256": "2e038e2388809d95d51c7371f7741215d883eb23b7a5a7f2028082078dfb4426",
-      "public_sha256": "3712143fb4819d8670d2f80ae79b30c5b44ce5628f7583e64a589641270ba65b",
+      "public_sha256": "6334e008831214a6a7301809236143511b8348d387016f24303cebbe97bac176",
       "changed_for_publication": true
     },
     {
       "path": "research/history/optimization_research_overview.md",
       "source_package": "restored_poker/additional/poker_optimization_research/README.md",
       "original_sha256": "a1bd735b1b1ed53eed3653aaa119777a89249064613f2e025587011ab1bc1921",
-      "public_sha256": "4d1df5de3cafa4257b0bdd7c6784b8b1ba7d51f0411f72351d66f4e2e57a7904",
+      "public_sha256": "e5966cc9a0841ed8743010b998889d67183b22491f09086a423aa61cc7271db2",
       "changed_for_publication": true
     }
   ]

@@ -10,7 +10,7 @@ Three independent review passes checked:
 2. Convergent-block feasibility and uniformity, the determinant obstruction, phase counting including rational slopes and shrinking intervals, exact growth, endpoint power bounds, and the Liouville case.
 3. Both directions of the affine-lattice comparison, compact convergent bases, moving-basis Fourier estimates, the asymmetric difference-body formula, first overlap, nonconstancy, prefix averaging, and the common lower tail.
 
-The [audit reports](../papers/diophantine-distributions/audits/) are included. A final integration pass checked the complete standalone source and all theorem dependencies. The publication edit adds author metadata without altering the mathematical body. The paper was rebuilt and checked for unresolved references and layout problems.
+The [audit reports](../papers/diophantine-distributions/audits/) are included. A final integration pass checked the complete standalone source and all theorem dependencies. The publication edit adds author metadata without altering the mathematical body. The paper was rebuilt and checked for unresolved references and layout problems. A live GitHub review prompted math-fence formatting so Markdown preserves norm bars, set delimiters, and multiline formulas; all 401 imported display equations were compared with the original packages after this presentation change.
 
 ## Companion research
 

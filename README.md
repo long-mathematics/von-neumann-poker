@@ -16,39 +16,39 @@ The starting point is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-E
 
 Fix a positive real bet $b$. In the distinct-card game without raises, let $V(n)$ be the mixed-strategy value and $V_1(n)$ the first player's best guaranteed value when that player must use a pure strategy. Define
 
-$$
+```math
 W_1(n)=n(n-1)(V(n)-V_1(n)),\qquad
 Y_n=\frac{W_1(n)}{n^{2/3}},\qquad
 P_N=\frac1{N-1}\sum_{n=2}^{N}\delta_{Y_n}.
-$$
+```
 
 **Ordinary empirical distributions converge exactly for rational bets:**
 
-$$
+```math
 P_N\Longrightarrow\text{a probability law on }[0,\infty)
-\quad\Longleftrightarrow\quad b\in\mathbb Q.
-$$
+\quad\Longleftrightarrow\quad b\in\mathbb{Q}.
+```
 
 The rational limit is $\delta_0$. For bounded-type irrational bets, the laws have a common compact support and distinct subsequential limits, all described by an explicit lattice formula. For unbounded type, entire prefix laws escape every bounded interval along suitable continued-fraction scales.
 
 **For every irrational bet,** $W_1(n)=o(n)$ and
 
-$$
+```math
 \limsup_{n\to\infty}\frac{\log(1+W_1(n))}{\log n}
 =\frac{2(\mu(b)-1)}{2\mu(b)-1},
 \qquad
 \liminf_{n\to\infty}\frac{\log(1+W_1(n))}{\log n}=0,
-$$
+```
 
 where $\mu(b)$ is the irrationality exponent and the fraction is interpreted as $1$ when $\mu(b)=\infty$.
 
 Put $\alpha=b/(b+2)$ and let $q_k$ be its convergent denominators. For $2/3\le\gamma<1$, with $a=\gamma/[2(1-\gamma)]$,
 
-$$
+```math
 W_1(n)=O(n^\gamma)
 \iff q_{k+1}=O(q_k^a)
 \iff \inf_{q\ge1}q^a\|q\alpha\|>0.
-$$
+```
 
 In particular, the bound $O(n^{2/3})$ holds exactly for bounded partial quotients. No irrational bet admits a smaller uniform power. The main paper also proves a quantitative escape estimate and an exact common $z^{3/2}$ lower tail for bounded-type bets.
 

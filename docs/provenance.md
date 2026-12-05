@@ -37,7 +37,7 @@ The public manuscript adds Christopher D. Long's author metadata to the audited 
 798206061f59915e96014b6f18294b104a2da0c6e5f3c20cbb39d158a663e93d
 ```
 
-Other publication edits standardize Markdown math, companion links, and true-loss/proxy notation; remove conversational hardware wording; label superseded overviews; and allow the plot to write into a separate output directory. The retained mathematical checkers, historical numerical data, and MILP implementation preserve their original algorithms.
+Display mathematics uses GitHub math fences to preserve double norm bars, set delimiters, and multiline formulas. Inline formulas use explicit delimiter macros where Markdown would consume backslashes. Other publication edits standardize Markdown math, companion links, and true-loss/proxy notation; remove conversational hardware wording; label superseded overviews; and allow the plot to write into a separate output directory. The retained mathematical checkers, historical numerical data, and MILP implementation preserve their original algorithms.
 
 The quadratic material remains an active supplement. General nonconvergence is consolidated in the main paper, while the quadratic unit description, logarithmic law, optimal common-tail endpoint, and explicit certificate retain additional content.
 
