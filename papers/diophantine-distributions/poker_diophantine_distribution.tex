@@ -1,0 +1,1149 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{25,58,104}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Diophantine growth and empirical distributions of pure-strategy loss in finite poker},pdfauthor={Christopher D. Long}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\lcm}{lcm}
+\allowdisplaybreaks[1]
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\setlength{\emergencystretch}{2em}
+\title{Diophantine growth and empirical distributions\\of pure-strategy loss in finite poker}
+\author{Christopher D. Long}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the finite von Neumann poker game with a fixed real bet \(b>0\), let
+\(W_1(n)\) be the first player's loss from being restricted to a pure
+strategy, summed over the ordered deals of an \(n\)-card deck.
+Starting from the exact finite-game formulas of Kulhia and Kuikanm\"aki,
+we prove that the ordinary empirical laws of \(W_1(n)/n^{2/3}\) converge
+to a probability measure if and only if \(b\) is rational.
+For irrational bets of bounded continued-fraction type, the laws remain
+in a common compact interval but have distinct subsequential limits,
+described by a compact family of affine-lattice distributions.
+For unbounded type, entire prefix laws escape to infinity along specified
+convergent scales, with a quantitative bound.
+We also prove \(W_1(n)=o(n)\) for every irrational bet and determine its
+exact upper growth exponent:
+\[
+\limsup_{n\to\infty}\frac{\log(1+W_1(n))}{\log n}
+=\frac{2(\mu(b)-1)}{2\mu(b)-1},
+\]
+with value \(1\) for \(\mu(b)=\infty\).
+An exact criterion characterizes every uniform sublinear power bound.
+The proofs are analytic and use no numerical optimization hypothesis.
+\end{abstract}
+
+\section{Model and main results}
+
+There are \(n\ge2\) distinct cards, ordered from lowest to highest, and
+two cards are dealt uniformly without replacement. Each player antes one.
+The first player either checks, leading to a showdown, or bets a fixed
+amount \(b>0\). The second player then folds or calls. The first player's
+net payoff is \(1\) after a fold and \(\pm(1+b)\) after a called bet;
+a checked showdown gives \(\pm1\).
+
+Let \(V(n)\) be the value with both players unrestricted and \(V_1(n)\)
+the first player's best guaranteed value when his strategy must be pure.
+Only the first player is restricted in the definition of \(V_1\).
+Following \cite{KK}, define
+\begin{equation}\label{eq:definitions}
+ W(n)=W_1(n)=n(n-1)(V(n)-V_1(n)),\qquad
+ Y_n=\frac{W(n)}{n^{2/3}},\qquad
+ P_N=\frac1{N-1}\sum_{n=2}^{N}\delta_{Y_n}.
+\end{equation}
+Here \(\delta_x\) is the unit point mass at \(x\).
+Throughout, put
+\begin{equation}\label{eq:parameters}
+ \alpha=\frac b{b+2},\qquad
+ D=(b+1)(b+4),\qquad
+ \kappa=\frac D{b+2}.
+\end{equation}
+For a real \(x\), \(\|x\|=\dist(x,\Z)\), and
+\(x_+=\max(x,0)\), \(x_-=\max(-x,0)\).
+Constants in \(O_b\) or \(\ll_b\) may depend on the fixed bet \(b\),
+but never on the deck size or the convergent index.
+
+For an irrational real number \(x\), its irrationality exponent is
+\[
+ \mu(x)=\sup\left\{\eta:
+   \left|x-\frac pq\right|<q^{-\eta}
+   \text{ for infinitely many reduced fractions }p/q,\ q>0
+ \right\}.
+\]
+When \(b\) is irrational, let \(p_k/q_k\) denote the convergents of
+\(\alpha\), with positive denominators.
+
+\begin{theorem}[Exact growth and uniform power bounds]\label{thm:growth}
+Let \(b>0\) be irrational.
+\begin{enumerate}[label=(\alph*)]
+\item One has \(W(n)=o_b(n)\), and
+\begin{equation}\label{eq:main_exponent}
+ \begin{aligned}
+ \limsup_{n\to\infty}\frac{\log(1+W(n))}{\log n}
+ &=\frac{2(\mu(b)-1)}{2\mu(b)-1},\\
+ \liminf_{n\to\infty}\frac{\log(1+W(n))}{\log n}&=0.
+ \end{aligned}
+\end{equation}
+The fraction on the right is interpreted as \(1\) when \(\mu(b)=\infty\).
+\item For every \(2/3\le\gamma<1\), with
+\(a=\gamma/[2(1-\gamma)]\), the following are equivalent:
+\begin{equation}\label{eq:main_power}
+ \begin{aligned}
+ W(n)=O(n^\gamma)
+ &\quad\Longleftrightarrow\quad q_{k+1}=O(q_k^a)\\
+ &\quad\Longleftrightarrow\quad
+ \inf_{q\ge1}q^a\|q\alpha\|>0.
+ \end{aligned}
+\end{equation}
+\item No bound \(W(n)=O(n^\gamma)\) holds for an irrational bet when
+\(\gamma<2/3\). In particular,
+\begin{equation}\label{eq:badly_approximable_criterion}
+ W(n)=O_b(n^{2/3})
+ \quad\Longleftrightarrow\quad
+ \alpha\text{ has bounded continued-fraction partial quotients}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The equivalence \(\mu(\alpha)=\mu(b)\) is proved below, so the exponent
+can be expressed directly in terms of the bet. A logarithmic limsup
+exponent is different from a pointwise asymptotic: bounded-loss
+subsequences coexist with the large excursions used in the proof.
+
+\begin{theorem}[Ordinary distributional dichotomy]\label{thm:distribution}
+Fix \(b>0\). The probability measures \(P_N\) in
+\eqref{eq:definitions}, on \([0,\infty)\), converge weakly if and only
+if \(b\in\Q\). For rational \(b\), the limit is \(\delta_0\).
+
+For irrational \(b\), the failure of convergence has the following
+more precise form.
+\begin{enumerate}[label=(\alph*)]
+\item If \(\alpha\) has bounded partial quotients, all \(P_N\) have a
+common compact support, but their cluster set contains at least two
+distinct probability measures. The complete cluster set is given in
+Theorem~\ref{thm:cluster}.
+\item For every fixed \(M\ge0\), there is a constant \(C_{b,M}\) such that,
+for all sufficiently large \(k\),
+\begin{equation}\label{eq:main_escape}
+ P_{q_kq_{k+1}^{\,2}}([0,M])
+ \le C_{b,M}
+ \left[
+   \left(\frac{q_k}{q_{k+1}}\right)^{1/3}
+   +\frac1{q_{k+1}}
+ \right].
+\end{equation}
+Consequently, if the partial quotients are unbounded, then along every
+subsequence with \(q_{k+1}/q_k\to\infty\), the prefix laws at
+\(N_k=q_kq_{k+1}^2\) escape to infinity: \(P_{N_k}([0,M])\to0\)
+for every fixed \(M<\infty\).
+\end{enumerate}
+\end{theorem}
+
+These results answer the ordinary-counting distribution and
+unbounded-partial-quotient growth questions in \cite[Section 23.1]{KK}.
+The distribution theorem concerns weak convergence to a probability
+measure on the finite half-line. It does not assert pointwise
+divergence of \(Y_n\), nor a logarithmically weighted limit for every
+irrational bet.
+
+\section{Exact finite-game input}
+\label{sec:finite}
+
+Throughout, $\|x\|=\operatorname{dist}(x,\mathbb Z)$ and
+$x_+=\max\{x,0\}$. For a deck size $n\ge2$, put
+\[
+ c=n-\frac12,\qquad t_0=\frac c\kappa.
+\]
+For an integer pair $(p,t)$, write
+\[
+ \delta=\alpha t-p,\qquad \sigma=(b+2)\delta,
+ \qquad m=p+(b+2)t=\kappa t-\delta,
+ \qquad e=c-m=-\kappa(t-t_0)+\delta.
+\]
+Call the pair admissible if
+\begin{equation}
+ p,t\ge1,\qquad p+t\le n,\qquad -(b+2)\le\sigma\le b.
+ \label{eq:admissibility}
+\end{equation}
+Define
+\[
+ E(p,t)=p(2n-1-p)-(b+2)pt-(-\sigma)_+(n-p-t),
+ \qquad Q(p,t)=bc^2-DE(p,t),
+\]
+and let $Q_n$ be the minimum of $bc^2$ and the costs $Q(p,t)$ of
+all admissible pairs. The candidate $bc^2$ represents never betting.
+
+\begin{lemma}[Finite-game cost and localization]
+\label{lem:finite}
+Put
+\[
+ \Delta_b=\frac{bD}{4(b+2)^2}+\frac14,
+ \qquad \varpi_b=(b+2)\min\{b,1/2\}.
+\]
+Then $0\le W(n)\le Q_n/D$ for every $n\ge2$, and
+\begin{equation}
+ \frac{Q_n}{D}-\Delta_b\le W(n)\le\frac{Q_n}{D}
+ \qquad(n>2+b/2).
+ \label{eq:bounded_correction}
+\end{equation}
+For every admissible pair,
+\begin{align}
+ Q(p,t)&=be^2+(b+2)\sigma(c+e) &&(\sigma\ge0),\label{eq:positive_cost}\\
+ Q(p,t)&=be^2+bse+b(b+2)sc+\frac D2s-(b+1)s^2
+ &&(\sigma=-s\le0).\label{eq:negative_cost}
+\end{align}
+Moreover,
+\begin{align}
+ Q(p,t)&\ge\min\{bc^2/4,\,\varpi_b|\sigma|(c-1)\},\label{eq:cost_lower_sigma}\\
+ Q(p,t)&\ge\min\{bc^2/4,\,b((|e|-(b+2)/2)_+)^2\},\label{eq:cost_lower_e}\\
+ Q(p,t)&\le b\bigl(|e|+(b+2)/2\bigr)^2
+ +(b+1)(b+2)|\sigma|(c+|e|+1).\label{eq:cost_upper}
+\end{align}
+In particular, if $Q_n<bc^2/4$, every minimizing pair is admissible
+and satisfies
+\begin{equation}
+ |\delta|\le C_b\frac{Q_n}{n},\qquad
+ |e|\le C_b(1+\sqrt{Q_n}),\qquad
+ |t-t_0|\le C_b(1+\sqrt{Q_n}),
+ \label{eq:localization}
+\end{equation}
+where the constant depends only on $b$.
+\end{lemma}
+
+\begin{proof}
+The scalar minimization and the bounds through
+\eqref{eq:cost_upper} are Theorem~15 and Lemma~27 of \cite{KK};
+\eqref{eq:negative_cost} is the expanded form of its negative-$\sigma$
+identity. To obtain \eqref{eq:localization}, note that a cost below
+$bc^2/4$ excludes the no-bet candidate. The two lower bounds then
+imply
+\[
+ \varpi_b|\sigma|(c-1)\le Q_n,
+ \qquad
+ |e|\le\frac{b+2}{2}+\sqrt{Q_n/b}.
+\]
+Since $c-1=n-3/2\ge n/4$ for $n\ge2$, the first two localization
+estimates follow. Finally, $|\delta|\le1$ on the admissible strip and
+$t-t_0=(\delta-e)/\kappa$, proving the last estimate.
+\end{proof}
+
+\section{A uniform upper bound from convergent blocks}
+\label{sec:upper}
+
+Assume in this section that $b$, and therefore $\alpha$, is irrational.
+Let $p_k/q_k$ denote the continued-fraction convergents of $\alpha$.
+We use the standard estimates
+\begin{equation}
+ \frac1{q_k+q_{k+1}}
+ <|q_k\alpha-p_k|<\frac1{q_{k+1}},
+ \label{eq:cf_errors}
+\end{equation}
+as well as their best-approximation property; see \cite[Chapters~10--11]{HW}.
+Initial convergents with repeated denominator $1$ are immaterial to
+every asymptotic statement below.
+
+\begin{lemma}[Convergent-block bound]
+\label{lem:upper}
+There are constants $q_0(b)$ and $C_b>0$ such that, for every
+convergent denominator $q=q_k\ge q_0(b)$ and every $n\ge C_bq$,
+\begin{equation}
+ W(n)\le C_b\left(q^2+\frac nq\right).
+ \label{eq:convergent_upper}
+\end{equation}
+The constants are independent of $k$ and $n$. Consequently,
+$W(n)=o(n)$ for every irrational bet.
+\end{lemma}
+
+\begin{proof}
+In any block $t=a,a+1,\ldots,a+q-1$, the points $\alpha t$ modulo
+one lie within $1/q_{k+1}$ of the translated grid
+$a\alpha+jp_k/q$, $0\le j<q$. Indeed, the error at index $j$ is
+$j|\alpha-p_k/q|<1/q_{k+1}$. Since $p_k$ is coprime to $q$, this
+grid consists of $q$ equally spaced points. Some $t$ in the block
+therefore satisfies
+\begin{equation}
+ \|\alpha t\|\le\frac1{2q}+\frac1{q_{k+1}}
+ \le\frac3{2q}.
+ \label{eq:block_grid}
+\end{equation}
+Use the block ending at $\lfloor t_0\rfloor$, and let $p$ be the
+nearest integer to $\alpha t$. Then
+\[
+ t_0-q<t\le t_0,\qquad
+ |\delta|\le\frac3{2q},\qquad
+ |e|\le\kappa q+\frac12.
+\]
+We check all feasibility conditions explicitly. It suffices to take
+$q\ge\lceil2/\alpha\rceil$ and $n\ge4\kappa q$. Since
+$c\ge n/2$, we then have $t_0\ge2q$, hence $t\ge q\ge1$ and
+$p\ge1$. Also $|\delta|\le3\alpha/4$ ensures the strip in
+\eqref{eq:admissibility}. Finally,
+\[
+ p+t\le(1+\alpha)t_0+\frac12
+ =\frac{2c}{b+4}+\frac12<n.
+\]
+Substitution into \eqref{eq:cost_upper} gives
+$Q(p,t)\ll_b q^2+n/q+1$. The constant term is absorbed by $q^2$,
+and $W(n)\le Q_n/D\le Q(p,t)/D$ proves
+\eqref{eq:convergent_upper}, after enlarging one common constant.
+
+Fix an arbitrarily large convergent denominator $q$ and let
+$n\to\infty$ in \eqref{eq:convergent_upper}. It follows that
+\[
+ \limsup_{n\to\infty}\frac{W(n)}n\le\frac{C_b}{q}.
+\]
+Letting $q\to\infty$ through the convergent denominators proves
+sublinearity.
+\end{proof}
+
+\section{A determinant obstruction and large excursions}
+\label{sec:excursions}
+
+\begin{lemma}[Determinant bound]
+\label{lem:determinant}
+Fix consecutive convergent denominators $q=q_k$, $q'=q_{k+1}$, and
+put $\delta_k=q\alpha-p_k$. For every $n$ with $Q_n<bc^2/4$,
+\begin{equation}
+ d_{k,n}:=\left\|\frac{\delta_kc}{\kappa}\right\|
+ \le C_b\left(\frac{qQ_n}{n}
+       +\frac{1+\sqrt{Q_n}}{q'}\right).
+ \label{eq:determinant_bound}
+\end{equation}
+The constant is independent of $k$ and $n$.
+\end{lemma}
+
+\begin{proof}
+For every integer pair $(p,t)$,
+\[
+ q(\alpha t-p)-\delta_k(t-t_0)
+ =p_kt-qp+\delta_kt_0.
+\]
+The first two terms on the right are integers, so
+\[
+ \|\delta_kt_0\|
+ \le q|\alpha t-p|+|\delta_k|\,|t-t_0|.
+\]
+Choose a minimizing pair and apply \eqref{eq:localization} and
+$|\delta_k|<1/q'$. This proves \eqref{eq:determinant_bound}.
+\end{proof}
+
+\begin{lemma}[Uniform counting of a slowly advancing phase]
+\label{lem:phase}
+Let $0<|s|<1/2$, let $I$ be an interval of $L\ge1$ consecutive
+integers, and let $J$ be an interval on $\mathbb R/\mathbb Z$.
+Uniformly in the initial phase $\theta$, the starting integer of
+$I$, and the endpoints of $J$,
+\begin{equation}
+ \#\{n\in I:sn+\theta\pmod1\in J\}
+ =|J|L+O\bigl(L|s|+|s|^{-1}+1\bigr),
+ \label{eq:phase_count}
+\end{equation}
+with an absolute implied constant. The same assertion holds for a
+union of a fixed bounded number of intervals, with a constant
+depending only on that number.
+\end{lemma}
+
+\begin{proof}
+Reflection reduces the assertion to $s>0$. Compare the sum with
+the integral of the periodic function
+$\mathbf1_J(st+\theta\pmod1)$ over the corresponding real interval
+of length $L$. A unit interval contributes to the sum--integral
+discrepancy only if the phase crosses an endpoint of $J$, including
+a crossing at an integer time. There are $O(Ls+1)$ such crossings.
+The integral over each complete rotation is $|J|/s$; the at most
+two incomplete end rotations have total error $O(s^{-1})$.
+This proves \eqref{eq:phase_count}. Adding estimates proves the
+finite-union version. In particular, the estimate remains uniform
+when the endpoints of $J$ vary or its length tends to zero.
+\end{proof}
+
+\begin{lemma}[Uniform excursion scale]
+\label{lem:excursions}
+Let
+\[
+ N_k=q_kq_{k+1}^{2}.
+\]
+There are constants $c_b,C_b>0$ such that, for all sufficiently
+large $k$,
+\begin{equation}
+ W(n)\le C_bq_{k+1}^{2}
+ \qquad(N_k\le n\le2N_k).
+ \label{eq:excursion_upper}
+\end{equation}
+There is a subset $G_k$ of the integers in $[N_k,2N_k]$ with
+\begin{equation}
+ |G_k|=\left(\frac12+o(1)\right)N_k,
+ \qquad
+ W(n)\ge c_bq_{k+1}^{2}\quad(n\in G_k),
+ \label{eq:excursion_lower}
+\end{equation}
+where $o(1)\to0$ as $k\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Abbreviate $q=q_k$, $q'=q_{k+1}$ and $N=qq'^2$.
+Lemma~\ref{lem:upper}, applied at denominator $q'$, gives
+\[
+ W(n)\ll_b q'^2+n/q'\le q'^2+2qq'\le3q'^2
+ \qquad(N\le n\le2N),
+\]
+after adjusting the implied constant. Its condition $n\ge C_bq'$
+holds for all sufficiently large $k$, since $N/q'=qq'\to\infty$.
+
+Define
+\[
+ G_k=\{n\in\mathbb Z:N\le n\le2N,\ d_{k,n}\ge1/4\}.
+\]
+If $Q_n<bc^2/4$ and $Q_n<\varepsilon q'^2$, then
+\eqref{eq:determinant_bound} gives
+\[
+ d_{k,n}\le C_b\bigl(\varepsilon+\sqrt\varepsilon+1/q'\bigr).
+\]
+Choose a fixed $\varepsilon>0$ so small that the first two terms
+on the right sum to less than $1/8$, and then take $k$ large enough
+that the last term is less than $1/8$. This contradicts
+$d_{k,n}\ge1/4$. The alternative $Q_n\ge bc^2/4$ also implies
+$Q_n\ge\varepsilon q'^2$ for all sufficiently large $k$, because
+$c\ge n/2$ and $N^2/q'^2=q^2q'^2\to\infty$.
+Thus $Q_n\ge\varepsilon q'^2$ on $G_k$. The fixed correction in
+\eqref{eq:bounded_correction} is absorbed by $q'^2$, proving the
+lower bound in \eqref{eq:excursion_lower}.
+
+It remains to count $G_k$. Its phase is
+\[
+ \frac{\delta_k}{\kappa}\left(n-\frac12\right),
+ \qquad \frac1{2\kappa q'}<\frac{|\delta_k|}{\kappa}
+                         <\frac1{\kappa q'},
+\]
+where we used $q\le q'$ and \eqref{eq:cf_errors}. The condition
+of distance at least $1/4$ is membership in a circle interval of
+length $1/2$. Lemma~\ref{lem:phase}, with $L=N+1$, gives relative
+error
+\[
+ O_b\left(\frac1{q'}+\frac{q'}N+\frac1N\right)=o(1).
+\]
+This proves the cardinality assertion.
+\end{proof}
+
+\begin{lemma}[An infinite bounded-loss subsequence]
+\label{lem:bounded_subsequence}
+For every irrational $b>0$, there are infinitely many $n$ such that
+$W(n)<b+3$.
+\end{lemma}
+
+\begin{proof}
+This is Theorem~16(d) of \cite{KK}; the short argument is included
+to make the later logarithmic liminf explicit. Take the infinitely
+many convergents with $\delta_k=q_k\alpha-p_k>0$, and use
+$(p,t)=(p_k,q_k)$. Put $m=p+(b+2)t=\kappa t-\delta_k$ and
+$n=\lceil m\rceil$. Then $|e|\le1/2$ and $c+e\le m+1$.
+For all sufficiently large such indices, the pair is admissible:
+the strip follows from $\delta_k\to0$, positivity is immediate,
+and $p+t=(2m-\sigma)/(b+4)<m\le n$.
+Also $q_{k+1}\ge q_k+1$, so
+\eqref{eq:positive_cost} gives
+\[
+ Q(p,t)
+ <\frac b4+\frac{(b+2)^2}{t+1}(\kappa t+1)
+ \le\frac b4+(b+2)D.
+\]
+Here $\kappa>1$ was used in the last step. Hence
+\[
+ W(n)\le\frac{Q(p,t)}D<b+2+\frac b{4D}<b+3.
+\]
+The constructed deck sizes tend to infinity.
+\end{proof}
+
+\section{The sharp Diophantine growth theorem}
+\label{sec:growth}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+Sublinearity was proved in Lemma~\ref{lem:upper}. First establish
+\eqref{eq:main_power}. Suppose $W(n)\le K n^\gamma$ for all
+large $n$. With $q=q_k$ and $q'=q_{k+1}$, choose any
+$n\in G_k$ from Lemma~\ref{lem:excursions}. Then
+\[
+ q'^2\ll_{b,K,\gamma}(qq'^2)^\gamma,
+ \qquad\text{hence}\qquad
+ q'\ll_{b,K,\gamma}q^{\gamma/[2(1-\gamma)]}=q^a.
+\]
+Conversely, assume $q_{k+1}\le Kq_k^a$ for all sufficiently large
+$k$. Given large $n$, choose the first convergent denominator $q'$
+above $n^{1-\gamma}$, and let $q$ be its predecessor. Then
+\[
+ n^{1-\gamma}<q'\le Kq^a\le K n^{a(1-\gamma)}
+ =K n^{\gamma/2}.
+\]
+Since $\gamma/2<1$, the hypothesis of Lemma~\ref{lem:upper}
+holds at denominator $q'$ for all large $n$. That lemma gives
+\[
+ W(n)\ll_b q'^2+n/q'\ll_{b,K,\gamma} n^\gamma.
+\]
+
+To prove the second equivalence in \eqref{eq:main_power}, a
+uniform lower bound $q^a\|q\alpha\|\ge c>0$, applied at $q=q_k$,
+and \eqref{eq:cf_errors} give $q_{k+1}<c^{-1}q_k^a$.
+Conversely, if $q_k\le q<q_{k+1}$, the best-approximation property
+of convergents gives
+\[
+ \|q\alpha\|\ge\|q_k\alpha\|
+ >\frac1{q_k+q_{k+1}}
+ \ge\frac1{(1+K)q_k^a},
+\]
+where $a\ge1$ is used in the last inequality. Multiplication by
+$q^a\ge q_k^a$ gives a uniform positive lower bound. The finitely
+many earlier denominators can be included because $\alpha$ is
+irrational. This completes \eqref{eq:main_power} and its
+endpoint \eqref{eq:badly_approximable_criterion}.
+
+For $\gamma<2/3$, Lemma~\ref{lem:excursions} gives infinitely
+many $n\in[N_k,2N_k]$ with
+\[
+ W(n)\gg_b q_{k+1}^2
+ \ge (q_kq_{k+1}^2)^{2/3}
+ \ge 2^{-2/3}n^{2/3},
+\]
+since $q_{k+1}\ge q_k$. This excludes $O(n^\gamma)$.
+
+It remains to identify the logarithmic upper exponent. Set
+\[
+ \omega=\limsup_{k\to\infty}
+          \frac{\log q_{k+1}}{\log q_k}\in[1,\infty].
+\]
+If $\omega<\infty$, choose any $\tau>\omega$. Eventually
+$q_{k+1}\le q_k^\tau$. For a large $n$, take the first
+convergent denominator $q'$ above $n^{1/(2\tau+1)}$.
+Its predecessor is at most this threshold, so
+\[
+ n^{1/(2\tau+1)}<q'\le n^{\tau/(2\tau+1)}.
+\]
+Lemma~\ref{lem:upper} yields
+\[
+ W(n)\ll_{b,\tau}n^{2\tau/(2\tau+1)}.
+\]
+Letting $\tau\downarrow\omega$ gives an upper logarithmic
+exponent at most $2\omega/(1+2\omega)$. If $\omega=\infty$,
+sublinearity gives the upper exponent $1$.
+
+For the reverse inequality, choose $n_k\in G_k$ along convergents
+approaching the defining limsup for $\omega$. Then
+\[
+ \frac{\log(1+W(n_k))}{\log n_k}
+ \ge
+ \frac{2\log q_{k+1}+O_b(1)}
+      {\log q_k+2\log q_{k+1}+O(1)}.
+\]
+This proves that the upper logarithmic exponent is exactly
+$2\omega/(1+2\omega)$, with value $1$ at $\omega=\infty$.
+
+The classical identity $\mu(\alpha)=1+\omega$ follows from
+\eqref{eq:cf_errors} after division by $q_k$ and Legendre's
+criterion: every reduced rational with error less than
+$1/(2q^2)$ is a convergent \cite[Chapter~10]{HW}. Thus
+convergents determine every approximation exponent above two,
+and already give exponent at least two.
+
+Finally $\mu(\alpha)=\mu(b)$. To check this directly, a reduced
+approximation $p/q\to b$ transforms to $p/(p+2q)\to\alpha$.
+Its reduction factor divides $2$, its denominator is comparable
+to $q$, and
+\[
+ \left|\frac b{b+2}-\frac p{p+2q}\right|
+ =\frac{2q}{(b+2)|p+2q|}\left|b-\frac pq\right|.
+\]
+The multiplicative factor is bounded above and below by positive
+constants for approximations sufficiently close to $b$.
+The inverse transformation $p/q\mapsto2p/(q-p)$ has the same
+properties near $\alpha\in(0,1)$. Denominator and error
+comparability preserve the supremal approximation exponent,
+proving equality. This establishes the limsup in
+\eqref{eq:main_exponent} in the stated form. The liminf is zero
+by Lemma~\ref{lem:bounded_subsequence} and $W(n)\ge0$.
+\end{proof}
+
+\begin{remark}
+The critical exponent and attainment of a uniform bound at that
+exponent are different assertions. For example, if $\mu(b)=2$
+but $\alpha$ has unbounded partial quotients, the logarithmic
+limsup is $2/3$ while $W(n)/n^{2/3}$ is unbounded.
+The upper bound \eqref{eq:convergent_upper} is not a pointwise
+two-sided estimate: the bounded subsequence in
+Lemma~\ref{lem:bounded_subsequence} persists for every irrational
+bet.
+\end{remark}
+
+
+\section{Quantitative escape for unbounded partial quotients}
+
+\begin{proposition}\label{prop:escape}
+For each fixed \(M\ge0\), inequality \eqref{eq:main_escape} holds for
+all sufficiently large convergent indices.
+\end{proposition}
+
+\begin{proof}
+Write \(q=q_k\), \(q'=q_{k+1}\), and
+\[
+ N=qq'^2,\qquad n_0=q^2q',\qquad r=q'/q.
+\]
+For large \(k\), one has \(q'\ge q\) and \(2\le n_0\le N\).
+If \(n_0\le n\le N\) and \(Y_n\le M\), Lemma~\ref{lem:finite} gives
+\[
+ Q_n\le D(Mn^{2/3}+\Delta_b).
+\]
+This is less than \(bc^2/4\), uniformly on the indicated interval for
+all sufficiently large \(k\), since \(n_0\to\infty\).
+The determinant estimate \eqref{eq:determinant_bound} therefore yields
+\begin{align*}
+ d_n
+ :=\left\|\frac{q\alpha-p_k}{\kappa}
+           \left(n-\tfrac12\right)\right\|
+ &\le C_{b,M}\left(
+       qn^{-1/3}+\frac qn+\frac{n^{1/3}}{q'}+\frac1{q'}
+     \right)\\
+ &\le C_{b,M}\left(r^{-1/3}+\frac1{q'}\right)
+ =:\varepsilon_k.
+\end{align*}
+The second inequality follows from
+\[
+ qn^{-1/3}\le r^{-1/3},\qquad
+ \frac{n^{1/3}}{q'}\le r^{-1/3},\qquad
+ \frac qn\le\frac1{qq'}.
+\]
+
+The phase slope has magnitude
+\[
+ s_k=\frac{|q\alpha-p_k|}{\kappa}\asymp_b\frac1{q'}.
+\]
+Lemma~\ref{lem:phase} applies uniformly to the circle interval
+\(\{x:\|x\|\le\varepsilon_k\}\), allowing a union of two intervals
+when written in \([0,1)\). Its circle length is at most
+\(\min(1,2\varepsilon_k)\). If \(\varepsilon_k\ge1/2\), the desired
+bound is already trivial after increasing the constant; otherwise
+the number of eligible \(n\) in \([n_0,N]\) is at most
+\[
+ 2\varepsilon_k N
+   +C_b\left(\frac N{q'}+q'+1\right).
+\]
+The earlier prefix has at most \(n_0\) integers. Dividing by \(N-1\),
+and using
+\[
+ \frac{n_0}{N}=r^{-1},\qquad
+ \frac{q'}N=\frac1{qq'},\qquad r^{-1}\le r^{-1/3},
+\]
+proves \eqref{eq:main_escape}.
+\end{proof}
+
+If the partial quotients are unbounded, the recurrence for the
+convergent denominators gives a subsequence with \(q'/q\to\infty\).
+Proposition~\ref{prop:escape} shows that every fixed bounded interval
+has mass tending to zero along the corresponding prefixes. Such a
+subsequence cannot converge to a probability measure on
+\([0,\infty)\). This proves the unbounded-type part of
+Theorem~\ref{thm:distribution}.
+
+\section{Lattice limits for badly approximable bets}
+\label{sec:lattice}
+
+Throughout this section, $\alpha$ is badly approximable. Thus there is a
+constant $c_\alpha>0$ such that
+\begin{equation}
+ |q(p-q\alpha)|\ge c_\alpha
+ \qquad(p,q\in\mathbb Z,\ q\ne0).
+ \label{eq:badly-approximable}
+\end{equation}
+Define the covolume-one lattice and the diagonal maps
+\[
+ L_\alpha=\{(t,\alpha t-p):p,t\in\mathbb Z\},\qquad
+ g_r=\operatorname{diag}(r^{-1},r),\qquad
+ \Lambda_R=g_RL_\alpha.
+\]
+The limiting cost function is
+\begin{equation}
+ F(x,y)=Ax^2+B y_++C y_-,\qquad
+ A=\frac{bD}{(b+2)^2},\quad B=\frac{(b+2)^2}{D},\quad C=bB,
+ \label{eq:lattice-cost}
+\end{equation}
+where $y_+=\max(y,0)$ and $y_-=\max(-y,0)$. All three coefficients
+are positive. We use the usual topology of lattices: convergence means that
+basis matrices can be chosen to converge to a basis matrix of the limiting
+lattice.
+
+\subsection{Compact bases and the affine reduction}
+
+\begin{lemma}\label{lem:compact-bases}
+The lattices $\Lambda_R$, $R\ge1$, have basis matrices of determinant one
+whose entries and inverses are uniformly bounded. In particular, they belong
+to a compact family of lattices and have uniformly bounded covering radii.
+\end{lemma}
+
+\begin{proof}
+For sufficiently large $R$, choose consecutive convergent denominators with
+$q_k\le R<q_{k+1}$. The vectors
+\[
+ \left(\frac{q_k}{R},R(q_k\alpha-p_k)\right),\qquad
+ \left(\frac{q_{k+1}}{R},R(q_{k+1}\alpha-p_{k+1})\right)
+\]
+form a lattice basis, with determinant $\pm1$. Bounded partial quotients give
+a uniform bound on $q_{k+1}/q_k$, which bounds their first coordinates.
+The convergent-error estimates bound their second coordinates in absolute
+value by one. Reverse one column if necessary to obtain determinant one.
+The inverses are then bounded as well. The remaining bounded interval of
+$R$ is handled by applying $g_R$ to a fixed basis of $L_\alpha$.
+These basis matrices lie in a compact subset of
+$\operatorname{SL}_2(\mathbb R)$. A fundamental parallelogram from any of
+them has uniformly bounded diameter, giving the covering-radius assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:affine-reduction}
+Put $c=n-1/2$ and $R=c^{1/3}$. Uniformly as $n\to\infty$,
+\begin{equation}
+ Y_n=\min_{v\in\Lambda_R-(c/(\kappa R),0)}F(v)
+       +O_b(n^{-2/3}).
+ \label{eq:affine-reduction}
+\end{equation}
+In particular, the numbers $Y_n$, $n\ge2$, are bounded.
+\end{lemma}
+
+\begin{proof}
+Write $t_0=c/\kappa$ and introduce the scaled coordinates
+\[
+ X=\frac{t-t_0}{R},\qquad Y=R(\alpha t-p).
+\]
+As $(p,t)$ ranges over $\mathbb Z^2$, these coordinates range over the
+affine lattice in \eqref{eq:affine-reduction}. The variables in
+Lemma~\ref{lem:finite} satisfy
+\[
+ e=-\kappa RX+Y/R,\qquad \sigma=(b+2)Y/R.
+\]
+Substitution in the two exact polynomial branches of that lemma gives
+\begin{equation}
+ \frac{Q(p,t)}{DR^2}=F(X,Y)+O_b(R^{-2})
+ \label{eq:scaled-polynomial}
+\end{equation}
+uniformly on each fixed bounded set of $(X,Y)$. For example, the leading
+terms for $\sigma\ge0$ are $b\kappa^2X^2/D$ and
+$(b+2)^2Y/D$. For $\sigma\le0$ the leading linear term is
+$b(b+2)^2(-Y)/D$. The remaining terms are of orders $R^{-2}$,
+$R^{-3}$ and $R^{-4}$ on bounded sets.
+
+By Lemma~\ref{lem:compact-bases}, every translate has a point with bounded
+$(X,Y)$. For that point,
+\[
+ t=\frac c\kappa+O_b(R),\qquad
+ p=\frac{\alpha c}\kappa+O_b(R),\qquad
+ p+t=\frac{2c}{b+4}+O_b(R),\qquad \sigma=O_b(R^{-1}).
+\]
+Consequently $p,t\ge1$, $p+t\le n$, and
+$-(b+2)\le\sigma\le b$ for all sufficiently large $n$. This is an
+admissible finite-game candidate of cost $Q=O_b(R^2)$. Hence
+$Q_n=O_b(R^2)<bc^2/4$ eventually, and the no-bet candidate does not minimize.
+The localization estimates \eqref{eq:localization} now give
+$\sigma=O_b(R^{-1})$ and $e=O_b(R)$ for every finite-game minimizer.
+Thus all such minimizers have bounded $(X,Y)$.
+
+Conversely, $F$ is coercive, and the uniform covering bound gives a uniform
+upper bound on its affine-lattice minimum. Every minimizer of $F$ therefore
+has bounded $(X,Y)$ and is an admissible finite-game candidate for large
+$n$. Comparing the two minima by \eqref{eq:scaled-polynomial}, and then
+using $W(n)=Q_n/D+O_b(1)$ from Lemma~\ref{lem:finite}, proves the assertion
+with denominator $c^{2/3}$. Replacing it by $n^{2/3}$ changes the normalized
+quantity by $O_b(n^{-1})$, since the lattice minimum is bounded. This is
+absorbed in the stated error. Enlarging the bound to include the finitely
+many remaining $n$ proves the final assertion.
+\end{proof}
+
+\subsection{The full family of prefix limits}
+
+For any full-rank lattice $\Lambda$, let $\mu_\Lambda$ denote the law of
+\[
+ \min_{v\in\Lambda+U}F(v),
+\]
+where $U$ is Haar-uniform modulo $\Lambda$. For a covolume-one lattice define
+\begin{equation}
+ \nu_\Lambda=\int_0^1\mu_{g_{s^{1/3}}\Lambda}\,ds,
+ \label{eq:prefix-mixture}
+\end{equation}
+where the integral denotes the mixture of probability measures. Let
+$\Omega_\alpha$ be the set of limits of $\Lambda_R$ as $R\to\infty$.
+Lemma~\ref{lem:compact-bases} shows that this set is nonempty and compact.
+It is invariant under every $g_r$, $r>0$: if $\Lambda_{R_j}\to\Lambda$,
+then $\Lambda_{rR_j}\to g_r\Lambda$, and the reverse inclusion follows by
+using $r^{-1}$. The same limit set is obtained from $R=N^{1/3}$ with
+integer $N$, since $N_j=\lfloor R_j^3+1/2\rfloor$ satisfies
+$N_j^{1/3}/R_j\to1$.
+
+We first record the continuity needed below. If $h$ is bounded and continuous,
+put
+\[
+ \Phi_h(r,S,z)=h\left(\min_{k\in\mathbb Z^2}
+                   F\bigl(g_rS(k+z)\bigr)\right),
+ \qquad z\in\mathbb R^2/\mathbb Z^2.
+\]
+This function is continuous for $r>0$ and invertible $S$, and uniformly
+continuous on compact parameter sets. Indeed, with $z$ represented in
+$[0,1]^2$, the choice $k=0$ bounds the minimum uniformly on such a set.
+Coercivity of $F$ and boundedness of $(g_rS)^{-1}$ then restrict all minimizing
+$k$ to one finite set. The minimum of those finitely many continuous
+functions is continuous; periodicity in $z$ gives the assertion on the
+torus. In particular, $\Lambda\mapsto\mu_\Lambda$ is weakly continuous
+in local convergent basis coordinates.
+
+\begin{theorem}\label{thm:cluster}
+If $N_j\to\infty$ and $\Lambda_{N_j^{1/3}}\to\Lambda$, then
+\begin{equation}
+ P_{N_j}\Longrightarrow\nu_\Lambda.
+ \label{eq:cluster-law}
+\end{equation}
+Consequently, the complete set of subsequential weak limits of $P_N$ is
+\begin{equation}
+ \{\nu_\Lambda:\Lambda\in\Omega_\alpha\}.
+ \label{eq:cluster-set}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $R_j=N_j^{1/3}$. Choose basis matrices $S_j\to S$ for
+$\Lambda_{R_j}\to\Lambda$. Equivalently, one may first extract convergent
+subsequences of the bounded bases from Lemma~\ref{lem:compact-bases}; the
+limit obtained below is basis invariant, which then gives convergence along
+the original lattice-convergent subsequence.
+
+For $c_n=n-1/2$, define
+\[
+ z_{n,j}=-\frac{c_n}{\kappa R_j}S_j^{-1}e_1
+          \pmod{\mathbb Z^2}.
+\]
+Fix a nonzero Fourier mode $\ell\in\mathbb Z^2$. The dual vector
+$w_j=S_j^{-T}\ell$ is bounded and belongs to $\Lambda_{R_j}^*$, so it has
+the form
+\begin{equation}
+ w_j=\bigl(R_j(p_j-q_j\alpha),q_j/R_j\bigr),
+ \qquad p_j,q_j\in\mathbb Z.
+ \label{eq:dual-vector}
+\end{equation}
+For large $j$ we have $q_j\ne0$, since otherwise a nonzero such vector has
+first coordinate of magnitude at least $R_j$. By
+\eqref{eq:badly-approximable},
+\[
+ |(w_j)_1(w_j)_2|\ge c_\alpha.
+\]
+Boundedness of $w_j$ therefore gives constants $a_\ell,A_\ell>0$ with
+$a_\ell\le |(w_j)_1|\le A_\ell$. Geometric summation yields, for every
+interval $I$ of consecutive integers,
+\begin{equation}
+ \left|\sum_{n\in I}e^{2\pi i\langle\ell,z_{n,j}\rangle}\right|
+ \le\frac{2}{|1-e^{-2\pi i(w_j)_1/(\kappa R_j)}|}
+ =O_{b,\ell}(R_j).
+ \label{eq:fourier-sum}
+\end{equation}
+The bound is uniform in the starting point and length of $I$. The denominator
+estimate follows because its frequency has magnitude between positive
+constant multiples of $R_j^{-1}$ and is less than $1/2$ for large $j$.
+
+Fix $0<\eta<1$ and a bounded continuous $h$. For
+$\eta N_j\le n\le N_j$, the affine lattice in
+\eqref{eq:affine-reduction} is exactly
+\[
+ g_{(c_n/N_j)^{1/3}}S_j(\mathbb Z^2+z_{n,j}).
+\]
+The approximation lemma, boundedness of its costs, and uniform continuity
+on compact parameter sets therefore give
+\[
+ \frac1{N_j}\sum_{\eta N_j\le n\le N_j}h(Y_n)
+ =\frac1{N_j}\sum_{\eta N_j\le n\le N_j}
+   \Phi_h\bigl((c_n/N_j)^{1/3},S,z_{n,j}\bigr)+o(1).
+\]
+Partition $n/N_j\in[\eta,1]$ into finitely many short intervals and freeze
+the first argument of $\Phi_h$ in each interval. Approximate each resulting
+continuous torus function uniformly by a finite trigonometric polynomial.
+Every nonzero Fourier mode contributes $O(R_j)$ by
+\eqref{eq:fourier-sum}, which vanishes after division by $N_j=R_j^3$.
+The constant modes give the Haar integrals. First taking $j\to\infty$,
+then refining the partition and the Fourier approximations, gives
+\[
+ \lim_{j\to\infty}\frac1{N_j}
+       \sum_{\eta N_j\le n\le N_j}h(Y_n)
+ =\int_\eta^1\int h\,d\mu_{g_{s^{1/3}}\Lambda}\,ds.
+\]
+The omitted prefix has mass at most $\eta+o(1)$, and $h$ is bounded.
+Letting $\eta\downarrow0$, and replacing $N_j$ by $N_j-1$ in the
+normalization, proves \eqref{eq:cluster-law}.
+
+Every subsequence of indices has a further lattice-convergent subsequence
+by Lemma~\ref{lem:compact-bases}. Conversely every $\Lambda\in\Omega_\alpha$
+is obtained along integer prefixes, as noted above. These two observations
+prove \eqref{eq:cluster-set}.
+\end{proof}
+
+\subsection{The geometric obstruction to a constant law}
+
+\begin{lemma}\label{lem:geometry}
+For any full-rank lattice $\Lambda$ and any $A,B,C>0$, the law
+$\mu_{g_r\Lambda}$ associated with $F(x,y)=Ax^2+B y_++C y_-$ is not
+constant on any nonempty open interval of $r>0$.
+\end{lemma}
+
+\begin{proof}
+Put $K_z=\{F\le z\}$, $M=\max(B,C)$ and $m=\min(B,C)$.
+The difference body $K_z-K_z$ is symmetric in both coordinates:
+$K_z$ is horizontally symmetric, and every difference body is centrally
+symmetric. For $X,Y\ge0$, let $\tau(X,Y)$ be the least $z$ such that
+$(X,Y)\in K_z-K_z$.
+
+We calculate this threshold explicitly. Write $a=\sqrt{z/A}$. For a
+horizontal displacement $0\le X\le2a$, the maximal vertical displacement is
+\[
+ H_z(X)=\max_{X-a\le x\le a}
+ \left(\frac{z-Ax^2}{B}-\frac{A(x-X)^2-z}{C}\right).
+\]
+The unconstrained maximum occurs at $x=BX/(B+C)$, which is admissible
+exactly when $X\le(B+C)a/M$. If it is inadmissible, the maximum occurs
+at the appropriate endpoint. Hence
+\[
+ H_z(X)=
+ \begin{cases}
+ \dfrac{B+C}{BC}z-\dfrac{A}{B+C}X^2,
+     &X\le\dfrac{B+C}{M}\sqrt{z/A},\\[5pt]
+ \dfrac{2X\sqrt{Az}-AX^2}{m},
+     &\dfrac{B+C}{M}\sqrt{z/A}\le X\le2\sqrt{z/A}.
+ \end{cases}
+\]
+Solving $Y=H_z(X)$ gives, for $X>0$,
+\begin{equation}
+ \tau(X,Y)=
+ \begin{cases}
+ \dfrac{BC}{B+C}Y+\dfrac{ABC}{(B+C)^2}X^2,
+     &Y\ge\dfrac{A(M-m)}{m(B+C)}X^2,\\[6pt]
+ \dfrac{(AX^2+mY)^2}{4AX^2},
+     &0\le Y\le\dfrac{A(M-m)}{m(B+C)}X^2.
+ \end{cases}
+ \label{eq:contact-threshold}
+\end{equation}
+The two expressions agree at the branch boundary. Also
+$\tau(0,Y)=BCY/(B+C)$ and $\tau(X,0)=AX^2/4$, including the case $B=C$.
+
+Define the first-overlap threshold
+\begin{equation}
+ \delta_\Lambda(r)=
+ \min_{v\in\Lambda\setminus\{0\}}
+          \tau(|v_x|/r,r|v_y|).
+ \label{eq:first-overlap}
+\end{equation}
+It is positive and the minimum is attained: each bounded sublevel set of
+$\tau$ is a compact difference body, and $\Lambda$ is discrete.
+On any compact $r$-interval only finitely many lattice vectors can minimize.
+Indeed one fixed nonzero vector bounds the minimum above by some number
+$T$, and all minimizing vectors then belong to
+$\bigcup_r g_r^{-1}(K_T-K_T)$, a compact set.
+
+Set $r=e^u$. For a fixed vector with both coordinates nonzero, the branch
+condition in \eqref{eq:contact-threshold} changes at most once, since
+$Y/X^2$ is a positive constant times $e^{3u}$. The two possible branch
+expressions have the forms
+\[
+ a_1e^{-2u}+a_2e^u,
+ \qquad
+ a_3e^{-2u}+a_4e^u+a_5e^{4u},
+\]
+with positive coefficients. Each is strictly convex and hence meets a fixed
+level in at most two points. Axis vectors give a positive multiple of
+$e^u$ or $e^{-2u}$ and have the same finite-level-set property.
+If $\delta_\Lambda$ were constant on an open interval, a compact subinterval
+would therefore be covered by finitely many finite level sets, which is
+impossible. Thus $\delta_\Lambda$ is not constant on any open interval.
+
+Let $d$ be the covolume of $\Lambda$, and let $\pi_r$ denote projection onto
+$\mathbb R^2/g_r\Lambda$. Haar measure gives
+\[
+ \mu_{g_r\Lambda}([0,z])=\frac{\operatorname{area}(\pi_r(K_z))}{d}.
+\]
+For $z<\delta_\Lambda(r)$ the lattice translates have disjoint interiors,
+and this equals $\operatorname{area}(K_z)/d$. For
+$z>\delta_\Lambda(r)$, some two translates overlap in positive area, so
+the equality becomes a strict inequality in the direction $<$.
+To justify positivity of the overlap, use strict nesting
+$K_{z'}\subset\operatorname{int}K_z$ for $z'<z$ and
+$\operatorname{int}(K_z-K_z)=\operatorname{int}K_z-\operatorname{int}K_z$.
+Choose $z$ strictly between two different values of $\delta_\Lambda(r)$.
+The corresponding distribution functions differ at $z$, proving the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:bounded_nonconvergence}
+If $\alpha$ is badly approximable, the empirical probability measures
+$P_N$ do not converge weakly.
+\end{proposition}
+
+\begin{proof}
+Suppose that $P_N\Longrightarrow\nu$, and choose a subsequence
+$\Lambda_{N_j^{1/3}}\to\Lambda\in\Omega_\alpha$. For each fixed $r>0$,
+the integers $N'_j=\lfloor r^3N_j\rfloor$ satisfy
+\[
+ \Lambda_{(N'_j)^{1/3}}\longrightarrow g_r\Lambda.
+\]
+Theorem~\ref{thm:cluster} would therefore imply
+$\nu_{g_r\Lambda}=\nu$ for every $r>0$. Changing variables in
+\eqref{eq:prefix-mixture} gives
+\begin{equation}
+ \nu_{g_r\Lambda}=\frac3{r^3}\int_0^r u^2\mu_{g_u\Lambda}\,du.
+ \label{eq:prefix-differentiation}
+\end{equation}
+For bounded continuous $h$, the function
+$M_h(u)=\int h\,d\mu_{g_u\Lambda}$ is continuous for $u>0$, by the
+finite-minimizer continuity argument above, and is bounded by $\|h\|_\infty$.
+Thus the integral at zero is convergent and
+\[
+ r^3\int h\,d\nu=3\int_0^r u^2M_h(u)\,du
+\]
+can be differentiated for every $r>0$. It follows that
+$M_h(r)=\int h\,d\nu$ for every $r>0$. Since bounded continuous test
+functions determine probability measures, $\mu_{g_r\Lambda}$ would be
+independent of $r$, contradicting Lemma~\ref{lem:geometry}.
+This proves the bounded-type case of Theorem~\ref{thm:distribution}.
+\end{proof}
+
+\subsection{A common lower tail despite nonconvergence}
+
+\begin{corollary}\label{cor:smalltail}
+For every badly approximable $\alpha=b/(b+2)$, there is a number $z_0>0$
+such that, for every $0\le z\le z_0$,
+\begin{equation}
+ \lim_{N\to\infty}\frac1{N-1}
+ \#\left\{2\le n\le N:Y_n\le z\right\}
+ =\frac{4(b+1)\sqrt D}{3b^{3/2}(b+2)}z^{3/2}.
+ \label{eq:small-tail-density}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The map $\Lambda\mapsto\delta_\Lambda(1)$ is continuous on lattices.
+Indeed, in local convergent basis coordinates, one fixed nonzero integer
+vector gives a uniform upper bound, and coercivity restricts all minimizing
+integer vectors to a finite set. It is then the minimum of finitely many
+continuous functions. Since $\Omega_\alpha$ is compact, its positive
+overlap threshold has a positive minimum. Choose $z_0>0$ strictly below
+that minimum.
+
+The invariance of $\Omega_\alpha$ under all $g_r$ implies that, for every
+$\Lambda\in\Omega_\alpha$ and $0\le z\le z_0$, all the local laws
+appearing in \eqref{eq:prefix-mixture} have distribution function
+$\operatorname{area}(K_z)$. Direct integration gives
+\[
+ \operatorname{area}(K_z)
+ =\frac4{3\sqrt A}\left(\frac1B+\frac1C\right)z^{3/2}
+ =\frac{4(b+1)\sqrt D}{3b^{3/2}(b+2)}z^{3/2}.
+\]
+Every $\mu_\Lambda$ is nonatomic: the event that the minimum equals $z$
+is contained in a countable union of translates of the zero-area level
+set $\{F=z\}$. Every mixture $\nu_\Lambda$ is consequently nonatomic
+as well. Theorem~\ref{thm:cluster} therefore gives convergence of the
+distribution function to the displayed value along every lattice-convergent
+subsequence. Every subsequence has a further such subsequence, so the full
+sequence of distribution-function values converges, proving
+\eqref{eq:small-tail-density}.
+\end{proof}
+
+\begin{remark}
+The bounded-type analysis uses the finite-game formulas of \cite{KK},
+elementary continued fractions, finite Fourier approximation, and the
+geometry of a two-dimensional convex body. Periodic continued fractions
+are not required. For quadratic irrationals an additional periodic
+description is available, but no assertion about logarithmically weighted
+limits for arbitrary irrational bets is needed or made here.
+\end{remark}
+
+
+\section{Completion of the dichotomy and interpretation}
+
+\begin{proof}[Completion of Theorem~\ref{thm:distribution}]
+The irrational case is exhausted by bounded and unbounded partial
+quotients. The first case is handled by
+Proposition~\ref{prop:bounded_nonconvergence}, and the second by
+Proposition~\ref{prop:escape}.
+
+For completeness, suppose that \(b\) is rational and write
+\(\alpha=p_0/q_0\) in lowest terms, with positive \(p_0,q_0\).
+Choose the positive integer \(j\) nearest to
+\(c/(\kappa q_0)\), and take \(p=p_0j\), \(t=q_0j\).
+For all large \(n\), this pair is admissible:
+\(\sigma=0\), \(p,t\ge1\), and
+\[
+ p+t=\frac{2c}{b+4}+O_b(1)<n.
+\]
+Also \(|e|\le\kappa q_0/2\), so the exact formula in
+Lemma~\ref{lem:finite} gives
+\[
+ Q(p,t)=be^2\le b\kappa^2q_0^2/4.
+\]
+Thus \(W(n)\) is bounded, and \(Y_n\to0\). The empirical measures
+converge to \(\delta_0\), completing the proof.
+\end{proof}
+
+For \(\mu(b)=2,3,4,\infty\), the upper growth exponents are,
+respectively, \(2/3,4/5,6/7,1\). At \(\mu(b)=2\), the exponent
+alone does not determine whether its critical power bound is
+attained: \(W(n)=O(n^{2/3})\) holds exactly for bounded partial
+quotients. Unbounded partial quotients of irrationality exponent
+two still give the escape in \eqref{eq:main_escape}.
+
+For quadratic irrational bets, bounded type places the game in the
+compact, nonconvergent case. The present proof does not require
+periodicity of the continued fraction.
+No logarithmic-average theorem for arbitrary irrational bets is
+used or asserted.
+
+The common lower-tail law in Corollary~\ref{cor:smalltail} explains
+why individual counting questions can have stable answers even
+when the entire distribution has no limit. Nonconvergence of
+\(P_N\) does not mean that every threshold probability oscillates.
+
+\paragraph{Proof status and dependencies.}
+The finite-game input is Theorem 15 and Lemma 27 of \cite{KK}.
+All asymptotic arguments, including the quantitative escape,
+the moving-basis Fourier estimate, and geometric nonconstancy,
+are proved in this note. Three independent proof audits checked
+the growth argument, the bounded-type distribution argument,
+and the source reduction with mass escape. No numerical
+experiment is a premise. The note has not been formalized in a
+proof assistant, and it makes no claim of priority beyond its
+relationship to the cited version of \cite{KK}.
+
+\begin{thebibliography}{9}
+\bibitem{KK}
+J. Kulhia and J. Kuikanm\"aki,
+\emph{Solutions to Twenty-Eight Problems on von Neumann Poker},
+4 December 2026.
+Zenodo record 24840890,
+\url{https://zenodo.org/records/24840890}.
+Theorem 15, Theorem 16, Lemma 27, and Section 23.1.
+
+\bibitem{HW}
+G. H. Hardy and E. M. Wright,
+\emph{An Introduction to the Theory of Numbers},
+6th ed., revised by D. R. Heath-Brown and J. H. Silverman,
+Oxford University Press, Oxford, 2008.
+Chapters X--XI.
+\end{thebibliography}
+\end{document}

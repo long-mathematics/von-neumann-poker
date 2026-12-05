@@ -1,0 +1,98 @@
+# Reproduction
+
+Run commands from the repository root unless a note explicitly says otherwise. Temporary output goes under `build/` and is ignored by Git. Preserved historical JSON is not overwritten.
+
+## Exact certificates: standard library only
+
+Requirements: Python 3.10 or newer and GNU Make.
+
+```bash
+make check
+```
+
+This runs three supplied exact checkers and compares their JSON with the retained results, excluding elapsed time and informational decimal renderings:
+
+| Checker | Scope |
+|---|---|
+| Newman extensions | 880 objective identities, 390 exact values, 275 arithmetic cases, 48 saturation-boundary cases |
+| Pure Player 2 | 25 finite-reduction levels, 165 rounding-witness comparisons, 401 independent objective/threshold comparisons, 44 canonical strategies |
+| Quadratic overlap | Exact field inequalities in $\mathbb Q(\sqrt2)$, two distinct local CDFs at $47/100$, and common-tail constants |
+
+The same command independently verifies both retained raise witnesses by evaluating every ordered deal and every per-hand plan with `fractions.Fraction`. This part does not use the MILP or a solver. A report is written to `build/exact_verification.json`.
+
+These checks support the analytic proofs and finite reductions. They are not a proof-assistant formalization or a replacement for the infinite arguments.
+
+## Compile the manuscript
+
+With Tectonic installed:
+
+```bash
+make paper
+```
+
+The build log is left in `build/paper/`; the rendered PDF is copied to the paper directory. Alternatively, run `pdflatex` twice on the standalone source using a standard LaTeX installation. The checked-in PDF is available without either tool.
+
+## Numerical distribution illustration
+
+Requirements: a C++17 compiler. The quick numerical comparison is:
+
+```bash
+make check-numerics
+```
+
+It compares the streaming-hull computation with direct finite optimization through deck size 1000 and checks that no infeasible profile was selected. This is a floating-point smoke check, not an interval or exact certificate.
+
+The preserved large run evaluated every deck size through 40,000,000. To repeat it:
+
+```bash
+make build/quadratic_loss_probe
+./build/quadratic_loss_probe 40000000 > build/sqrt2_40m.json
+```
+
+The default bet is $\sqrt2$; a second argument `phi` selects the golden ratio. The recorded JSON contains selected prefix summaries, not all individual deck values. The computed quantity is the stable proxy $Z_n=Q_n/(Dn^{2/3})$; the theorem controls its difference from the true normalized loss $Y_n$. Long-double rounding error is not enclosed by the analytic correction band.
+
+For the figure, install the optional dependencies and run:
+
+```bash
+python3 -m pip install -r requirements.txt
+make figures
+```
+
+This reads the preserved JSON and writes PNG/PDF figures to `build/figures/`. The figure's proxy CDF is at $z=0.6$; the independent exact nonconstancy certificate is at $z=47/100$. Distinct laws do not by themselves imply distinct means; the displayed mean differences are numerical observations.
+
+## Raised-bet optimization
+
+With NumPy and SciPy installed:
+
+```bash
+python3 research/raises/raise_pure_search.py \
+  --backend highs --bet 2 --raise 6 \
+  --n-min 31 --n-max 31 --direct-audit \
+  --export-lp build/raises/lp_B2_R6 \
+  --output build/raises/smoke_31.json
+```
+
+This solves a small example, exports a portable LP, and exactly verifies a positive witness. Rational stakes such as `--bet 1/2 --raise 3/2` are supported. Use distinct export directories for different stake pairs. Solver-reported infeasibility is numerical evidence only.
+
+For a licensed local Gurobi installation:
+
+```bash
+python3 research/raises/raise_pure_search.py \
+  --backend gurobi --bet 2 --raise 6 \
+  --n-min 2 --n-max 500 --time-limit 60 --threads 4 \
+  --output build/raises/gurobi_B2_R6.json
+```
+
+The 60-second limit is per deck size. This command is an experimental setup, not a runtime guarantee or a previously executed commercial-backend run. Benchmark independent jobs and thread counts on the target machine. Commercial solvers and licenses are optional and are not part of `make check` or CI.
+
+## Dependent hands
+
+```bash
+python3 research/dependent-hands/dependent_hands_sparse_lp.py
+```
+
+The supplied script evaluates the fixed-bet-$2$ polynomial-copula example on a grid sequence. Values and mixing fractions are exploratory floating-point outputs; a continuum certificate requires the additional analytic work described in the notes.
+
+## Continuous integration
+
+The GitHub Actions workflow runs `make check` and `make check-numerics` on Python 3.12. Actions are pinned to full commit hashes. CI requires no proprietary solver and does not rerun the 40-million-deck illustration.

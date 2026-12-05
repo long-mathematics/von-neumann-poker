@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-05",
+  "note": "Import provenance before repository presentation and portability edits; source package paths are package identifiers, not required runtime locations.",
+  "files": [
+    {
+      "path": "papers/diophantine-distributions/poker_diophantine_distribution.tex",
+      "source_package": "poker_finished/poker_diophantine_distribution.tex",
+      "original_sha256": "798206061f59915e96014b6f18294b104a2da0c6e5f3c20cbb39d158a663e93d",
+      "public_sha256": "851f873311fbd098246347e83d495a02c8c020519e0ee80418e4b6d809f97098",
+      "changed_for_publication": true
+    },
+    {
+      "path": "papers/diophantine-distributions/poker_diophantine_distribution.pdf",
+      "source_package": "poker_finished/poker_diophantine_distribution.pdf",
+      "original_sha256": "1959a0d0611357c292b6193c53862862e18909cfb5f17276f7991b1a58e87ba7",
+      "public_sha256": "becda2718d26a2618066a1af2e9c099f68ba1f581dfb6a1d84c0f524f4c31ebd",
+      "changed_for_publication": true
+    },
+    {
+      "path": "papers/diophantine-distributions/audits/audit_growth.md",
+      "source_package": "poker_finished/audit_growth.md",
+      "original_sha256": "6f398ae9538c1b442a9252e5f7c4b844de88e8ad3efa0ec9a22089752fa237bf",
+      "public_sha256": "c3b414530561f173061e2ea54db73156120d7f29c2defcce9ec624e83651da98",
+      "changed_for_publication": true
+    },
+    {
+      "path": "papers/diophantine-distributions/audits/audit_escape_source.md",
+      "source_package": "poker_finished/audit_escape_source.md",
+      "original_sha256": "5459ddc4ccf68e0015fb9ceb077e89b1f461ef5937d925de001a5340d10237e7",
+      "public_sha256": "5459ddc4ccf68e0015fb9ceb077e89b1f461ef5937d925de001a5340d10237e7",
+      "changed_for_publication": false
+    },
+    {
+      "path": "papers/diophantine-distributions/audits/audit_bounded_distribution.md",
+      "source_package": "poker_finished/audit_bounded_distribution.md",
+      "original_sha256": "8229237a6639b9d1fc30c332a6ffdd8ca70141ee970bbfc10f5640a01c7b5ff0",
+      "public_sha256": "ed15ffbbdde894b48c0f272f9fa165cd263b82406edd39a7e5188c2442c63bb6",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/quadratic-bets/README.md",
+      "source_package": "restored_poker/quadratic_bet_distribution/README.md",
+      "original_sha256": "9c3c48b79661c406224cd31195c284ae75b22e8a69de60cffd1cfbf06d35394a",
+      "public_sha256": "8a8180dc20bb709c42a4919811dd5a1d0dac563f0ce58ff820b3262b378a0e05",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/quadratic-bets/numerical_and_overlap_notes.md",
+      "source_package": "restored_poker/quadratic_bet_distribution/numerical_and_overlap_notes.md",
+      "original_sha256": "985ec2ca56b281dbd9732166d5be00ea1c189a5356b74771c44f04c21a0e2114",
+      "public_sha256": "0d86547ae709e367ecdfcf67ea0b77d50a5b7ecb57341756954b6502c8ed289d",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/quadratic-bets/phase_nonconstancy_proof.md",
+      "source_package": "restored_poker/quadratic_bet_distribution/phase_nonconstancy_proof.md",
+      "original_sha256": "3268b897aa75e6d6b58284ab5745661a98c5ceaa1996a4db53578cc715c9fd89",
+      "public_sha256": "90205f67a51b768b2c42b1513b5c682557a4e178f79c92f25ea190383dbee8d3",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/quadratic-bets/plot_oscillation.py",
+      "source_package": "restored_poker/quadratic_bet_distribution/plot_oscillation.py",
+      "original_sha256": "da8d83a6793de13034dfceaf0524a4f3f483320674cdc82b2529a58ce1ec3140",
+      "public_sha256": "8081c329af00a28d276287986dd496706ff8bc3634b3fd382f6d8badcc56d173",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/quadratic-bets/quadratic_bet_distribution_theorem.md",
+      "source_package": "restored_poker/quadratic_bet_distribution/quadratic_bet_distribution_theorem.md",
+      "original_sha256": "b58b24c1771b43298cecacb46ca63ea8199060538efada05030d8a26e00a6c63",
+      "public_sha256": "01b65e3b8ab69f3786c3b51e0c07b9ca87f9a7a6a1ae986d4bfbd1573bce249f",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/quadratic-bets/quadratic_loss_probe.cpp",
+      "source_package": "restored_poker/quadratic_bet_distribution/quadratic_loss_probe.cpp",
+      "original_sha256": "287d45e5a354963fe3cd33bb004fac147d9712d69e23442bb90c92b86e64b262",
+      "public_sha256": "287d45e5a354963fe3cd33bb004fac147d9712d69e23442bb90c92b86e64b262",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/quadratic-bets/sqrt2_40m.json",
+      "source_package": "restored_poker/quadratic_bet_distribution/sqrt2_40m.json",
+      "original_sha256": "f543b14f2479ca363da0e72794edabce1dcf629c0c8dce8c4791d0ca80df4a31",
+      "public_sha256": "f543b14f2479ca363da0e72794edabce1dcf629c0c8dce8c4791d0ca80df4a31",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/quadratic-bets/sqrt2_log_scale_oscillation.pdf",
+      "source_package": "restored_poker/quadratic_bet_distribution/sqrt2_log_scale_oscillation.pdf",
+      "original_sha256": "08d792f8a95c63573b12e6b497aef93977f84cf43bec7450aecaf13d36ff1229",
+      "public_sha256": "08d792f8a95c63573b12e6b497aef93977f84cf43bec7450aecaf13d36ff1229",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/quadratic-bets/sqrt2_log_scale_oscillation.png",
+      "source_package": "restored_poker/quadratic_bet_distribution/sqrt2_log_scale_oscillation.png",
+      "original_sha256": "5cbf39f8f75c88ec7fe94d97d65642a57e7e6e200e00407bc4210499abab89e9",
+      "public_sha256": "5cbf39f8f75c88ec7fe94d97d65642a57e7e6e200e00407bc4210499abab89e9",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/quadratic-bets/sqrt2_overlap_certificate.json",
+      "source_package": "restored_poker/quadratic_bet_distribution/sqrt2_overlap_certificate.json",
+      "original_sha256": "30f25c510f31e1802dd80d4696514184d7a0633814c79d6273e52243551d141c",
+      "public_sha256": "30f25c510f31e1802dd80d4696514184d7a0633814c79d6273e52243551d141c",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/quadratic-bets/sqrt2_overlap_certificate.py",
+      "source_package": "restored_poker/quadratic_bet_distribution/sqrt2_overlap_certificate.py",
+      "original_sha256": "d12732b2c8582d1dbf63a0158bbdec60ea695a24497ec0a6da8b22382bc2c69d",
+      "public_sha256": "d12732b2c8582d1dbf63a0158bbdec60ea695a24497ec0a6da8b22382bc2c69d",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/newman/newman_extension_notes.md",
+      "source_package": "restored_poker/poker_further_conjectures/newman_extension_notes.md",
+      "original_sha256": "d19ad73985fabe24a56470a93834fd9c19b4591a62c7a0c194c1cd27c481ce98",
+      "public_sha256": "5bcb2b8625ac2828aa2325a28f001ca7e9f6adf1bcf33eae4e0e50b12674405f",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/newman/newman_pure_player2_notes.md",
+      "source_package": "restored_poker/poker_further_conjectures/newman_pure_player2_notes.md",
+      "original_sha256": "bdb0db83261ad7375d6f72591a98620fcfb63981b0e145eb1d8aa42c01de2af2",
+      "public_sha256": "f2a7739edb7bc5268960a0957c649f5b6a5efad78cd9f4fe1f37eddce5aee0ac",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/newman/newman_pure_player2_check.py",
+      "source_package": "restored_poker/poker_further_conjectures/newman_pure_player2_check.py",
+      "original_sha256": "f0e95a92a473b0a695b1ee679dc2589bac875e684026486b55306ed2b114ee7f",
+      "public_sha256": "f0e95a92a473b0a695b1ee679dc2589bac875e684026486b55306ed2b114ee7f",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/newman/newman_pure_player2_verification.json",
+      "source_package": "restored_poker/poker_further_conjectures/newman_pure_player2_verification.json",
+      "original_sha256": "c19a6ee3d79fe5ffc523942f3e0b42af147c00483894ac7c6fb35961b8bb5c41",
+      "public_sha256": "c19a6ee3d79fe5ffc523942f3e0b42af147c00483894ac7c6fb35961b8bb5c41",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/newman/newman_extension_check.py",
+      "source_package": "restored_poker/additional/poker_optimization_research/newman_extension_check.py",
+      "original_sha256": "9b47c4a4d20694c787dd361982411339b01c143025e3cf06a08d9463b3264224",
+      "public_sha256": "9b47c4a4d20694c787dd361982411339b01c143025e3cf06a08d9463b3264224",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/newman/newman_verification.json",
+      "source_package": "restored_poker/additional/poker_optimization_research/newman_verification.json",
+      "original_sha256": "43af0dee84a2eb0540ff4fa6e44ff182e91597ff2bcba1716cac7a21dc2e07b9",
+      "public_sha256": "43af0dee84a2eb0540ff4fa6e44ff182e91597ff2bcba1716cac7a21dc2e07b9",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/dependent-hands/dependent_hands_research_notes.md",
+      "source_package": "restored_poker/additional/poker_optimization_research/dependent_hands_research_notes.md",
+      "original_sha256": "7c6d6adabe077a7f21978cbed93d3bf116c1891c2b304b4130175b179114ac7f",
+      "public_sha256": "6954dc348ba0def90f58abbcdc409b4852ed9605187fae8f292a8ee610c2ae4a",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/dependent-hands/dependent_hands_sparse_lp.py",
+      "source_package": "restored_poker/additional/poker_optimization_research/dependent_hands_sparse_lp.py",
+      "original_sha256": "90a6d9ec46b0d3af24c2027cd852ffc9c1f445db13c7f0923340c177163e617f",
+      "public_sha256": "90a6d9ec46b0d3af24c2027cd852ffc9c1f445db13c7f0923340c177163e617f",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/dependent-hands/fgm_positive_sign_proof.md",
+      "source_package": "restored_poker/poker_further_conjectures/fgm_positive_sign_proof.md",
+      "original_sha256": "d74cb362f133d1bd5bcd8c169a26c144c7c5a8c4f16c63d65d455ccf260fbe71",
+      "public_sha256": "d74cb362f133d1bd5bcd8c169a26c144c7c5a8c4f16c63d65d455ccf260fbe71",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/raises/raise_pure_search.py",
+      "source_package": "restored_poker/additional/poker_optimization_research/raise_pure_search.py",
+      "original_sha256": "890c5eba6bddcad83b6839c5c91d0b105c8cff9d52349fc3cce7dc01f3a08801",
+      "public_sha256": "9acb9fb1652adf6d5b977beb6401419af2eff87507eef2581d88c705758cb34a",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/raises/raise_search_notes.md",
+      "source_package": "restored_poker/additional/poker_optimization_research/raise_search_notes.md",
+      "original_sha256": "d070b6402bb40fee7271653c935528a7a467b5bca6392d3a136580240584bb90",
+      "public_sha256": "164a97d728cdae64083bfc43988d2c82828532938ddc92b9048a6714175a7b8f",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/raises/raise_pilot_summary.json",
+      "source_package": "restored_poker/additional/poker_optimization_research/raise_pilot_summary.json",
+      "original_sha256": "39aed9e686575a635e4ad3bc549c29c60da93aef5b1351d243b10085295818be",
+      "public_sha256": "39aed9e686575a635e4ad3bc549c29c60da93aef5b1351d243b10085295818be",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/raises/examples/raise_B1over2_R3over2_n2.lp",
+      "source_package": "restored_poker/additional/poker_optimization_research/examples/raise_B1over2_R3over2_n2.lp",
+      "original_sha256": "a350f4f5402d99147591e2e75272208d11502910f5d8039a5e657cef36081ee6",
+      "public_sha256": "a350f4f5402d99147591e2e75272208d11502910f5d8039a5e657cef36081ee6",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/raises/examples/raise_B2_R6_n31.lp",
+      "source_package": "restored_poker/additional/poker_optimization_research/examples/raise_B2_R6_n31.lp",
+      "original_sha256": "f2bceaf4dc3932afdec3540bf10fc4dbd57e623ede67951c87881d8b5cc9f5be",
+      "public_sha256": "f2bceaf4dc3932afdec3540bf10fc4dbd57e623ede67951c87881d8b5cc9f5be",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/raises/examples/raise_smoke_31.json",
+      "source_package": "restored_poker/additional/poker_optimization_research/examples/raise_smoke_31.json",
+      "original_sha256": "a64e506da9c9c9b4e3c403b60ff6afba3dee390eda859692720191683e1c91d5",
+      "public_sha256": "a64e506da9c9c9b4e3c403b60ff6afba3dee390eda859692720191683e1c91d5",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/raises/examples/raise_smoke_rational.json",
+      "source_package": "restored_poker/additional/poker_optimization_research/examples/raise_smoke_rational.json",
+      "original_sha256": "b660fa1a8ed6e7c1aae86816bb4f22e03f4b82534b01bafc11ca7c00a85b382c",
+      "public_sha256": "b660fa1a8ed6e7c1aae86816bb4f22e03f4b82534b01bafc11ca7c00a85b382c",
+      "changed_for_publication": false
+    },
+    {
+      "path": "research/history/irrational_growth_and_distribution_theorem.md",
+      "source_package": "restored_poker/poker_further_conjectures/irrational_growth_and_distribution_theorem.md",
+      "original_sha256": "424e1ba4f8b4e5d976c71b1f4790693d179aa25b6dd32fc1c46744bd3d929cc3",
+      "public_sha256": "dde057e7610b4b79c916b2fb2ed36a853a9a5f86991e5ff60b86541d82dc76d7",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/history/further_conjectures_overview.md",
+      "source_package": "restored_poker/poker_further_conjectures/README.md",
+      "original_sha256": "2e038e2388809d95d51c7371f7741215d883eb23b7a5a7f2028082078dfb4426",
+      "public_sha256": "3712143fb4819d8670d2f80ae79b30c5b44ce5628f7583e64a589641270ba65b",
+      "changed_for_publication": true
+    },
+    {
+      "path": "research/history/optimization_research_overview.md",
+      "source_package": "restored_poker/additional/poker_optimization_research/README.md",
+      "original_sha256": "a1bd735b1b1ed53eed3653aaa119777a89249064613f2e025587011ab1bc1921",
+      "public_sha256": "4d1df5de3cafa4257b0bdd7c6784b8b1ba7d51f0411f72351d66f4e2e57a7904",
+      "changed_for_publication": true
+    }
+  ]
+}

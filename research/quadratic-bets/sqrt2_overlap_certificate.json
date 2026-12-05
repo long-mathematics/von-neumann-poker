@@ -1,0 +1,125 @@
+{
+  "status": "All exact field inequalities passed",
+  "arithmetic": "fractions.Fraction in Q(sqrt(2)); exact sign decisions",
+  "scope": "Strictly different Haar-translation CDFs at z=47/100; asymptotic transfer is proved separately",
+  "common_tail_endpoint_cubed": "(-513/28) + (729/56) sqrt(2)",
+  "common_tail_mass_squared": "(-6) + (9/2) sqrt(2)",
+  "phases": [
+    {
+      "phase": "(1) + (0) sqrt(2)",
+      "tested_integer_pairs": 8,
+      "exact_first_overlap": "(33/28) + (-27/56) sqrt(2)",
+      "decimal_first_overlap": 0.49671846099868633,
+      "test_level": "47/100",
+      "overlap_at_test_level": false,
+      "candidates": [
+        {
+          "p": 0,
+          "t": -1,
+          "exact_touch": "(33/28) + (-27/56) sqrt(2)",
+          "decimal_touch": 0.49671846099868633
+        },
+        {
+          "p": 0,
+          "t": 1,
+          "exact_touch": "(33/28) + (-27/56) sqrt(2)",
+          "decimal_touch": 0.49671846099868633
+        },
+        {
+          "p": -1,
+          "t": 0,
+          "exact_touch": "(-71/28) + (123/56) sqrt(2)",
+          "decimal_touch": 0.5705047887837629
+        },
+        {
+          "p": 1,
+          "t": 0,
+          "exact_touch": "(-71/28) + (123/56) sqrt(2)",
+          "decimal_touch": 0.5705047887837629
+        },
+        {
+          "p": -1,
+          "t": 1,
+          "exact_touch": "(-47/14) + (83/28) sqrt(2)",
+          "decimal_touch": 0.8349902027488176
+        },
+        {
+          "p": 1,
+          "t": -1,
+          "exact_touch": "(-47/14) + (83/28) sqrt(2)",
+          "decimal_touch": 0.8349902027488176
+        },
+        {
+          "p": -1,
+          "t": -1,
+          "exact_touch": "(-31/14) + (61/28) sqrt(2)",
+          "decimal_touch": 0.8666795465985282
+        },
+        {
+          "p": 1,
+          "t": 1,
+          "exact_touch": "(-31/14) + (61/28) sqrt(2)",
+          "decimal_touch": 0.8666795465985282
+        }
+      ]
+    },
+    {
+      "phase": "(0) + (1) sqrt(2)",
+      "tested_integer_pairs": 8,
+      "exact_first_overlap": "(-103/56) + (181/112) sqrt(2)",
+      "decimal_first_overlap": 0.4461844177636627,
+      "test_level": "47/100",
+      "overlap_at_test_level": true,
+      "candidates": [
+        {
+          "p": 0,
+          "t": -1,
+          "exact_touch": "(-103/56) + (181/112) sqrt(2)",
+          "decimal_touch": 0.4461844177636627
+        },
+        {
+          "p": 0,
+          "t": 1,
+          "exact_touch": "(-103/56) + (181/112) sqrt(2)",
+          "decimal_touch": 0.4461844177636627
+        },
+        {
+          "p": -1,
+          "t": -1,
+          "exact_touch": "(73/28) + (-75/56) sqrt(2)",
+          "decimal_touch": 0.713106836107462
+        },
+        {
+          "p": 1,
+          "t": 1,
+          "exact_touch": "(73/28) + (-75/56) sqrt(2)",
+          "decimal_touch": 0.713106836107462
+        },
+        {
+          "p": -1,
+          "t": 0,
+          "exact_touch": "(1/56) + (59/112) sqrt(2)",
+          "decimal_touch": 0.7628446444643984
+        },
+        {
+          "p": 1,
+          "t": 0,
+          "exact_touch": "(1/56) + (59/112) sqrt(2)",
+          "decimal_touch": 0.7628446444643984
+        },
+        {
+          "p": -1,
+          "t": 1,
+          "exact_touch": "(-79/28) + (155/56) sqrt(2)",
+          "decimal_touch": 1.092912538711245
+        },
+        {
+          "p": 1,
+          "t": -1,
+          "exact_touch": "(-79/28) + (155/56) sqrt(2)",
+          "decimal_touch": 1.092912538711245
+        }
+      ]
+    }
+  ]
+}

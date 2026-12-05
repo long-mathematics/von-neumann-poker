@@ -1,0 +1,26 @@
+PYTHON ?= python3
+CXX ?= g++
+CXXFLAGS ?= -O3 -std=c++17
+PAPER_DIR = papers/diophantine-distributions
+PAPER = poker_diophantine_distribution
+
+.PHONY: check check-numerics paper figures
+
+check:
+	$(PYTHON) scripts/verify_exact.py
+
+build/quadratic_loss_probe: research/quadratic-bets/quadratic_loss_probe.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+check-numerics: build/quadratic_loss_probe
+	./build/quadratic_loss_probe 1000 > build/quadratic_smoke.json
+	$(PYTHON) scripts/check_numerical_smoke.py build/quadratic_smoke.json
+
+paper:
+	mkdir -p build/paper
+	tectonic --keep-logs --outdir build/paper $(PAPER_DIR)/$(PAPER).tex
+	cp build/paper/$(PAPER).pdf $(PAPER_DIR)/$(PAPER).pdf
+
+figures:
+	$(PYTHON) research/quadratic-bets/plot_oscillation.py --output-dir build/figures

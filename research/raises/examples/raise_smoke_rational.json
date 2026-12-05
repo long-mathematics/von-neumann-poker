@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-05T18:44:30.372807+00:00",
+  "game": "distinct cards without replacement; ante 1; one opening bet and one raise",
+  "bet": "1/2",
+  "raise_amount": "3/2",
+  "coefficient_scale": 2,
+  "first_player_plan_codes": {
+    "0": "check",
+    "1": "bet_fold",
+    "2": "bet_call"
+  },
+  "second_player_plan_codes": {
+    "0": "fold",
+    "1": "call",
+    "2": "raise"
+  },
+  "run_config": {
+    "backend": "highs",
+    "n_min": 2,
+    "n_max": 2,
+    "time_limit_per_instance": 10.0,
+    "threads": 1
+  },
+  "evidence_note": "Positive profiles are verified by exact integer payoff comparisons. Solver-reported infeasibility is not an independently checked exact infeasibility certificate. No all-deck-size theorem follows from a sweep.",
+  "results": [
+    {
+      "backend": "highs_via_scipy",
+      "scipy_version": "1.17.0",
+      "solver_status_code": 0,
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_seconds": 0.0031888339999568416,
+      "solver_reported_infeasible": false,
+      "infeasibility_exactly_certified": false,
+      "n": 2,
+      "variables": 28,
+      "binary_variables": 12,
+      "constraints": 29,
+      "matrix_nonzeros": 142,
+      "evidence": "exact_pure_equilibrium",
+      "exact_equilibrium_verified": true,
+      "exact_audit": {
+        "valid": true,
+        "arithmetic": "unbounded_python_integers",
+        "all_per_hand_plans_checked": 12,
+        "direct_ordered_deal_crosscheck": true,
+        "maximum_first_player_gain_scaled": 0,
+        "maximum_second_player_gain_scaled": 0,
+        "payoff_total_scaled": 0,
+        "payoff_total": "0",
+        "payoff_per_deal": "0"
+      },
+      "first_player_plans": [
+        0,
+        0
+      ],
+      "second_player_plans": [
+        0,
+        1
+      ]
+    }
+  ]
+}

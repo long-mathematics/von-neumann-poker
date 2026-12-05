@@ -1,0 +1,54 @@
+# Sources, provenance, and publication scope
+
+## Source research
+
+The source is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-Eight Problems on von Neumann Poker*, dated 4 December 2026, [Zenodo record 24840890](https://zenodo.org/records/24840890).
+
+The investigated source-code snapshot was [jaakkokulhia/game-theory-pack at 0d1d468](https://github.com/jaakkokulhia/game-theory-pack/tree/0d1d468). The source paper and that external repository are not redistributed here or relicensed under this repository's MIT license.
+
+| Development here | Source interface |
+|---|---|
+| Distribution and growth | Theorem 15 and Lemma 27; the exact finite-game optimization and bounded mixed-value correction |
+| Quadratic phase laws | The same finite-game interface; subsequent lattice, unit, and averaging arguments are supplied in the notes |
+| Newman extensions | Theorem 45's scalar objective; saturation is interpreted in the source's finite-support setting |
+| Positive-FGM sign | The endpoint equations and bounds in Theorem 41 |
+| Raise investigation | Theorem 62, Corollary 63, Table 14, and the remaining unrestricted existence question |
+
+The ordinary continued-fraction facts used in the main paper are referenced to Hardy and Wright, *An Introduction to the Theory of Numbers*, sixth edition, Chapters X–XI.
+
+## Imported research packages
+
+The repository consolidates work developed on 5 December 2026:
+
+1. The completed distribution/Diophantine proof, standalone source, PDF, and three audits.
+2. The earlier quadratic-bet package, including the periodic and logarithmic refinements, exact overlap certificate, C++ sweep, retained data, and figure.
+3. The further-conjectures package, including the positive-FGM proof and pure-optimal Player 2 classification.
+4. The optimization research package, including the earlier Newman extension checker, sparse dependent-hand LP, unrestricted raise MILP, and retained examples.
+
+All unique mathematical notes, code, retained data, and useful figures are included. Duplicate copies of the Newman extension note were identical; one canonical copy is retained. Intermediate TeX assembly fragments are replaced by the standalone manuscript. Temporary transfer metadata, compiler logs, executables, and the independent source paper are not repository contents.
+
+The [import manifest](import_manifest.json) records original file hashes before publication edits. Its relative source-package identifiers are provenance labels, not runtime paths. The [verification record](verification.json) identifies the public manuscript and checks performed during preparation.
+
+## Presentation and portability edits
+
+The public manuscript adds Christopher D. Long's author metadata to the audited source. Its mathematical body is unchanged. The original audited standalone source hash is
+
+```text
+798206061f59915e96014b6f18294b104a2da0c6e5f3c20cbb39d158a663e93d
+```
+
+Other publication edits standardize Markdown math, companion links, and true-loss/proxy notation; remove conversational hardware wording; label superseded overviews; and allow the plot to write into a separate output directory. The retained mathematical checkers, historical numerical data, and MILP implementation preserve their original algorithms.
+
+The quadratic material remains an active supplement. General nonconvergence is consolidated in the main paper, while the quadratic unit description, logarithmic law, optimal common-tail endpoint, and explicit certificate retain additional content.
+
+## Evidence and execution history
+
+The original numerical experiments ran in the research session's execution environment, not on the researcher's personal workstation. No recorded commercial-backend or GPU benchmark is claimed. The raise pilot is an aggregate historical record; the two newer positive profiles and LP exports are retained in full.
+
+During repository preparation, the exact Newman and quadratic certificate outputs were reproduced, the retained raise witnesses were independently checked, and the numerical programs were smoke-checked. See [audit and verification record](audit-record.md).
+
+The audits were independent review passes within the AI-assisted research workflow. They are not external peer review or proof-assistant verification. Attribution to upstream results is explicit, and publication priority beyond the cited source has not been established.
+
+## License and citation
+
+Original research text, source code, data, and figures in this repository are provided under the [MIT license](../LICENSE), copyright 2026 Christopher D. Long. Third-party tools retain their own licenses. [CITATION.cff](../CITATION.cff) supplies repository citation metadata; cite the relevant manuscript or note when referring to a particular theorem.

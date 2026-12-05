@@ -1,0 +1,13 @@
+/build/
+__pycache__/
+*.py[cod]
+.venv/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.tmp
+research/quadratic-bets/quadratic_loss_probe
+.DS_Store

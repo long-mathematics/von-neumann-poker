@@ -1,0 +1,6 @@
+# Optional numerical, optimization, and plotting dependencies.
+# The exact checks in `make check` need only Python's standard library.
+numpy>=1.23
+scipy>=1.9
+matplotlib>=3.6
+# Optional: gurobipy, installed separately with a usable Gurobi license.

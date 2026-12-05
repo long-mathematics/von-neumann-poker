@@ -1,0 +1,61 @@
+{
+  "status": "All exact checks passed",
+  "counts": {
+    "objective_identities": 880,
+    "exact_values": 390,
+    "arithmetic_checks": 275,
+    "saturation_checks": 48
+  },
+  "saturation_cutoffs": [
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      17
+    ],
+    [
+      6,
+      21
+    ],
+    [
+      7,
+      26
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      9,
+      39
+    ],
+    [
+      10,
+      46
+    ],
+    [
+      11,
+      53
+    ],
+    [
+      12,
+      61
+    ]
+  ],
+  "seconds": 2.36,
+  "scope": "Checks of new formulas against Theorem 45; not Lean verification or priority audit"
+}

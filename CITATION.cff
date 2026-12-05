@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the relevant manuscript or research note and this repository."
+title: "von Neumann poker: Diophantine growth, distributions, and deterministic strategies"
+type: software
+authors:
+  - family-names: Long
+    given-names: Christopher D.
+repository-code: "https://github.com/long-mathematics/von-neumann-poker"
+url: "https://github.com/long-mathematics/von-neumann-poker"
+license: MIT
+date-released: 2026-12-05
+keywords:
+  - game theory
+  - von Neumann poker
+  - Diophantine approximation
+  - continued fractions
+  - lattice distributions
+  - integer optimization
