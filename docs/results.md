@@ -12,7 +12,7 @@ Let $W(n)=n(n-1)(V(n)-V_1(n))$, $Y_n=W(n)/n^{2/3}$, $\alpha=b/(b+2)$, and $P_N=(
 |---|---|
 | Ordinary empirical convergence iff $b$ is rational; rational limit $\delta_0$ | Theorem 1.2; all $b>0$ |
 | $W(n)=o(n)$ | Every irrational $b$; Lemma 3.1 |
-| Exact upper logarithmic exponent $2(\mu(b)-1)/(2\mu(b)-1)$; lower exponent zero | Theorem 1.1; value one at infinite irrationality exponent |
+| Exact upper power-growth exponent $2(\mu(b)-1)/(2\mu(b)-1)$; lower exponent zero | Theorem 1.1; value one at infinite irrationality exponent |
 | $W(n)=O(n^\gamma)\iff q_{k+1}=O(q_k^{\gamma/[2(1-\gamma)]})$ | Every $2/3\le\gamma<1$; Theorem 1.1 |
 | No irrational bet has a uniform power smaller than $2/3$ | Theorem 1.1 |
 | Quantitative escape at $N_k=q_kq_{k+1}^2$ | Proposition 6.1: bounded mass is $O_{b,M}((q_k/q_{k+1})^{1/3}+q_{k+1}^{-1})$ |
@@ -21,6 +21,62 @@ Let $W(n)=n(n-1)(V(n)-V_1(n))$, $Y_n=W(n)/n^{2/3}$, $\alpha=b/(b+2)$, and $P_N=(
 | Common exact $z^{3/2}$ lower tail for bounded type | Corollary 7.6; positive interval of validity, endpoint not claimed optimal in this generality |
 
 The finite-game dependencies are the source's Theorem 15 and Lemma 27. The manuscript supplies the asymptotic proofs, including rational Möbius invariance of the irrationality exponent. These are analytic results; no numerical scan is a premise.
+
+## Logarithmic growth, metric spectrum, and nonperiodic laws
+
+Proofs: [metric extensions](../research/diophantine-extensions/metric_extensions.md) and [bounded-type logarithmic laws](../research/diophantine-extensions/bounded_type_logarithmic_laws.md). These extend the main manuscript; the original PDF remains the source for its stated theorems.
+
+For every irrational bet and every $\eta\ge0$,
+
+```math
+W(n)=O\!\left(n^{2/3}(\log n)^\eta\right)
+\iff q_{k+1}=O\!\left(q_k(\log q_k)^{3\eta/2}\right)
+\iff\inf_{q\ge2}q(\log q)^{3\eta/2}\|q\alpha\|>0.
+```
+
+The exact second-order exponent is
+
+```math
+\limsup_n\frac{\log(1+Y_n)}{\log\log n}
+=\frac23\limsup_k\frac{\log(q_{k+1}/q_k)}{\log\log q_k},
+```
+
+with infinity allowed. For Lebesgue-almost every positive bet, simultaneously for every real $\eta$, the logarithmic bound holds exactly when $\eta>2/3$. In particular, the bound at $\eta=2/3$ fails, and the second-order exponent equals $2/3$. These are envelope statements; they do not assert pointwise asymptotics or empirical convergence.
+
+Let $G(b)=\limsup_n\log(1+W_b(n))/\log n$. In every nonempty open interval $I\subset(0,\infty)$,
+
+```math
+\dim_H\{b\in I:G(b)=\gamma\}
+=\dim_H\{b\in I:G(b)\ge\gamma\}
+=\frac{4(1-\gamma)}{2-\gamma}
+\quad(2/3\le\gamma<1).
+```
+
+At $\gamma=1$ both dimensions are zero. The metric inputs are the classical Khintchine theorem and the exact irrationality-exponent dimension theorem; their attribution and primary references are given in the note.
+
+For bounded-type bets define
+
+```math
+\mathcal L_N=\frac1{H_N}\sum_{n=2}^N\frac1n\delta_{Y_n},
+\quad H_N=\sum_{n=2}^N\frac1n,
+\quad\rho_T=\frac1T\int_0^T\delta_{g_{e^t}L_\alpha}\,dt.
+```
+
+The complete logarithmic-law cluster set is
+
+```math
+\left\{\int\mu_{\Lambda,b}\,d\rho(\Lambda):
+\rho\in\operatorname{Acc}(\rho_T)\right\}.
+```
+
+Convergence of the lattice occupation measures is sufficient for a logarithmic poker law. The exact criterion is that all displayed mixtures coincide; injectivity of the mixture map is not assumed. An explicit counterexample has
+
+```math
+\alpha=[0;1^{L_1},2^{L_2},1^{L_3},2^{L_4},\ldots],
+\qquad L_j=2^{2^j},\qquad b=\frac{2\alpha}{1-\alpha}.
+```
+
+Its partial quotients are bounded, but its logarithmic empirical distributions have two distinct subsequential limits. The proof uses explicit continued-fraction shadowing and exact first-overlap geometry. An almost-everywhere logarithmic law for unbounded-type bets remains open here.
 
 ## Quadratic irrational refinements
 
@@ -44,7 +100,7 @@ The retained 40-million-deck sweep uses a stable proxy for the loss and long-dou
 
 The opening bets are integers $1,\ldots,b$, with no raises. These conclusions use the source's Theorem 45 and the scalar identities proved in the notes.
 
-Proofs: [value, correction, and saturation](../research/newman/newman_extension_notes.md); [pure optimal second-player strategies](../research/newman/newman_pure_player2_notes.md).
+Proofs: [value, correction, and saturation](../research/newman/newman_extension_notes.md); [exact leading constant](../research/newman/newman_leading_constant.md); [pure optimal second-player strategies](../research/newman/newman_pure_player2_notes.md).
 
 - Exact lattice representation of the value and a four-candidate formula using $O(b)$ rational arithmetic operations. This is an arithmetic-operation statement, not a linear bit-complexity claim.
 - For every integer cap $b\ge2$, the periodic correction is nonpositive, vanishes exactly in residues $0,1$ modulo the source's period, and is invariant under $n\mapsto1-n$ modulo that period.
@@ -55,6 +111,16 @@ Proofs: [value, correction, and saturation](../research/newman/newman_extension_
   ```
 
 - Strict approach to the continuous integer-bet limit with error $\Theta(n^{-3/2})$ for the unlimited-cap finite game.
+- The sharper asymptotic, with $u=3/(4\pi^2-36)$ and $V_\infty=1-u$,
+
+  ```math
+  V_\infty-V(n,\infty)
+  \sim Cn^{-3/2},\qquad
+  C=\frac{(\sqrt2-1)\zeta(3/2)\sqrt u}{\pi}
+  =0.3198746222940454094\ldots.
+  ```
+
+  The proof reduces optimization to a bounded remainder and evaluates the scaling limit of an infinite rounding energy. It uses positive integer bets and stabilization of finite caps.
 - Complete classification of Player 2's separate pure optimality for all integer caps $b\ge2$, including the exceptional pairs $(b,n)=(2,5),(3,9),(4,14)$ and the two-card game.
 
 For example, when $b=2$, Player 2 has a pure optimal strategy exactly for
@@ -64,6 +130,27 @@ n\in\{2,5\}\quad\text{or}\quad n\bmod41\in\{0,1,7,14,21,28,35\}.
 ```
 
 The notes contain the proofs and finite reductions. Two standard-library checkers independently compare the formulas with the source objective and reproduce exact certificates. Player 1's separate pure-optimality classification remains open here.
+
+## Three-player threshold-equilibrium densities
+
+Proof: [density theorem](../research/three-player/three_player_density.md), using the source's Theorems 77–78 and Corollary 79. This counts deck sizes supporting the specified family in which Player 1 bets below and above two thresholds and both callers use the same upper threshold.
+
+Let $A,B,C$ be the continuous thresholds, and put
+
+```math
+L=(2b+3)C-b,\qquad
+K=(2b+3)A+\frac{L(b+3)C}{3A}+\frac{bB}{3B-C}.
+```
+
+If $1,A,B,C$ are rationally independent, the natural density is exactly
+
+```math
+d_b=\frac{(2b+3)A}{K}.
+```
+
+Degree-eight irreducibility certificates establish the hypothesis for $b=1,2,3,4$. The respective densities are approximately $0.0824268668$, $0.0451085084$, $0.0258034439$, and $0.0157239807$. Analytic dependence on the bet proves the formula for all positive bets outside a countable exceptional set.
+
+The proof includes bounded deviations of every sufficiently large finite equilibrium and injectivity of the limiting parallelepiped modulo the integer lattice. It does not classify other pure equilibrium forms or settle the exceptional parameters. The [checker](../research/three-player/verify_three_player_density.py) reconstructs the four polynomials and their finite-field certificates.
 
 ## Dependent continuous hands
 
@@ -75,7 +162,22 @@ b(1-m_2)>(b+2)m_1.
 
 The calling probability on the middle interval is consequently strictly above $1/(b+1)$, with its unique maximum at $1/2$. See [the sign proof](../research/dependent-hands/fgm_positive_sign_proof.md).
 
-The [polynomial-copula notes](../research/dependent-hands/dependent_hands_research_notes.md) contain further exact density/correlation calculations and a sparse numerical LP. Claims about continuum equilibrium phases or necessary mixing beyond the proved sign theorem remain exploratory.
+For negative dependence, write $q=-\theta$. The [transition theorem](../research/dependent-hands/negative_fgm_transition.md) proves that a lowest-hand transition exists for every $b>0$, and every transition lies in
+
+```math
+\sqrt2-1<q<1.
+```
+
+Exact elimination and Sturm certificates prove uniqueness for bets 1 and 2:
+
+```math
+q_c(1)=0.669003112286528044\ldots,\qquad
+q_c(2)=0.583941121752823257\ldots.
+```
+
+The retained integer polynomial, rational guard intervals, Sturm signs, and rational root enclosures are independently recomputed by the [verification program](../research/dependent-hands/verify_fgm_b1_b2.py). Analytic existence supplies a physical zero; the single eliminant root in the entire physical guard interval then establishes uniqueness without assuming every elimination root is physical. Uniqueness for every positive bet remains open.
+
+The [polynomial-copula notes](../research/dependent-hands/dependent_hands_research_notes.md) contain further exact density/correlation calculations and a sparse numerical LP. For that richer polynomial-copula family, the grid calculations remain exploratory evidence for continuum phases and necessary mixing.
 
 ## Games with one raise
 

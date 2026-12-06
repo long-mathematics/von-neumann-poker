@@ -22,6 +22,33 @@ The same command independently verifies both retained raise witnesses by evaluat
 
 These checks support the analytic proofs and finite reductions. They are not a proof-assistant formalization or a replacement for the infinite arguments.
 
+## Exact symbolic theory certificates
+
+The three-player and negative-FGM extensions require SymPy 1.14.0, pinned separately from the numerical optimization dependencies:
+
+```bash
+python3 -m pip install -r requirements-theory.txt
+make check-theory
+```
+
+This runs two exact certificate programs and writes `build/theory_verification.json`:
+
+| Checker | Scope |
+|---|---|
+| Three-player density | The threshold-elimination identity; four degree-eight finite-field irreducibility certificates for bets 1–4; four rank-four coefficient checks excluding rational relations |
+| Negative-FGM transitions | Full resultant reconstruction and factorization; two degree-23 specialized polynomials; physical guard intervals; Sturm root counts; rational root enclosures |
+
+The negative-FGM checker also computes the two Sturm sequences with a separate standard-library rational-polynomial implementation and compares all 96 endpoint signs with the symbolic implementation. Informational decimal fields are excluded from proof inputs. The programs use explicit verification conditions that remain active under Python's `-O` option.
+
+To run either checker on its own:
+
+```bash
+python3 research/three-player/verify_three_player_density.py
+python3 research/dependent-hands/verify_fgm_b1_b2.py
+```
+
+The geometric density argument, physical transition existence, Newman leading-constant asymptotic, metric consequences, and logarithmic-law proofs are analytic arguments in their respective notes. Exact polynomial computation checks their finite algebraic inputs; it does not replace those analytic arguments. The retained [publication check record](theory_extensions_verification.json) describes the environment and evidence scope.
+
 ## Compile the manuscript
 
 With Tectonic installed:
@@ -95,4 +122,4 @@ The supplied script evaluates the fixed-bet-$2$ polynomial-copula example on a g
 
 ## Continuous integration
 
-The GitHub Actions workflow runs `make check` and `make check-numerics` on Python 3.12. Actions are pinned to full commit hashes. CI requires no proprietary solver and does not rerun the 40-million-deck illustration.
+The GitHub Actions workflow runs `make check`, installs `requirements-theory.txt`, runs `make check-theory`, and then runs `make check-numerics` on Python 3.12. Actions are pinned to full commit hashes. CI requires no proprietary solver and does not rerun the 40-million-deck illustration.

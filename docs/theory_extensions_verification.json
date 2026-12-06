@@ -1,0 +1,126 @@
+{
+  "status": "all exact theory certificates passed",
+  "python_version": "3.12.16",
+  "sympy_version": "1.14.0",
+  "elapsed_seconds": 1.8907732469997427,
+  "checks": [
+    {
+      "script": "research/three-player/verify_three_player_density.py",
+      "elapsed_seconds": 0.13146335800047382,
+      "status": "passed",
+      "scope": "Exact algebraic input for the canonical equal-caller-threshold density theorem",
+      "symbolic_elimination_identities": 1,
+      "cases": [
+        {
+          "bet": 1,
+          "degree": 8,
+          "prime": 11,
+          "finite_field_irreducibility_checks": 2,
+          "rational_relation_rank": 4
+        },
+        {
+          "bet": 2,
+          "degree": 8,
+          "prime": 37,
+          "finite_field_irreducibility_checks": 2,
+          "rational_relation_rank": 4
+        },
+        {
+          "bet": 3,
+          "degree": 8,
+          "prime": 11,
+          "finite_field_irreducibility_checks": 2,
+          "rational_relation_rank": 4
+        },
+        {
+          "bet": 4,
+          "degree": 8,
+          "prime": 151,
+          "finite_field_irreducibility_checks": 2,
+          "rational_relation_rank": 4
+        }
+      ],
+      "decimal_inputs_used": false
+    },
+    {
+      "script": "research/dependent-hands/verify_fgm_b1_b2.py",
+      "elapsed_seconds": 1.7521367669996835,
+      "status": "passed",
+      "scope": "Exact elimination and root certificates; physical existence is established in the proof note",
+      "resultant_identity_checked": true,
+      "critical_polynomial_bidegree": [
+        18,
+        23
+      ],
+      "critical_polynomial_terms": 326,
+      "cases": [
+        {
+          "bet": 1,
+          "degree": 23,
+          "sturm_chain_length": 24,
+          "sturm_variations": [
+            9,
+            8
+          ],
+          "root_count": 1,
+          "rational_root_isolations_checked": 2,
+          "independent_fraction_sturm_agrees": true
+        },
+        {
+          "bet": 2,
+          "degree": 23,
+          "sturm_chain_length": 24,
+          "sturm_variations": [
+            9,
+            8
+          ],
+          "root_count": 1,
+          "rational_root_isolations_checked": 2,
+          "independent_fraction_sturm_agrees": true
+        }
+      ],
+      "informational_fields_excluded": [
+        "q_decimal"
+      ]
+    }
+  ],
+  "scope": "Exact finite algebraic certificates; the analytic theorems are proved in the accompanying notes.",
+  "date": "2026-12-05",
+  "repository": "https://github.com/long-mathematics/von-neumann-poker",
+  "basis_commit": "14b0c8770c1467f04e3f682cedea5a0afe1279f9",
+  "source_record": "https://zenodo.org/records/24840890",
+  "author": "Christopher D. Long",
+  "core_exact_checks": "make check passed during integration; three saved exact certificates and both retained raise witnesses reproduced",
+  "analytic_proofs": [
+    "research/three-player/three_player_density.md",
+    "research/newman/newman_leading_constant.md",
+    "research/diophantine-extensions/metric_extensions.md",
+    "research/diophantine-extensions/bounded_type_logarithmic_laws.md",
+    "research/dependent-hands/negative_fgm_transition.md"
+  ],
+  "evidence_scope": {
+    "analytic": "The asymptotic and dynamical arguments are proved in the listed notes.",
+    "exact_algebra": "Finite-field irreducibility, resultant identities, Sturm counts, and rational enclosures are exact.",
+    "publication_review": "Independent derivation/review passes within the research workflow; no external peer review or proof-assistant verification is claimed.",
+    "hardware": "Recorded computations ran in the research execution environment; no run on the personal Ryzen workstation is claimed."
+  },
+  "preserved_numerical_illustration": {
+    "observable": "n^(3/2) (V_infinity - V(n,infinity)) for positive integer-bet Newman poker",
+    "precision_decimal_digits": 60,
+    "method": "Stable capped scalar formula, using cap floor(sqrt(6n))+1 and the four half-integer candidates; evaluated with mpmath.",
+    "source": "Original theory-extension research calculation",
+    "scaled_gap_by_deck_size": {
+      "100": "0.3254811792807407",
+      "1000": "0.317265028046611089",
+      "10000": "0.327377745131339104",
+      "100000": "0.32083038881439601",
+      "1000000": "0.318773807286321071"
+    },
+    "leading_constant_decimal": "0.31987462229404540942702990263105850312470894210601",
+    "role": "Numerical illustration only; these values are not proof inputs."
+  },
+  "certificate_sha256": {
+    "research/dependent-hands/fgm_critical_polynomial.txt": "236f4e1175eb9d4051a3365fdbd15a2cd878202e767bfc01ede8a54c704c5f72",
+    "research/dependent-hands/fgm_b1_b2_sturm_certificate.json": "362769e8aa227701e277fb7b043873e53a095d5a8b4bc65746ac10500c01f5a1"
+  }
+}

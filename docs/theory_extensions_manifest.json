@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-05",
+  "basis_commit": "14b0c8770c1467f04e3f682cedea5a0afe1279f9",
+  "source_package": "poker_next_theory_2026-12-05",
+  "note": "Source package identifiers are provenance labels, not runtime paths. The saved package standardized Markdown fences; the working draft hash records the earlier import input separately.",
+  "files": [
+    {
+      "path": "research/three-player/three_player_density.md",
+      "source_file": "three_player_density.md",
+      "original_saved_sha256": "cd94d7d66bff82e76e636bbb3f6a214e9c90ef7ce5f1a66647a6631ed4c923c4",
+      "working_draft_sha256": "cd94d7d66bff82e76e636bbb3f6a214e9c90ef7ce5f1a66647a6631ed4c923c4",
+      "public_sha256": "5fee3ac448a4160b44009c66f545807c68e41cd6bd5aa9ea27c48c7cb3d01c51",
+      "changed_for_publication": true,
+      "publication_note": "Presentation, cross-reference, and scope edits; mathematical assertions preserved."
+    },
+    {
+      "path": "research/three-player/verify_three_player_density.py",
+      "source_file": "verify_three_player_density.py",
+      "original_saved_sha256": "d0e326037f491f09f19bd2d61b9c6982f1d139587155885ac10b6f04577a2929",
+      "working_draft_sha256": "d0e326037f491f09f19bd2d61b9c6982f1d139587155885ac10b6f04577a2929",
+      "public_sha256": "3716f40a1fb8be9751787460fb1ee31a60b2ab2f7c972440bfa0018cdbe6746d",
+      "changed_for_publication": true,
+      "publication_note": "Certificate calculations preserved and extended with explicit checks and reproducible reports; FGM additionally includes an independent rational Sturm implementation."
+    },
+    {
+      "path": "research/newman/newman_leading_constant.md",
+      "source_file": "newman_leading_constant.md",
+      "original_saved_sha256": "d2a0af7c05861f68caa34e2e8b32129ef327bc1fa985ae44fe9b9a688284b0d2",
+      "working_draft_sha256": "5d0c601fbcaeb3667a9e7c1df6b2884c9e7a7f2cecd5ba5b8879b0b27a54ab7c",
+      "public_sha256": "9993718e25c86770cd1467617e233766943f1b216980f15a638925466a5a6305",
+      "changed_for_publication": true,
+      "publication_note": "Presentation, cross-reference, and scope edits; mathematical assertions preserved."
+    },
+    {
+      "path": "research/diophantine-extensions/metric_extensions.md",
+      "source_file": "metric_extensions.md",
+      "original_saved_sha256": "5bab6d6c86e3e1adb0576e395b342e900134bfeab3ef5087d50e34f722af0c13",
+      "working_draft_sha256": "79948c8617b037f3ea01665d57fc571fc3d80cca38d5d43d2b220133a136cffe",
+      "public_sha256": "ad5762a547ec9b3df4645715384f8570220b6cca6c7c469a8f81873368364662",
+      "changed_for_publication": true,
+      "publication_note": "Duplicate logarithmic-transfer proof consolidated into bounded_type_logarithmic_laws.md; growth and dimension proofs preserved, attribution expanded."
+    },
+    {
+      "path": "research/diophantine-extensions/bounded_type_logarithmic_laws.md",
+      "source_file": "bounded_type_logarithmic_laws.md",
+      "original_saved_sha256": "35cbe021c4551dd701988fe027a6a713d659892114ca54177169fad779ce1ac0",
+      "working_draft_sha256": "fe43546c22dda30b65a55c9939e2839a51a433287877a355961f7bc3f62818a4",
+      "public_sha256": "9c79ce46e2226122f45c2640cc301976b50ff5eac68c225cb30d90a3807827aa",
+      "changed_for_publication": true,
+      "publication_note": "Presentation, cross-reference, and scope edits; mathematical assertions preserved."
+    },
+    {
+      "path": "research/dependent-hands/negative_fgm_transition.md",
+      "source_file": "negative_fgm_transition.md",
+      "original_saved_sha256": "73cdc11c079ed872472eb91b4c677ad14b0a65b94acd3361cc10b1ead570ddfc",
+      "working_draft_sha256": "73cdc11c079ed872472eb91b4c677ad14b0a65b94acd3361cc10b1ead570ddfc",
+      "public_sha256": "15cf1e8a43ad29fe640cd3d2d9b3fe8ad6bf0522a4dc16fc41cd51296c6eedac",
+      "changed_for_publication": true,
+      "publication_note": "Equations typeset and notation clarified; unrelated research priorities moved to central open problems."
+    },
+    {
+      "path": "research/dependent-hands/verify_fgm_b1_b2.py",
+      "source_file": "verify_fgm_b1_b2.py",
+      "original_saved_sha256": "e10d2a0ef2e22bdbe7642eec4fc19d44f3afa8c62b4ef2edea44c3e7a96f0ae9",
+      "working_draft_sha256": "e10d2a0ef2e22bdbe7642eec4fc19d44f3afa8c62b4ef2edea44c3e7a96f0ae9",
+      "public_sha256": "d40863a62bfccf9f6c05f57fa96dac62d2678e7926ba5093b6321a861e7e2d85",
+      "changed_for_publication": true,
+      "publication_note": "Certificate calculations preserved and extended with explicit checks and reproducible reports; FGM additionally includes an independent rational Sturm implementation."
+    },
+    {
+      "path": "research/dependent-hands/fgm_critical_polynomial.txt",
+      "source_file": "fgm_critical_polynomial.txt",
+      "original_saved_sha256": "236f4e1175eb9d4051a3365fdbd15a2cd878202e767bfc01ede8a54c704c5f72",
+      "working_draft_sha256": "236f4e1175eb9d4051a3365fdbd15a2cd878202e767bfc01ede8a54c704c5f72",
+      "public_sha256": "236f4e1175eb9d4051a3365fdbd15a2cd878202e767bfc01ede8a54c704c5f72",
+      "changed_for_publication": false,
+      "publication_note": "Original bytes preserved."
+    },
+    {
+      "path": "research/dependent-hands/fgm_b1_b2_sturm_certificate.json",
+      "source_file": "fgm_b1_b2_sturm_certificate.json",
+      "original_saved_sha256": "362769e8aa227701e277fb7b043873e53a095d5a8b4bc65746ac10500c01f5a1",
+      "working_draft_sha256": "362769e8aa227701e277fb7b043873e53a095d5a8b4bc65746ac10500c01f5a1",
+      "public_sha256": "362769e8aa227701e277fb7b043873e53a095d5a8b4bc65746ac10500c01f5a1",
+      "changed_for_publication": false,
+      "publication_note": "Original bytes preserved."
+    }
+  ],
+  "consolidations": [
+    {
+      "source_file": "README.md",
+      "destination": "README.md, docs/results.md, docs/open-problems.md, and the topic READMEs",
+      "reason": "Overview and priorities integrated into current navigation and status catalogues."
+    },
+    {
+      "source_file": "verification.json",
+      "destination": "docs/theory_extensions_verification.json",
+      "reason": "Fresh exact certificate report retained with the original labelled Newman numerical illustrations."
+    },
+    {
+      "working_draft_file": "fgm_resultant.txt",
+      "destination": "research/dependent-hands/verify_fgm_b1_b2.py",
+      "reason": "The redundant full resultant is reconstructed exactly from the three physical equations; the irreducible candidate polynomial is retained in full."
+    }
+  ]
+}

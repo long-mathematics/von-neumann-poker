@@ -1,8 +1,34 @@
 # Dependent hands
 
+The Farlie–Gumbel–Morgenstern (FGM) model has density $1+\theta(1-2x)(1-2y)$ on the unit square and a fixed positive opening bet. The source is Kulhia and Kuikanmäki, [Theorems 40–41](https://zenodo.org/records/24840890).
+
 ## Proved positive-FGM sign result
 
 The [FGM sign proof](fgm_positive_sign_proof.md) resolves the sign of the parameter $\mu$ in the source's Theorem 41 for every $b>0$ and $0<\theta\le1$. It proves the stronger endpoint inequality $b(1-m_2)>(b+2)m_1$ and the resulting shape of the middle-interval calling probability.
+
+## Negative-FGM transitions
+
+The [negative-dependence theorem](negative_fgm_transition.md) proves that a lowest-hand betting transition exists for every $b>0$. Writing $q=-\theta$, every critical parameter satisfies
+
+```math
+\sqrt2-1<q<1.
+```
+
+The lowest hands bet throughout $0<q\le\sqrt2-1$ and check at $q=1$. For $b=1$ and $b=2$, exact resultant and Sturm certificates prove that the critical parameter is unique:
+
+| Bet $b$ | Unique $q_c(b)$, informational decimal |
+|---:|---:|
+| 1 | 0.669003112286528044… |
+| 2 | 0.583941121752823257… |
+
+The [critical polynomial](fgm_critical_polynomial.txt), [rational certificate](fgm_b1_b2_sturm_certificate.json), and [checker](verify_fgm_b1_b2.py) are retained together. From the repository root:
+
+```bash
+python3 -m pip install -r requirements-theory.txt
+python3 research/dependent-hands/verify_fgm_b1_b2.py
+```
+
+These symbolic checks also run under `make check-theory`. They reconstruct the polynomial elimination and verify the exact root counts and enclosures; the analytic proof establishes existence and controls which roots can represent an equilibrium transition.
 
 ## Polynomial-copula extension
 
@@ -15,4 +41,4 @@ python3 -m pip install -r requirements.txt
 python3 research/dependent-hands/dependent_hands_sparse_lp.py
 ```
 
-Grid values and mixing fractions are floating-point evidence, not certified continuum phase statements. The negative-FGM transition uniqueness question and the broader polynomial-copula phase classification remain open. See [open problems](../../docs/open-problems.md).
+Grid values and mixing fractions are floating-point evidence, not certified continuum phase statements. Negative-FGM transition uniqueness for arbitrary positive bets and the broader polynomial-copula phase classification remain open. See the [current research questions](../../docs/open-problems.md).

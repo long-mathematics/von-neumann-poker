@@ -6,9 +6,19 @@ The [results catalogue](results.md) records what is proved. The items here remai
 
 Player 2's classification is complete for integer caps $b\ge2$. The corresponding classification for Player 1 is not. The exact four-candidate value is a benchmark for integer feasibility formulations and arithmetic conjectures. Keep separate pure optimality distinct from existence of a pure equilibrium for both players.
 
+For the cap-two game, the source's §23.4 reports, only over $41\le n\le90$, the residue pattern
+
+```math
+n\bmod41\in\{0,1,2,16,17,18,24,25,26,40\}.
+```
+
+A concrete target is to prove or refute its eventual exactness and determine all small exceptions. The missing ingredient is a finite-state or block-extension reduction giving necessity as well as sufficiency; agreement over several periods is not an infinite proof.
+
 ## 2. Negative FGM dependence
 
-The positive-dependence sign question is resolved. The proposed unique transition for negative dependence is not. A useful target is a monotonicity argument for the relevant endpoint or free-boundary equations, with certified parameter ranges.
+The [negative-dependence note](../research/dependent-hands/negative_fgm_transition.md) proves existence of a lowest-hand transition for every positive bet and confines every transition to $\sqrt2-1<q<1$, where $q=-\theta$. Exact resultant/Sturm certificates prove uniqueness for bets 1 and 2.
+
+The remaining question is uniqueness for every positive bet. The three physical polynomial equations and the explicit eliminant provide an exact starting point. A monotonicity argument or a certified positivity decomposition could settle the general case. Strict decrease of a globally defined critical curve $q_c(b)$, and its conjectural limit $\sqrt2-1$ as $b\to\infty$, are further questions, not proved conclusions.
 
 ## 3. Pure equilibria with raises beyond the assumed threshold order
 
@@ -20,13 +30,29 @@ Positive witnesses can be certified exactly by the included checks. A negative c
 
 The two-parameter polynomial copula separates dependence not visible in Pearson correlation. The current grid LP provides exploratory evidence. Next steps are exact polynomial or interval verification of continuum best responses, followed by a phase classification. Grid mixing does not itself prove that every continuum equilibrium must randomize.
 
-## 5. Explicit distribution formulas and logarithmic laws beyond the quadratic case
+## 5. Noncompact logarithmic laws and explicit distributions
 
-The ordinary rational–irrational classification and the exact growth exponent are complete. Quadratic bets also have a proved logarithmic distribution. The general theorem makes no logarithmic-limit assertion for arbitrary irrational bets.
+The ordinary rational–irrational classification, exact power exponent, sharp logarithmic-bound criterion, and metric dimension spectrum are complete. For bounded-type bets, the [logarithmic-law notes](../research/diophantine-extensions/bounded_type_logarithmic_laws.md) give the complete occupation-mixture cluster criterion and an explicit example with no logarithmic limit. Thus the blanket assertion that every bounded-type bet has a logarithmic law is false.
 
-Useful further questions include explicit piecewise formulas and rigorously enclosed moments for selected quadratic bets, optimal common-tail endpoints in broader bounded-type classes, quantitative convergence to subsequential laws, and conditions for logarithmic limits in nonperiodic settings.
+The principal next target is a logarithmic distribution for almost every irrational bet, with the candidate law given by the Haar average of the affine-lattice cost laws. The compact proof needs additional control of cusp visits and affine-translation resonances. The proved almost-everywhere growth envelope does not establish this distributional assertion.
 
-## 6. Verification and richer finite games
+Other questions include explicit piecewise formulas and rigorously enclosed moments for selected quadratic bets, optimal common-tail endpoints in broader bounded-type classes, quantitative convergence to subsequential laws, and injectivity or degeneracies of the occupation-measure mixture map. Unbounded moments need separate tail estimates and uniform integrability.
+
+## 6. Three-player equilibrium densities beyond the generic threshold theorem
+
+The [density theorem](../research/three-player/three_player_density.md) settles the source's equal-caller-threshold family for bets 1–4 and for every positive bet outside a countable exceptional set. It leaves:
+
+- A classification of the exceptional bet parameters and the density at those parameters.
+- Effective error terms for the counting function.
+- The contribution of other threshold arrangements or unrestricted pure equilibrium forms.
+
+The proved density counts the specified family; it is not a classification of all deck sizes admitting some pure equilibrium.
+
+## 7. Further terms in the unlimited integer-bet Newman asymptotic
+
+The [leading-constant theorem](../research/newman/newman_leading_constant.md) replaces the order estimate by an exact asymptotic equivalent involving $\zeta(3/2)$. A useful next problem is an effective remainder and the structure of any oscillatory second correction. The infinite rounding-energy representation isolates the arithmetic quantity that must be controlled.
+
+## 8. Verification and richer finite games
 
 Proof-assistant formalization, rational primal-dual certificates for mixed raised-bet values, repeated ranks, multiple response bet sizes, and longer finite betting trees are potential extensions. The existing tools do not implement all of these models.
 

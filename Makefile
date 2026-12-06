@@ -4,10 +4,13 @@ CXXFLAGS ?= -O3 -std=c++17
 PAPER_DIR = papers/diophantine-distributions
 PAPER = poker_diophantine_distribution
 
-.PHONY: check check-numerics paper figures
+.PHONY: check check-theory check-numerics paper figures
 
 check:
 	$(PYTHON) scripts/verify_exact.py
+
+check-theory:
+	$(PYTHON) scripts/check_theory_extensions.py
 
 build/quadratic_loss_probe: research/quadratic-bets/quadratic_loss_probe.cpp
 	mkdir -p build

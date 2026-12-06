@@ -118,7 +118,7 @@
       "path": "research/newman/newman_extension_notes.md",
       "source_package": "restored_poker/poker_further_conjectures/newman_extension_notes.md",
       "original_sha256": "d19ad73985fabe24a56470a93834fd9c19b4591a62c7a0c194c1cd27c481ce98",
-      "public_sha256": "4a87d5fb3ebd19427ae11a02c88540188e57040f4645233027721f23b831e5f2",
+      "public_sha256": "f3807cb2f2082ff4aa47e463d18c1df526d9389dae094831b64db086c7da409f",
       "changed_for_publication": true
     },
     {
@@ -246,6 +246,14 @@
       "original_sha256": "a1bd735b1b1ed53eed3653aaa119777a89249064613f2e025587011ab1bc1921",
       "public_sha256": "e5966cc9a0841ed8743010b998889d67183b22491f09086a423aa61cc7271db2",
       "changed_for_publication": true
+    }
+  ],
+  "subsequent_publication_revisions": [
+    {
+      "path": "research/newman/newman_extension_notes.md",
+      "previous_public_sha256": "4a87d5fb3ebd19427ae11a02c88540188e57040f4645233027721f23b831e5f2",
+      "public_sha256": "f3807cb2f2082ff4aa47e463d18c1df526d9389dae094831b64db086c7da409f",
+      "reason": "Added a pointer to the subsequent leading-constant refinement; the earlier proof is preserved."
     }
   ]
 }

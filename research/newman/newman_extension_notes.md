@@ -358,6 +358,15 @@ also follows. Formula (7) remains the exact result.
 
 ## 8. Exact order of approach to the unlimited-bet limit
 
+**Leading constant refinement.** The [exact leading-constant note](newman_leading_constant.md) strengthens the order estimate proved below to
+
+```math
+V_\infty-V(n,\infty)\sim
+\frac{(\sqrt2-1)\zeta(3/2)\sqrt{u_\infty}}{\pi}\,n^{-3/2}.
+```
+
+The original order proof is retained here.
+
 Let
 
 ```math

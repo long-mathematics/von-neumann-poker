@@ -11,7 +11,11 @@ The investigated source-code snapshot was [jaakkokulhia/game-theory-pack at 0d1d
 | Distribution and growth | Theorem 15 and Lemma 27; the exact finite-game optimization and bounded mixed-value correction |
 | Quadratic phase laws | The same finite-game interface; subsequent lattice, unit, and averaging arguments are supplied in the notes |
 | Newman extensions | Theorem 45's scalar objective; saturation is interpreted in the source's finite-support setting |
+| Newman leading constant | The same scalar objective and its infinite rounding-energy reformulation; the scaling integral and zeta evaluation are supplied here |
 | Positive-FGM sign | The endpoint equations and bounds in Theorem 41 |
+| Negative-FGM transitions | Theorem 40 and §23.3; boundary parametrization, existence/window, elimination, and the two uniqueness certificates are supplied here |
+| Three-player density | Theorems 77–78, Corollary 79, and §23.5; bounded deviations, torus injectivity, algebraic independence, and the density proof are supplied here |
+| Metric and logarithmic extensions | The completed manuscript's upper/excursion estimates and compact prefix theorem, combined with the classical metric Diophantine results cited in the notes |
 | Raise investigation | Theorem 62, Corollary 63, Table 14, and the remaining unrestricted existence question |
 
 The ordinary continued-fraction facts used in the main paper are referenced to Hardy and Wright, *An Introduction to the Theory of Numbers*, sixth edition, Chapters X–XI.
@@ -24,10 +28,13 @@ The repository consolidates work developed on 5 December 2026:
 2. The earlier quadratic-bet package, including the periodic and logarithmic refinements, exact overlap certificate, C++ sweep, retained data, and figure.
 3. The further-conjectures package, including the positive-FGM proof and pure-optimal Player 2 classification.
 4. The optimization research package, including the earlier Newman extension checker, sparse dependent-hand LP, unrestricted raise MILP, and retained examples.
+5. The subsequent theory package: three-player densities, the Newman leading constant, metric/logarithmic growth, bounded-type logarithmic laws and counterexample, and negative-FGM transitions with exact certificates.
 
 All unique mathematical notes, code, retained data, and useful figures are included. Duplicate copies of the Newman extension note were identical; one canonical copy is retained. Intermediate TeX assembly fragments are replaced by the standalone manuscript. Temporary transfer metadata, compiler logs, executables, and the independent source paper are not repository contents.
 
 The [import manifest](import_manifest.json) records original file hashes before publication edits. Its relative source-package identifiers are provenance labels, not runtime paths. The [verification record](verification.json) identifies the public manuscript and checks performed during preparation.
+
+The [theory-extension manifest](theory_extensions_manifest.json) records the later package's original and public file hashes. The [theory-extension verification record](theory_extensions_verification.json) records its symbolic certificate checks and distinguishes them from analytic proofs and numerical illustrations. The later results are published as companion notes; the original main manuscript's mathematical content is preserved.
 
 ## Presentation and portability edits
 
@@ -40,6 +47,8 @@ The public manuscript adds Christopher D. Long's author metadata to the audited 
 Display mathematics uses GitHub math fences to preserve double norm bars, set delimiters, and multiline formulas. Inline formulas use explicit delimiter macros where Markdown would consume backslashes. Other publication edits standardize Markdown math, companion links, and true-loss/proxy notation; remove conversational hardware wording; label superseded overviews; and allow the plot to write into a separate output directory. The retained mathematical checkers, historical numerical data, and MILP implementation preserve their original algorithms.
 
 The quadratic material remains an active supplement. General nonconvergence is consolidated in the main paper, while the quadratic unit description, logarithmic law, optimal common-tail endpoint, and explicit certificate retain additional content.
+
+The later theory notes remove draft-workflow wording, use the same Markdown math conventions, and link their hypotheses to the relevant existing results. The negative-FGM polynomial and rational certificate are preserved byte-for-byte. The new checkers add reproducible summaries and explicit dependency handling around the original algebraic calculations. General FGM uniqueness, unrestricted three-player equilibrium classification, and a typical unbounded-type logarithmic law remain explicitly open.
 
 ## Evidence and execution history
 

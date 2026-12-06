@@ -52,22 +52,54 @@ W_1(n)=O(n^\gamma)
 
 In particular, the bound $O(n^{2/3})$ holds exactly for bounded partial quotients. No irrational bet admits a smaller uniform power. The main paper also proves a quantitative escape estimate and an exact common $z^{3/2}$ lower tail for bounded-type bets.
 
+## Further theory
+
+The [Diophantine extensions](research/diophantine-extensions/README.md) sharpen this picture. For every irrational bet and every $\eta\ge0$,
+
+```math
+W_1(n)=O\!\left(n^{2/3}(\log n)^\eta\right)
+\iff q_{k+1}=O\!\left(q_k(\log q_k)^{3\eta/2}\right).
+```
+
+For almost every positive bet, this bound holds exactly when $\eta>2/3$; the endpoint bound fails. The exact Hausdorff dimension of the bet set with power growth exponent $\gamma\in[2/3,1)$ is $4(1-\gamma)/(2-\gamma)$.
+
+Logarithmic averaging has a complete occupation-measure criterion for bounded-type bets. An explicit continued fraction with alternating, rapidly lengthening blocks of 1s and 2s proves that bounded partial quotients alone do not guarantee a logarithmic distribution.
+
+Further results include an [exact three-player threshold-equilibrium density](research/three-player/README.md), the [leading Newman correction](research/newman/newman_leading_constant.md)
+
+```math
+V_\infty-V(n,\infty)
+\sim\frac{(\sqrt2-1)\zeta(3/2)}{\pi}
+\sqrt{\frac3{4\pi^2-36}}\,n^{-3/2},
+```
+
+and [negative-FGM transition theorems](research/dependent-hands/negative_fgm_transition.md): a transition exists for every positive bet, and exact algebraic certificates prove uniqueness for bets 1 and 2. Uniqueness for every bet remains open.
+
 ## Other results and research
 
 | Topic | Contents | Status |
 |---|---|---|
+| [Diophantine extensions](research/diophantine-extensions/README.md) | Sharp logarithmic growth, almost-everywhere endpoint behavior, Hausdorff spectrum, logarithmic occupation criterion, and a bounded-type counterexample | Analytic proofs; the almost-everywhere unbounded-type logarithmic distribution remains open |
 | [Quadratic bets](research/quadratic-bets/README.md) | Periodic phase laws, logarithmic distribution, exact common-tail endpoint, an exact $\sqrt2$ overlap certificate, and a preserved 40-million-deck numerical illustration | Proof notes and exact certificate; floating-point illustration separately identified |
-| [Finite Newman poker](research/newman/README.md) | Four-candidate exact value formula, correction sign/zeros/reflection, exact bet saturation, $\Theta(n^{-3/2})$ approach to the unlimited-cap limit, and complete pure-optimal Player 2 classification for integer caps $b\ge2$ | Proof notes and reproducible exact arithmetic checks |
-| [Dependent hands](research/dependent-hands/README.md) | Positive-FGM sign theorem, a polynomial-copula extension, sparse LP, and phase investigations | FGM sign proof complete; broader continuum questions remain open |
+| [Finite Newman poker](research/newman/README.md) | Four-candidate exact value, correction sign/zeros/reflection, exact saturation, the explicit $n^{-3/2}$ leading constant, and complete pure-optimal Player 2 classification for integer caps $b\ge2$ | Analytic proofs and reproducible exact arithmetic checks |
+| [Three-player poker](research/three-player/README.md) | Natural density of the equal-caller-threshold family for bets 1–4 and all positive bets outside a countable exceptional set | Analytic proof and exact degree-eight irreducibility certificates; unrestricted pure equilibrium forms remain open |
+| [Dependent hands](research/dependent-hands/README.md) | Positive-FGM sign, negative-FGM transition existence and window, unique transitions for bets 1 and 2, polynomial copulas and sparse LP | FGM proofs and exact resultant/Sturm certificates; general transition uniqueness and richer continuum phases remain open |
 | [Raises](research/raises/README.md) | Unrestricted pure-equilibrium MILP, exact positive-witness verification, two canonicalization lemmas, portable models, and retained experiments | Finite positive certificates; no general pure-existence classification |
 | [Research history](research/history/README.md) | Earlier distribution proof and research overviews | Historical snapshots with supersession notices |
 
 ## Quick verification
 
-Python 3.10 or newer is sufficient for all exact certificate checks:
+Python 3.10 or newer, with its standard library, runs the core exact certificates:
 
 ```bash
 make check
+```
+
+The three-player and negative-FGM algebraic certificates additionally use the pinned SymPy dependency:
+
+```bash
+python3 -m pip install -r requirements-theory.txt
+make check-theory
 ```
 
 To compile the paper with Tectonic:
@@ -80,6 +112,6 @@ NumPy and SciPy are required only for the optimization tools; Matplotlib is used
 
 ## Proof and evidence policy
 
-The distribution and growth results are analytic. The Newman notes provide proofs with exact arithmetic checks, and the quadratic example has an exact field-arithmetic certificate. A finite numerical sweep is supporting evidence; floating-point solver infeasibility is not an exact impossibility certificate. Historical pilot aggregates are labeled when raw profiles were not retained.
+The distribution, growth, logarithmic-law, and Newman leading-constant results are analytic. Exact certificates support the three-player algebraic independence and the two negative-FGM uniqueness cases. The other Newman notes provide proofs with exact arithmetic checks, and the quadratic example has an exact field-arithmetic certificate. A finite numerical sweep is supporting evidence; floating-point solver infeasibility is not an exact impossibility certificate. Historical pilot aggregates are labeled when raw profiles were not retained.
 
 These are research manuscripts with recorded audits, not proof-assistant formalizations or a claim of publication priority throughout the literature. The independent source paper is referenced rather than redistributed. Original material in this repository is released under the [MIT license](LICENSE).
