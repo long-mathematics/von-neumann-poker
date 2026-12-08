@@ -4,6 +4,17 @@ These notes extend the [main distribution and growth manuscript](../../papers/di
 
 Write $W_b(n)=n(n-1)(V(n)-V_1(n))$, $Y_n=W_b(n)/n^{2/3}$, and $\alpha=b/(b+2)$. Here $V(n)$ is the mixed-strategy value, and $V_1(n)$ is the first player's best guaranteed value under a pure-strategy restriction.
 
+## Effective algebraic bets
+
+[Effective algebraic bets from the announced Roth statement](effective_algebraic_bets.md) proves an explicit transfer from a supplied lower bound $\Vert q\alpha\Vert\ge K^{-1}q^{-1-\eta}$ to an all-deck bound for $W_b(n)$. Assuming the exact announced effective Roth proposition, it gives computable constants with
+
+```math
+W_b(n)\le C_{b,m}n^{(2m+4)/(3m+5)}
+\quad(m\ge0,\ n\ge2)
+```
+
+for every positive algebraic irrational bet. These exponents decrease to $2/3$, giving effective $O(n^{2/3+\varepsilon})$ for every positive accuracy parameter and an explicit cutoff for any requested value error. The note handles small denominators and small decks without a finite search. Its algebraic application is conditional on the supplied statement-only Roth announcement; the continued-fraction transfer and the quadratic endpoint are unconditional.
+
 ## Growth and metric refinements
 
 [Logarithmic growth bounds and the Hausdorff spectrum](metric_extensions.md) proves, for every irrational bet and every $\eta\ge0$,
@@ -50,6 +61,6 @@ The note also constructs an explicit nonquadratic bounded-type bet whose logarit
 
 ## Status and further questions
 
-Both notes contain analytic proofs. They require no optimization run or numerical certificate, and they leave the main manuscript unchanged. Growth envelopes and empirical distributions are separate assertions.
+The metric and bounded-type logarithmic notes contain analytic proofs. The effective algebraic-bet note explicitly separates its proved transfer from its announced external input. These companion notes require no optimization run or numerical certificate, and they leave the main manuscript unchanged. Growth envelopes and empirical distributions are separate assertions.
 
 An almost-everywhere logarithmic distribution for unbounded-type bets remains open in these notes. The missing step is a transfer argument controlling lattice cusp visits and affine-translation frequencies. Explicit quadratic CDFs, moments, and quantitative convergence estimates are further targets.

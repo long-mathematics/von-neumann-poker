@@ -16,9 +16,16 @@ The investigated source-code snapshot was [jaakkokulhia/game-theory-pack at 0d1d
 | Negative-FGM transitions | Theorem 40 and §23.3; boundary parametrization, existence/window, elimination, and the two uniqueness certificates are supplied here |
 | Three-player density | Theorems 77–78, Corollary 79, and §23.5; bounded deviations, torus injectivity, algebraic independence, and the density proof are supplied here |
 | Metric and logarithmic extensions | The completed manuscript's upper/excursion estimates and compact prefix theorem, combined with the classical metric Diophantine results cited in the notes |
+| Effective algebraic bets | The existing continued-fraction power criterion with explicit constants; the general algebraic application assumes the supplied announced effective Roth proposition |
 | Raise investigation | Theorem 62, Corollary 63, Table 14, and the remaining unrestricted existence question |
 
 The ordinary continued-fraction facts used in the main paper are referenced to Hardy and Wright, *An Introduction to the Theory of Numbers*, sixth edition, Chapters X–XI.
+
+### Announced effective Roth input: 7 December 2026 addition
+
+The [effective algebraic-bet note](../research/diophantine-extensions/effective_algebraic_bets.md) uses the exact proposition in `statements_only/EffectiveRoth.lean`, supplied in `statements_only.tar.gz` alongside the [ABC/Vojta announcement reference](https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results). The source member was read and its bytes checked against the archive. Its SHA-256 is `c7f5da17aac794d893f722db38bf2534de79d57581eecdd2e53d6f3cf576f548`; the archive SHA-256 is `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`. The announcement page was not independently retrievable during the addition.
+
+The file defines an explicit denominator threshold and an irrationality estimate with exponent $2+1/(m+1)$. Its final theorem is supplied with `sorry`. Accordingly, the general algebraic effectivity theorem is explicitly conditional on that announced input. The new note proves the global finite-denominator reduction and the explicit poker transfer; it does not claim to prove effective Roth or verify its announcement. The external archive is referenced, not redistributed or relicensed. The original main manuscript and prior analytic results are preserved.
 
 ## Imported research packages
 

@@ -38,6 +38,8 @@ The principal next target is a logarithmic distribution for almost every irratio
 
 Other questions include explicit piecewise formulas and rigorously enclosed moments for selected quadratic bets, optimal common-tail endpoints in broader bounded-type classes, quantitative convergence to subsequential laws, and injectivity or degeneracies of the occupation-measure mixture map. Unbounded moments need separate tail estimates and uniform integrability.
 
+The [effective algebraic-bet theorem](../research/diophantine-extensions/effective_algebraic_bets.md), conditional on the announced effective Roth statement, adds computable $O(n^{2/3+\varepsilon})$ constants and value-error cutoffs. It does not settle the $O(n^{2/3})$ endpoint for higher-degree algebraic bets, which remains equivalent to bounded partial quotients, or a logarithmic growth bound or distribution for those bets.
+
 ## 6. Three-player equilibrium densities beyond the generic threshold theorem
 
 The [density theorem](../research/three-player/three_player_density.md) settles the source's equal-caller-threshold family for bets 1–4 and for every positive bet outside a countable exceptional set. It leaves:

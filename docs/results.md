@@ -22,6 +22,24 @@ Let $W(n)=n(n-1)(V(n)-V_1(n))$, $Y_n=W(n)/n^{2/3}$, $\alpha=b/(b+2)$, and $P_N=(
 
 The finite-game dependencies are the source's Theorem 15 and Lemma 27. The manuscript supplies the asymptotic proofs, including rational Möbius invariance of the irrationality exponent. These are analytic results; no numerical scan is a premise.
 
+## Effective algebraic-bet bounds
+
+Proof and explicit constants: [effective algebraic bets](../research/diophantine-extensions/effective_algebraic_bets.md).
+
+For any irrational bet, a supplied lower bound $\Vert q\alpha\Vert\ge K^{-1}q^{-1-\eta}$ gives an explicit all-deck constant for $W(n)\le Cn^{2(1+\eta)/(3+2\eta)}$. The proof quantifies the existing convergent-block construction and handles the small decks using the no-bet candidate.
+
+Assuming the announced effective Roth proposition in the identified `EffectiveRoth.lean` statement file, every positive algebraic irrational bet satisfies
+
+```math
+W(n)\le C_{b,m}n^{(2m+4)/(3m+5)},\qquad
+V(n)-V_1(n)\le2C_{b,m}n^{-(4m+6)/(3m+5)}
+\quad(m\ge0,\ n\ge2),
+```
+
+where the constants and value-error cutoffs are explicitly computable from a minimal polynomial and an isolating interval for the bet. In particular, $O(n^{2/3+\varepsilon})$ has effective constants for every $\varepsilon>0$.
+
+**Status:** the transfer is proved; the general algebraic effectivity conclusion assumes the announced Roth statement, whose supplied proof is `sorry`. The note records the exact statement, threshold, source hashes, and dependency. For quadratic bets, an elementary polynomial estimate gives the effective $O(n^{2/3})$ endpoint unconditionally. The addition does not establish bounded partial quotients or the endpoint for higher-degree algebraic bets, or any new empirical law.
+
 ## Logarithmic growth, metric spectrum, and nonperiodic laws
 
 Proofs: [metric extensions](../research/diophantine-extensions/metric_extensions.md) and [bounded-type logarithmic laws](../research/diophantine-extensions/bounded_type_logarithmic_laws.md). These extend the main manuscript; the original PDF remains the source for its stated theorems.
