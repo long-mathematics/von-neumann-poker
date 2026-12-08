@@ -36,7 +36,7 @@ The continuous-hand value in the paper is a_b. Indeed,
 Define
 
 ```math
-\phi(z)=z^2-\operatorname{dist}(z,\mathbb{Z})^2
+\phi(z)=z^2-\mathrm{dist}(z,\mathbb{Z})^2
        =\max_{q\in\mathbb{Z}}(2qz-q^2).
 ```
 
@@ -98,8 +98,8 @@ Thus no smaller value occurs outside [0,n-1], proving (1).
 Write u=u_b, a=a_b, and define
 
 ```math
-E_b(x)=\operatorname{dist}(x+1/2,\mathbb{Z})^2
-       +\sum_{s=1}^b\operatorname{dist}(x/T_s,\mathbb{Z})^2.
+E_b(x)=\mathrm{dist}(x+1/2,\mathbb{Z})^2
+       +\sum_{s=1}^b\mathrm{dist}(x/T_s,\mathbb{Z})^2.
 ```
 
 Because c=n-1/2, completing the square in (1) gives
@@ -210,8 +210,8 @@ Equation (2) therefore gives kappa_b(n)>=0, proving equality.
 It remains to identify the period in (5). For b>=2,
 
 ```math
-H=\operatorname{lcm}(T_1,\ldots,T_b)
- =\frac12\operatorname{lcm}(3,\ldots,b+2).
+H=\mathrm{lcm}(T_1,\ldots,T_b)
+ =\frac12\mathrm{lcm}(3,\ldots,b+2).
 ```
 
 To see this, let M=lcm(3,...,b+2). Since M is divisible by 4, and consecutive integers are coprime, each T_s divides M/2. Conversely, each k in {3,...,b+2} divides a suitable adjacent product 2T_s, so M divides 2H. Thus equality holds.
@@ -418,7 +418,7 @@ Therefore
 
 ```math
 \boxed{
-0<V_\infty-V(n,\infty)=\Theta(n^{-3/2}).
+0< V_\infty-V(n,\infty)=\Theta(n^{-3/2}).
 }
 ```
 

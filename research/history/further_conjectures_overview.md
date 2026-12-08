@@ -107,7 +107,7 @@ f(t)=\frac{\lambda}{b+1}[1+\theta(1-2t)^2]^{-3/2},\qquad
 H(t)=t+\int_t^{1/2}f(x)\,dx.
 ```
 
-The source's parameter bounds give $0<f<1$, so $H$ is strictly increasing. Its first endpoint equation becomes $bH(h)=(b+2)H(a)$, implying $h>a$ and the stronger displayed endpoint inequality. Since $t(1-t)$ increases on $(0,1/2)$, the formula for $\mu$ has negative numerator and positive denominator.
+The source's parameter bounds give $0< f<1$, so $H$ is strictly increasing. Its first endpoint equation becomes $bH(h)=(b+2)H(a)$, implying $h>a$ and the stronger displayed endpoint inequality. Since $t(1-t)$ increases on $(0,1/2)$, the formula for $\mu$ has negative numerator and positive denominator.
 
 The caller's middle-interval calling probability is therefore strictly above $1/(b+1)$ and has its unique maximum at $1/2$.
 
@@ -118,7 +118,7 @@ Complete proof: [fgm_positive_sign_proof.md](../dependent-hands/fgm_positive_sig
 In Newman's model the first player can bet any integer in $\lbrace 1,\ldots,b\rbrace $, with $b\ge2$. Define
 
 ```math
-T_s=\frac{(s+1)(s+2)}2,\qquad H_b=\operatorname{lcm}(T_1,\ldots,T_b),\qquad
+T_s=\frac{(s+1)(s+2)}2,\qquad H_b=\mathrm{lcm}(T_1,\ldots,T_b),\qquad
 u_b=\left(1+\sum_{s=1}^bT_s^{-2}\right)^{-1},
 ```
 

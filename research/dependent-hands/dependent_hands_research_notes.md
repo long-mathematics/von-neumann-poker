@@ -23,8 +23,8 @@ $|\theta|+|\eta|\le1$ is a sufficient positivity condition, and strict inequalit
 Orthogonality gives
 
 ```math
-\operatorname{Cov}(X,Y)=\frac{\theta}{36},\qquad
-\operatorname{Corr}(X,Y)=\frac{\theta}{3},
+\mathrm{Cov}(X,Y)=\frac{\theta}{36},\qquad
+\mathrm{Corr}(X,Y)=\frac{\theta}{3},
 ```
 
 independently of $\eta$. Varying $\eta$ therefore changes the dependence structure while preserving Pearson correlation. The line $\eta=0$ is the paper's FGM family. A useful next target is a certified classification of equilibrium interval patterns in this larger family, beginning with fixed bet $b=2$.
@@ -42,7 +42,7 @@ For the proposed family, $(f_1,f_2)=(p_1,p_2)$ and $(\lambda_1,\lambda_2)=(\thet
 Let $\gamma_i\in[0,1]$ be the second player's calling probability. Introduce
 
 ```math
-P_{k,i}=\frac1N\sum_{j<i}f_{kj}\gamma_j,\qquad S_k=P_{k,N},
+P_{k,i}=\frac1N\sum_{j< i}f_{kj}\gamma_j,\qquad S_k=P_{k,N},
 ```
 
 with sparse recurrences
@@ -115,7 +115,7 @@ A direct construction from the paper's positive-FGM theorem gives uniform margin
 Partition the unit interval into $L=[0,1/4]$, $M=[1/4,3/4]$, $H=[3/4,1]$. Put probability $1/4$ on each of $L\times H$ and $H\times L$, using independent uniform coordinates within those rectangles. Put probability $1/2$ on $M\times M$, with a rescaled FGM density of positive parameter one. The marginals are uniform, and
 
 ```math
-\operatorname{Cov}(X,Y)=-\frac9{128}+\frac1{288}=-\frac{77}{1152}.
+\mathrm{Cov}(X,Y)=-\frac9{128}+\frac1{288}=-\frac{77}{1152}.
 ```
 
 Own interval membership reveals the opponent's interval. Consequently $M\times M$ is a common-knowledge subgame identical, after rescaling, to the paper's positive-FGM game. Both players must randomize there, so a global pure optimum is impossible. This concerns ordinary correlation, not stronger order-theoretic definitions of negative dependence. No novelty claim is made for this construction.

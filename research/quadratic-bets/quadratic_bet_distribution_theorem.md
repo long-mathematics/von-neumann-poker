@@ -36,7 +36,7 @@ p,t\in\mathbb{Z}\right\}.
 \tag{1}
 ```
 
-Write $g_r=\operatorname{diag}(r^{-1},r)$. There is a positive norm-one multiplier unit $\varepsilon>1$ such that $g_\varepsilon\mathcal{L}=\mathcal{L}$. Any such unit may be used; it need not be minimal. Section 3 constructs one.
+Write $g_r=\mathrm{diag}(r^{-1},r)$. There is a positive norm-one multiplier unit $\varepsilon>1$ such that $g_\varepsilon\mathcal{L}=\mathcal{L}$. Any such unit may be used; it need not be minimal. Section 3 constructs one.
 
 Set
 
@@ -86,7 +86,7 @@ $h_N/N\to0$ and $h_N/N^{1/3}\to\infty$. Define
 If $\rho_N\to\rho$, with the endpoints identified, then
 
 ```math
-\frac1{h_N}\sum_{N<n\le N+h_N}\delta_{Y_n}
+\frac1{h_N}\sum_{N< n\le N+h_N}\delta_{Y_n}
 \Longrightarrow\mu_\rho.
 \tag{6}
 ```
@@ -366,7 +366,7 @@ The constant mode gives its Haar integral. This proves (6). A boundary crossing 
 
 ### Scale blocks with continuous weights
 
-For fixed $1\le a<d_1\le\varepsilon^3$, write $u_n=c_n/\varepsilon^{3k}$ on
+For fixed $1\le a< d_1\le\varepsilon^3$, write $u_n=c_n/\varepsilon^{3k}$ on
 $a\varepsilon^{3k}\le c_n\le d_1\varepsilon^{3k}$. Then $r_n=u_n^{1/3}$. For a continuous weight $w$ and bounded continuous $h$,
 
 ```math
@@ -418,7 +418,7 @@ Periodicity alone does not prove nonconvergence. We show that the phase genuinel
 Let $K_z=\lbrace F\le z\rbrace $. The CDF of $\mu_r$ is the quotient area of its image under projection to $\mathbb{R}^2/(g_r\mathcal{L})$:
 
 ```math
-\mu_r([0,z])=\operatorname{area}(\pi_r(K_z)).
+\mu_r([0,z])=\mathrm{area}(\pi_r(K_z)).
 \tag{25}
 ```
 
@@ -499,14 +499,14 @@ If $\delta(r)$ were constant on an open interval, local finiteness would cover t
 For $z<\delta(r)$, distinct translates of $K_z$ have disjoint interiors, and
 
 ```math
-\mu_r([0,z])=\operatorname{area}(K_z).
+\mu_r([0,z])=\mathrm{area}(K_z).
 \tag{29}
 ```
 
 For $z>\delta(r)$, at least two translates overlap in positive area, so
 
 ```math
-\mu_r([0,z])<\operatorname{area}(K_z).
+\mu_r([0,z])<\mathrm{area}(K_z).
 \tag{30}
 ```
 
@@ -528,7 +528,7 @@ Constancy of $N_h$ forces $M_h$ to be the same constant. Applying this to every 
 Integration yields
 
 ```math
-\operatorname{area}(K_z)
+\mathrm{area}(K_z)
 =\left(\frac1B+\frac1C\right)
 \int_{-\sqrt{z/A}}^{\sqrt{z/A}}(z-Ax^2)\,dx
 =\frac4{3\sqrt A}\left(\frac1B+\frac1C\right)z^{3/2}.
@@ -541,7 +541,7 @@ z_{\ast}=\min_{1\le r\le\varepsilon}\delta(r)>0.
 \tag{31}
 ```
 
-Equations (29) and atomlessness extend the common CDF formula to $0\le z\le z_{\ast}$. Mixtures preserve atomlessness and the common compact support, proving (9). The corresponding density on $0<z<z_{\ast}$ is
+Equations (29) and atomlessness extend the common CDF formula to $0\le z\le z_{\ast}$. Mixtures preserve atomlessness and the common compact support, proving (9). The corresponding density on $0< z< z_{\ast}$ is
 $\tfrac32\mathcal{C}_b\sqrt z$.
 
 For a fixed $z$ in this interval, all subsequential laws have the same continuous CDF value. Therefore the full counting sequence of relative frequencies at that $z$ converges to $\mathcal{C}_bz^{3/2}$.
@@ -598,7 +598,7 @@ $X=(B+C)/\sqrt{3ABC}$, admissible exactly when $M\le3m$. Otherwise the second-br
 Since
 
 ```math
-K_z-K_z=\operatorname{diag}(\sqrt z,z)(K_1-K_1),
+K_z-K_z=\mathrm{diag}(\sqrt z,z)(K_1-K_1),
 ```
 
 the largest coordinate product in its first quadrant is $Jz^{3/2}$. For a fixed nonzero lattice vector, the diagonal orbit

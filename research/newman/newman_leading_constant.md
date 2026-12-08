@@ -40,7 +40,7 @@ For $s\ge 1$, let
 
 ```math
 T_s=\frac{(s+1)(s+2)}2,\qquad
-g(y)=\operatorname{dist}(y,\mathbb Z)^2,\qquad
+g(y)=\mathrm{dist}(y,\mathbb Z)^2,\qquad
 \phi(y)=y^2-g(y).
 ```
 
@@ -163,9 +163,9 @@ g\!\left(\frac{2}{(t_s+h)(t_s+2h)}\right).
 
 We verify this improper Riemann-sum limit in three ranges.
 
-* **Small t.** For $0<t_s<\epsilon$, the contribution in (10) is at most $\epsilon/4$, since $0\le g\le 1/4$. The integral over $(0,\epsilon)$ has the same bound. No convergence of the oscillatory integrand at zero is needed.
-* **Compact middle range.** For fixed $0<\epsilon<R$, the arguments in (10) converge uniformly to $2/t_s^2$ on $[\epsilon,R]$. The Lipschitz property of $g$ makes the summands converge uniformly there. The resulting ordinary Riemann sums converge to the integral over $[\epsilon,R]$.
-* **Large t.** Since $g(y)\le y^2$, the summands are bounded by $4/t_s^4$. Integral comparison bounds the tail uniformly by $4/[3(R-h)^3]$ when $h<R$; in particular it is $O(R^{-3})$ for $h\le R/2$. The integral tail is at most $4/(3R^3)$.
+* **Small t.** For $0< t_s<\epsilon$, the contribution in (10) is at most $\epsilon/4$, since $0\le g\le 1/4$. The integral over $(0,\epsilon)$ has the same bound. No convergence of the oscillatory integrand at zero is needed.
+* **Compact middle range.** For fixed $0<\epsilon< R$, the arguments in (10) converge uniformly to $2/t_s^2$ on $[\epsilon,R]$. The Lipschitz property of $g$ makes the summands converge uniformly there. The resulting ordinary Riemann sums converge to the integral over $[\epsilon,R]$.
+* **Large t.** Since $g(y)\le y^2$, the summands are bounded by $4/t_s^4$. Integral comparison bounds the tail uniformly by $4/[3(R-h)^3]$ when $h< R$; in particular it is $O(R^{-3})$ for $h\le R/2$. The integral tail is at most $4/(3R^3)$.
 
 First let $h$ tend to zero, then $\epsilon$ tend to zero and $R$ tend to infinity. These bounds prove (9), including finiteness of $I$.
 

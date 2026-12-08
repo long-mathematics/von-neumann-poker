@@ -18,7 +18,7 @@ Throughout Theorems 1 and 2, $\alpha$ has bounded partial quotients. Put
 
 ```math
 L_\alpha=\lbrace (t,\alpha t-p):p,t\in\mathbb Z\rbrace ,\quad
-g_r=\operatorname{diag}(r^{-1},r),\quad
+g_r=\mathrm{diag}(r^{-1},r),\quad
 \Lambda_R=g_RL_\alpha,
 ```
 
@@ -83,7 +83,7 @@ Consequently:
 **(2)** The complete cluster set of $\mathcal L_N$ is
 
 ```math
-\lbrace \mathcal M(\eta):\eta\in\operatorname{Acc}(\beta_T)\rbrace .
+\lbrace \mathcal M(\eta):\eta\in\mathrm{Acc}(\beta_T)\rbrace .
 \tag{4}
 ```
 
@@ -171,8 +171,8 @@ and define $\alpha=[0;a_1,a_2,\ldots]$ by alternating constant blocks:
 
 ```math
 a_k=\begin{cases}
-1,&K_{j-1}<k\le K_j\text{ and }j\text{ is odd},\\[2pt]
-2,&K_{j-1}<k\le K_j\text{ and }j\text{ is even}.
+1,&K_{j-1}< k\le K_j\text{ and }j\text{ is odd},\\[2pt]
+2,&K_{j-1}< k\le K_j\text{ and }j\text{ is even}.
 \end{cases}
 \tag{9}
 ```
@@ -343,7 +343,7 @@ J=\max_{(x,y)\in D_1}|xy|>0.
 The difference body is symmetric in both coordinate axes. The anisotropic scaling identity is
 
 ```math
-K_z-K_z=\operatorname{diag}(\sqrt z,z)D_1.
+K_z-K_z=\mathrm{diag}(\sqrt z,z)D_1.
 \tag{21}
 ```
 
@@ -385,7 +385,7 @@ The minimizing phase can be reduced to $[0,\log\rho_d]$ because of the reflectio
 Since $s_2=\sqrt8>\sqrt5=s_1$,
 
 ```math
-z_{*,2}<z_{*,1}.
+z_{*,2}< z_{*,1}.
 ```
 
 Fix any $z$ strictly between these two exact numbers. For every phase of $\Gamma_1$, the body $K_z$ projects injectively up to its boundary onto the lattice torus; its CDF is therefore its area. For $\Gamma_2$, the chosen $z$ is strictly above the minimum first-overlap threshold. By continuity, an open interval of phases has a positive-area overlap, and on those phases the projected area is strictly smaller than the area of $K_z$. At all phases projected area is at most body area. Consequently
@@ -393,7 +393,7 @@ Fix any $z$ strictly between these two exact numbers. For every phase of $\Gamma
 ```math
 \boxed{
 \overline\mu_2([0,z])
-<\operatorname{area}(K_z)
+<\mathrm{area}(K_z)
 =\overline\mu_1([0,z]).}
 \tag{26}
 ```
@@ -401,7 +401,7 @@ Fix any $z$ strictly between these two exact numbers. For every phase of $\Gamma
 Here
 
 ```math
-\operatorname{area}(K_z)
+\mathrm{area}(K_z)
 =\frac{4(B+C)}{3BC\sqrt A}z^{3/2}
 =\frac{4(b+1)\sqrt D}{3b^{3/2}(b+2)}z^{3/2}.
 ```

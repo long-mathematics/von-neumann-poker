@@ -12,7 +12,7 @@ W_b(n)=n(n-1)(V(n)-V_1(n)),\qquad
 Y_n=\frac{W_b(n)}{n^{2/3}},
 ```
 
-and let $p_k/q_k$ be the continued-fraction convergents of $\alpha$. Write $\Vert x\Vert=\operatorname{dist}(x,\mathbb Z)$ for distance to the nearest integer.
+and let $p_k/q_k$ be the continued-fraction convergents of $\alpha$. Write $\Vert x\Vert=\mathrm{dist}(x,\mathbb Z)$ for distance to the nearest integer.
 
 The main manuscript's convergent-block bound and uniform excursion-scale lemmas prove the following two estimates, with constants depending only on fixed $b$:
 
@@ -67,10 +67,10 @@ The implied constants may depend on $b$ and the fixed exponent $\eta$. No estima
 **Proof.** First extract from (U) a bound useful at every large $n$. Choose consecutive denominators with
 
 ```math
-q\le n^{1/3}<q'.
+q\le n^{1/3}< q'.
 ```
 
-The estimate using $q$ gives $W_b(n)\ll_b n/q$. If $q'^2<n/q$, then $q'<\sqrt n$, so the upper estimate using $q'$ is admissible for all sufficiently large $n$; it gives $W_b(n)\ll_b q'^2$, since $n/q'<q'^2$. If $q'^2\ge n/q$, the first bound already controls the smaller expression. Hence, uniformly for large $n$,
+The estimate using $q$ gives $W_b(n)\ll_b n/q$. If $q'^2< n/q$, then $q'<\sqrt n$, so the upper estimate using $q'$ is admissible for all sufficiently large $n$; it gives $W_b(n)\ll_b q'^2$, since $n/q'< q'^2$. If $q'^2\ge n/q$, the first bound already controls the smaller expression. Hence, uniformly for large $n$,
 
 ```math
 W_b(n)\ll_b\min\lbrace n/q,q'^2\rbrace .
@@ -108,7 +108,7 @@ For the equivalence with (1.3), use the standard bounds
 and the best-approximation property
 
 ```math
-q_k\le m<q_{k+1}\ \Longrightarrow\quad
+q_k\le m< q_{k+1}\ \Longrightarrow\quad
 \Vert m\alpha\Vert \ge\Vert q_k\alpha\Vert .
 ```
 

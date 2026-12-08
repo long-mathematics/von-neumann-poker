@@ -65,8 +65,8 @@ For convergents $p_k/q_k$, therefore,
 ```math
 K^{-1}q_k^{-1-\eta}
 \le\Vert q_k\alpha\Vert
-\le|q_k\alpha-p_k|<q_{k+1}^{-1},
-\qquad q_{k+1}<Kq_k^{1+\eta}.
+\le|q_k\alpha-p_k|< q_{k+1}^{-1},
+\qquad q_{k+1}< Kq_k^{1+\eta}.
 ```
 
 The existing criterion, Theorem 1.1(b) of the main manuscript, has exponent relation
@@ -139,7 +139,7 @@ The mean value theorem gives
 =\frac1{dH}q^{-1-\eta}q^{-(d-2-\eta)}.
 ```
 
-For $q<Q$, the last factor is at least $Q^{-\max\lbrace d-2-\eta,0\rbrace}$. For $q\ge Q$, the announced Roth estimate gives the stronger bound $\Vert q\alpha\Vert>q^{-1-\eta}$, and $K\ge1$. This covers every denominator. No search through the enormous range $q<Q$ is needed. ∎
+For $q< Q$, the last factor is at least $Q^{-\max\lbrace d-2-\eta,0\rbrace}$. For $q\ge Q$, the announced Roth estimate gives the stronger bound $\Vert q\alpha\Vert>q^{-1-\eta}$, and $K\ge1$. This covers every denominator. No search through the enormous range $q< Q$ is needed. ∎
 
 All inputs can be computed from a minimal integral polynomial $g$ for $b$ and a rational isolating interval selecting its positive real root. If $\deg g=d$, take
 
@@ -211,7 +211,7 @@ For the last inequality, use $q\ge1$, $\kappa q\le n/4$, and $c+|e|+1\le n+\kapp
 Now let $n\ge N$, and take the first convergent denominator $q'$ strictly exceeding $n^{1/r}$. Its predecessor $q$ satisfies $q\le n^{1/r}$, so
 
 ```math
-n^{1/r}<q'<Kq^{1+\eta}\le K n^{(1+\eta)/r}
+n^{1/r}< q'< Kq^{1+\eta}\le K n^{(1+\eta)/r}
 =K n^{\gamma/2}.
 ```
 
@@ -222,7 +222,7 @@ W_b(n)\le A_b\left(q'^2+\frac n{q'}\right)
 \le A_b(K^2+1)n^\gamma.
 ```
 
-For $2\le n<N$, the no-bet candidate in the finite-game minimum gives
+For $2\le n< N$, the no-bet candidate in the finite-game minimum gives
 
 ```math
 0\le W_b(n)\le\frac bD\left(n-\frac12\right)^2

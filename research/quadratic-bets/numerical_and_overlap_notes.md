@@ -131,7 +131,7 @@ Choose the rational test level z=47/100. To locate the first overlap rigorously,
 The exact inequalities behind these bounds are
 
 ```math
-4(1/2)<A(9/8)^2,\qquad (1/2)(b+1)/(bB)<1.
+4(1/2)< A(9/8)^2,\qquad (1/2)(b+1)/(bB)<1.
 ```
 
 At both phases r=1 and r=sqrt(2), the inverse coordinate equations

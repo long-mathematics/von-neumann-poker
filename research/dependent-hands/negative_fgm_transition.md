@@ -12,15 +12,15 @@ The two continuous hands have density
 
 ```math
 h(x,y)=1-q(1-2x)(1-2y),\qquad
-(x,y)\in[0,1]^2,\qquad 0<q\le1.
+(x,y)\in[0,1]^2,\qquad 0< q\le1.
 ```
 
 Thus the source's dependence parameter is $\theta=-q$. The opening bet is $b>0$, and there are no raises. Theorem 40 gives a unique equilibrium in pure strategies: the caller uses one threshold, and the first player bets on an interval of low hands and an interval of high hands. Under sufficiently strong negative dependence, the low betting interval can exclude the lowest hands.
 
-**Theorem.** For every $b>0$, the equilibrium's lowest hands bet for $0<q\le\sqrt2-1$ and check at $q=1$. At least one transition occurs, and every critical parameter satisfies
+**Theorem.** For every $b>0$, the equilibrium's lowest hands bet for $0< q\le\sqrt2-1$ and check at $q=1$. At least one transition occurs, and every critical parameter satisfies
 
 ```math
-\boxed{\sqrt2-1<q<1.}
+\boxed{\sqrt2-1< q<1.}
 ```
 
 For $b=1$ and $b=2$, there is exactly one critical parameter $q_c(b)$. The lowest hands bet for $q\le q_c(b)$ and check for $q>q_c(b)$, with the equality case interpreted as in Theorem 40(d).
@@ -52,7 +52,7 @@ q=\frac{v(1+v)}{\alpha+v},\qquad
 w=q(1-2d)=\frac{v(1-2\alpha-v)}{\alpha+v}.
 ```
 
-For fixed $\alpha$, the parameter $q$ increases strictly with $v$, because the derivative of the displayed expression for $q$ has numerator $\alpha+2\alpha v+v^2>0$. The physical parameter range is $0<v\le\sqrt\alpha$.
+For fixed $\alpha$, the parameter $q$ increases strictly with $v$, because the derivative of the displayed expression for $q$ has numerator $\alpha+2\alpha v+v^2>0$. The physical parameter range is $0< v\le\sqrt\alpha$.
 
 At the boundary, the lower betting gain factors as
 
@@ -63,7 +63,7 @@ At the boundary, the lower betting gain factors as
 Consequently a positive low betting interval exists exactly when
 
 ```math
-\alpha<f(v):=\frac{v^2(3+v)}{1-v}.
+\alpha< f(v):=\frac{v^2(3+v)}{1-v}.
 ```
 
 The function $f$ is strictly increasing on $(0,1)$, since
@@ -75,8 +75,8 @@ f'(v)=\frac{2v(3-v^2)}{(1-v)^2}>0.
 Before this interval appears, the caller balance is strictly positive, so no critical parameter occurs there. At every critical parameter,
 
 ```math
-0<a<\frac12,\qquad
-0<z<\min\left(\frac12,1-d\right).
+0< a<\frac12,\qquad
+0< z<\min\left(\frac12,1-d\right).
 ```
 
 After division by $b+2$, the caller balance at the boundary is
@@ -167,7 +167,7 @@ Both endpoint expressions are strictly increasing over their physical endpoint r
 
 ```math
 F(1)
-<d^2\left(\frac34-\frac d2\right)
+< d^2\left(\frac34-\frac d2\right)
 -d^2\left(\frac54-\frac d2\right)
 =-\frac{d^2}{2}<0.
 ```
@@ -180,21 +180,21 @@ At every critical parameter the low interval is nonempty, which requires
 q>\frac{1-v}{1+v}.
 ```
 
-Since $v=qd<q$, we obtain
+Since $v=qd< q$, we obtain
 
 ```math
 q>\frac{1-q}{1+q},\qquad\text{hence}\qquad q>\sqrt2-1.
 ```
 
-In fact the low interval at the boundary is empty throughout $0<q\le\sqrt2-1$, making $F(q)>0$ there. The lowest hands consequently bet throughout that entire parameter range. The strict negative sign at $q=1$ proves that the lowest hands check there. Every critical parameter lies in the stated open window, equivalently $-1<\theta<1-\sqrt2$.
+In fact the low interval at the boundary is empty throughout $0< q\le\sqrt2-1$, making $F(q)>0$ there. The lowest hands consequently bet throughout that entire parameter range. The strict negative sign at $q=1$ proves that the lowest hands check there. Every critical parameter lies in the stated open window, equivalently $-1<\theta<1-\sqrt2$.
 
 ## 4. Exact uniqueness certificates for bets one and two
 
 Eliminate $a$ and $z$ by
 
 ```math
-R_1=\operatorname{Res}_a(\mathcal A,\mathcal Z),\qquad
-R=\operatorname{Res}_z(R_1,\mathcal U).
+R_1=\mathrm{Res}_a(\mathcal A,\mathcal Z),\qquad
+R=\mathrm{Res}_z(R_1,\mathcal U).
 ```
 
 The exact factorization is
@@ -205,7 +205,7 @@ R=16v^7(v+1)^8(\alpha+v)^2P(\alpha,v),
 
 where $P$ is an integer polynomial with bidegree $(18,23)$, total degree $31$, and $326$ monomials. The full [critical polynomial](fgm_critical_polynomial.txt) is retained; its machine-readable expression uses `al` for $\alpha$. All prefactors are nonzero in the physical parameter interval, so every critical parameter is a zero of $P$.
 
-For $b=1$, we have $\alpha=1/3$. Every physical critical parameter lies in the guard interval $1/4<v<3/5$: the onset polynomial
+For $b=1$, we have $\alpha=1/3$. Every physical critical parameter lies in the guard interval $1/4< v<3/5$: the onset polynomial
 
 ```math
 v^2(3+v)-\alpha(1-v)
@@ -213,7 +213,7 @@ v^2(3+v)-\alpha(1-v)
 
 equals $-3/64$ at $v=1/4$, while $(3/5)^2-\alpha=2/75>0$. The strict increase of $f$ shows that the low-interval onset occurs after the lower guard endpoint, and $v\le\sqrt\alpha$ places the physical upper endpoint below the upper guard endpoint.
 
-For $b=2$, we have $\alpha=1/2$. The same argument places every physical critical parameter in $3/10<v<3/4$: the onset polynomial equals $-53/1000$ at $v=3/10$, and $(3/4)^2-\alpha=1/16>0$.
+For $b=2$, we have $\alpha=1/2$. The same argument places every physical critical parameter in $3/10< v<3/4$: the onset polynomial equals $-53/1000$ at $v=3/10$, and $(3/4)^2-\alpha=1/16>0$.
 
 Exact rational Sturm sequences for the two specialized polynomials give:
 

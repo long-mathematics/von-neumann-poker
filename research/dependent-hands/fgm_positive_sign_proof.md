@@ -14,7 +14,7 @@ Consequently $m_1+m_2<1$, and throughout the middle interval the second player's
 
 ## Proof
 
-Write $a=m_1$, $h=1-m_2$, so $0<a,h<1/2$, and let
+Write $a=m_1$, $h=1-m_2$, so $0< a,h<1/2$, and let
 
 ```math
 R(t)=\sqrt{1+\theta(1-2t)^2},\qquad f(t)=\frac{\lambda}{b+1}R(t)^{-3}.
@@ -26,7 +26,7 @@ The formula for $\lambda$ in Theorem 41 is positive. Since $g_i\le1/4$ and $1\le
 0<\frac{\lambda}{b+1}\le\frac{\theta}{\sqrt2}<1.
 ```
 
-Thus $0<f(t)<1$ for every $t\in[0,1]$, and $f(1-t)=f(t)$.
+Thus $0< f(t)<1$ for every $t\in[0,1]$, and $f(1-t)=f(t)$.
 
 Define
 
@@ -53,7 +53,7 @@ which proves the asserted stronger endpoint inequality.
 The function $g(t)=t(1-t)$ is strictly increasing on $(0,1/2)$, so
 
 ```math
-g_1=g(a)<g(h)=g_2.
+g_1=g(a)< g(h)=g_2.
 ```
 
 The formula for $\mu$ now gives

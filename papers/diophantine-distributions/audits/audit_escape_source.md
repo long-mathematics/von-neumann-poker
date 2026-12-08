@@ -93,7 +93,7 @@ Q\ge\min\{bc^2/4,\ \varpi_b|\sigma|(c-1)\},
 Q\ge\min\{bc^2/4,\ b((|e|-(b+2)/2)^+)^2\}.
 ```
 
-Consequently, whenever $Q_n<bc^2/4$, the no-bet candidate cannot attain $Q_n$, and an admissible minimizing pair exists. At every such pair, for all large $n$,
+Consequently, whenever $Q_n< bc^2/4$, the no-bet candidate cannot attain $Q_n$, and an admissible minimizing pair exists. At every such pair, for all large $n$,
 
 ```math
 |\delta|\le C_bQ_n/n,\qquad
@@ -142,7 +142,7 @@ This obstruction is valid regardless of the sign of the convergent error. No ass
 
 ## 4. Uniform counting lemma, including rational slopes and shrinking intervals
 
-Let $0<s<1/2$, let $I$ be $L$ consecutive integers, and let $J$ be an interval on $\mathbb{R}/\mathbb{Z}$. Uniformly in the initial phase and in the endpoints of $J$,
+Let $0< s<1/2$, let $I$ be $L$ consecutive integers, and let $J$ be an interval on $\mathbb{R}/\mathbb{Z}$. Uniformly in the initial phase and in the endpoints of $J$,
 
 ```math
 \#\{n\in I:\{sn+\theta\}\in J\}

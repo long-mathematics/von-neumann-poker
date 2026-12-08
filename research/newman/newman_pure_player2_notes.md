@@ -11,7 +11,7 @@ Consider a deck of `n >= 2` cards dealt without replacement and available bets `
 ```math
 T_s=\frac{(s+1)(s+2)}2,\qquad
 u_b=\left(1+\sum_{s=1}^bT_s^{-2}\right)^{-1},\qquad
-H_b=\operatorname{lcm}(T_1,\ldots,T_b).
+H_b=\mathrm{lcm}(T_1,\ldots,T_b).
 ```
 
 Write
@@ -149,7 +149,7 @@ These are actual cards in the deck: any odd number under consideration is at mos
 If every bet line is active, (7) forces every count to be canonical. Its integrality is equivalent to
 
 ```math
-m\in\operatorname{lcm}(3,\ldots,b+2)\mathbb{Z}
+m\in\mathrm{lcm}(3,\ldots,b+2)\mathbb{Z}
 =2H_b\mathbb{Z}.
 \tag{10}
 ```
@@ -162,7 +162,7 @@ The positive bluff and positive value-bet contributions never occur at the same 
 
 ```math
 \phi(y)=\sum_{k\ge0}(2y-(2k+1))^+
-=y^2-\operatorname{dist}(y,\mathbb{Z})^2\qquad(y\ge0).
+=y^2-\mathrm{dist}(y,\mathbb{Z})^2\qquad(y\ge0).
 ```
 
 Summing the positive increments in (8) gives, for `0<=m<=3n`,
@@ -204,7 +204,7 @@ Since `gcd(P_b,Q_b)=1` and `P_b>Q_b`, (1) is equivalent to the `Q_b+1` distinct 
 Suppose an optimal pure strategy is not canonical, and let `s` be the first inactive value-bet line. All preceding lines are active, so
 
 ```math
-M_s:=\operatorname{lcm}(3,\ldots,s+1)\mid m,
+M_s:=\mathrm{lcm}(3,\ldots,s+1)\mid m,
 ```
 
 with `M_1=1`.

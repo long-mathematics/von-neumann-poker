@@ -15,7 +15,7 @@ Let $X$ be the space of unimodular planar lattices with Haar probability $m_X$. 
 
 ```math
 L_\alpha=\lbrace (k,\alpha k-p):k,p\in\mathbb Z\rbrace,\quad
-g_r=\operatorname{diag}(1/r,r),\quad
+g_r=\mathrm{diag}(1/r,r),\quad
 \Lambda_R=g_R L_\alpha,\quad a_t=g_{\exp t}.
 ```
 
@@ -105,7 +105,7 @@ By uniform continuity we may replace $S_j$ by $S$ and $s$ by $(n/N)^{1/3}$ with 
 
 The probability $\rho$ is invariant under every $a_v$, since shifting the averaging interval by fixed $v$ costs at most $2|v|\Vert h_0\Vert_\infty/T$ for any bounded continuous test $h_0$ on $X$.
 
-On the resonant set, let $d(\Lambda)$ be the shortest positive vertical dual length. This exists by discreteness and is measurable by testing the countably many nonzero integer vectors in local dual bases. Under $a_v$ the dual transforms by $a_v^{-t}$, so the length is multiplied by $e^{-v}$. The sets where $e^k\le d(\Lambda)<e^{k+1}$, $k\in\mathbb Z$, are disjoint translates of each other. Invariance and finiteness force each to have measure zero. Their union is the entire resonant set.
+On the resonant set, let $d(\Lambda)$ be the shortest positive vertical dual length. This exists by discreteness and is measurable by testing the countably many nonzero integer vectors in local dual bases. Under $a_v$ the dual transforms by $a_v^{-t}$, so the length is multiplied by $e^{-v}$. The sets where $e^k\le d(\Lambda)< e^{k+1}$, $k\in\mathbb Z$, are disjoint translates of each other. Invariance and finiteness force each to have measure zero. Their union is the entire resonant set.
 
 For fixed bounded continuous $h$, put $N(t)=\lfloor e^{3t}\rfloor$, set $P_1(h)=0$, and define
 

@@ -86,7 +86,7 @@ The complete logarithmic-law cluster set is
 
 ```math
 \left\{\int\mu_{\Lambda,b}\,d\rho(\Lambda):
-\rho\in\operatorname{Acc}(\rho_T)\right\}.
+\rho\in\mathrm{Acc}(\rho_T)\right\}.
 ```
 
 Convergence of the lattice occupation measures is sufficient for a logarithmic poker law. The exact criterion is that all displayed mixtures coincide; injectivity of the mixture map is not assumed. An explicit counterexample has
@@ -189,7 +189,7 @@ The calling probability on the middle interval is consequently strictly above $1
 For negative dependence, write $q=-\theta$. The [transition theorem](../research/dependent-hands/negative_fgm_transition.md) proves that a lowest-hand transition exists for every $b>0$, and every transition lies in
 
 ```math
-\sqrt2-1<q<1.
+\sqrt2-1< q<1.
 ```
 
 Exact elimination and Sturm certificates prove uniqueness for bets 1 and 2:

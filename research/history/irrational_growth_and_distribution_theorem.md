@@ -191,7 +191,7 @@ Q\le b(|e|+(b+2)/2)^2
 \tag{5}
 ```
 
-In particular, if an optimizing pair has $Q_n<bc^2/4$, then
+In particular, if an optimizing pair has $Q_n< bc^2/4$, then
 
 ```math
 |\delta|\le C_bQ_n/n,
@@ -235,7 +235,7 @@ For $q_k$ sufficiently large the strip condition holds. For $n\ge C_bq_k$, posit
 
 ```math
 p+t\le(1+\alpha)t_0+\tfrac12
-=\frac{2c}{b+4}+\tfrac12<n.
+=\frac{2c}{b+4}+\tfrac12< n.
 ```
 
 Apply (5) and (2) to get (7).
@@ -251,7 +251,7 @@ Letting $k\to\infty$ proves (A1).
 For the exponent upper bound, suppose $\omega<\infty$, and choose $\gamma>\omega$. Eventually $q_{k+1}\le q_k^\gamma$. Given large $n$, take the first denominator $q_{k+1}$ above $n^{1/(2\gamma+1)}$. Then
 
 ```math
-n^{1/(2\gamma+1)}<q_{k+1}\le n^{\gamma/(2\gamma+1)}.
+n^{1/(2\gamma+1)}< q_{k+1}\le n^{\gamma/(2\gamma+1)}.
 ```
 
 Equation (7) gives $W(n)\ll_{b,\gamma}n^{2\gamma/(2\gamma+1)}$. Let $\gamma\downarrow\omega$. If $\omega=\infty$, the source's bound $W(n)=O_b(n)$, or (A1), gives the required upper exponent one.
@@ -284,7 +284,7 @@ d_n:=\|\delta_kt_0\|
 \tag{10}
 ```
 
-If $Q_n<bc^2/4$, an optimizing pair exists and (6), (9), (10) yield
+If $Q_n< bc^2/4$, an optimizing pair exists and (6), (9), (10) yield
 
 ```math
 \boxed{
@@ -305,7 +305,7 @@ The upper bound (7), used with denominator $q'$, gives $W(n)\le C_b(q')^2$ throu
 
 ### Counting the phases
 
-For a slope $0<s<1/2$, an interval of $L$ consecutive integers, and any interval $J$ on the circle, uniformly in its endpoints and in the initial phase,
+For a slope $0< s<1/2$, an interval of $L$ consecutive integers, and any interval $J$ on the circle, uniformly in its endpoints and in the initial phase,
 
 ```math
 \#\{n:\{sn+\theta\}\in J\}
@@ -343,10 +343,10 @@ For the stronger criterion (A4'), if $W(n)\le K n^\gamma$, equation (12) on $[N,
 Conversely assume $q'\le Kq^a$. Given $n$, choose the first convergent denominator $q'$ above $n^{1-\gamma}$. Its predecessor $q$ is at most that threshold, so
 
 ```math
-n^{1-\gamma}<q'\le K n^{a(1-\gamma)}=K n^{\gamma/2}.
+n^{1-\gamma}< q'\le K n^{a(1-\gamma)}=K n^{\gamma/2}.
 ```
 
-Using (7) at $q'$ gives $W(n)\ll (q')^2+n/q'\ll n^\gamma$. Finally, $q'\ll q^a$ is equivalent to $\inf_{q\ge1}q^a\Vert q\alpha\Vert >0$. One direction follows by evaluating the latter bound at convergent denominators and using $\Vert q_k\alpha\Vert <1/q_{k+1}$. For the other, the best-approximation property gives $\Vert q\alpha\Vert \ge\Vert q_k\alpha\Vert >1/(q_k+q_{k+1})$ whenever $q_k\le q<q_{k+1}$. Since $a\ge1$, multiplying by $q^a$ gives a positive uniform lower bound.
+Using (7) at $q'$ gives $W(n)\ll (q')^2+n/q'\ll n^\gamma$. Finally, $q'\ll q^a$ is equivalent to $\inf_{q\ge1}q^a\Vert q\alpha\Vert >0$. One direction follows by evaluating the latter bound at convergent denominators and using $\Vert q_k\alpha\Vert <1/q_{k+1}$. For the other, the best-approximation property gives $\Vert q\alpha\Vert \ge\Vert q_k\alpha\Vert >1/(q_k+q_{k+1})$ whenever $q_k\le q< q_{k+1}$. Since $a\ge1$, multiplying by $q^a$ gives a positive uniform lower bound.
 
 The same integers have
 
@@ -403,7 +403,7 @@ Assume now that $\alpha$ is badly approximable. Define the covolume-one lattice
 
 ```math
 L_\alpha=\{(t,\alpha t-p):p,t\in\mathbb{Z}\},
-\qquad g_r=\operatorname{diag}(r^{-1},r).
+\qquad g_r=\mathrm{diag}(r^{-1},r).
 ```
 
 Write
@@ -416,7 +416,7 @@ A=\frac{bD}{(b+2)^2},\quad B=\frac{(b+2)^2}{D},\quad C=bB,
 
 ### Compact bases
 
-The lattices $g_RL_\alpha$, $R\ge1$, admit bases with uniformly bounded matrix entries and inverses. Indeed choose $q_k\le R<q_{k+1}$. Consecutive convergent vectors
+The lattices $g_RL_\alpha$, $R\ge1$, admit bases with uniformly bounded matrix entries and inverses. Indeed choose $q_k\le R< q_{k+1}$. Consecutive convergent vectors
 
 ```math
 \left(q_k/R,R(q_k\alpha-p_k)\right),\quad
@@ -605,10 +605,10 @@ a e^{-2u}+d e^u+e e^{4u},
 
 with positive coefficients; the branch changes at most once. Each expression is strictly convex and meets a fixed level in at most two points. Axis vectors give a positive multiple of $e^u$ or $e^{-2u}$. Consequently a finite minimum of these functions cannot be constant on an open interval, so $\delta_\Lambda$ is not constant there.
 
-Let $d=\operatorname{covol}(\Lambda)$. For $z<\delta_\Lambda(r)$, the translates of $K_z$ have disjoint interiors and
+Let $d=\mathrm{covol}(\Lambda)$. For $z<\delta_\Lambda(r)$, the translates of $K_z$ have disjoint interiors and
 
 ```math
-\mu_{g_r\Lambda}([0,z])=\operatorname{area}(K_z)/d.
+\mu_{g_r\Lambda}([0,z])=\mathrm{area}(K_z)/d.
 ```
 
 For $z>\delta_\Lambda(r)$, some translates overlap in positive area, so the preceding equality becomes a strict inequality. Choosing $z$ between two distinct overlap thresholds distinguishes the corresponding probability laws. This proves the geometric lemma.

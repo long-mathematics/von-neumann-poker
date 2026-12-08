@@ -11,10 +11,10 @@ The [FGM sign proof](fgm_positive_sign_proof.md) resolves the sign of the parame
 The [negative-dependence theorem](negative_fgm_transition.md) proves that a lowest-hand betting transition exists for every $b>0$. Writing $q=-\theta$, every critical parameter satisfies
 
 ```math
-\sqrt2-1<q<1.
+\sqrt2-1< q<1.
 ```
 
-The lowest hands bet throughout $0<q\le\sqrt2-1$ and check at $q=1$. For $b=1$ and $b=2$, exact resultant and Sturm certificates prove that the critical parameter is unique:
+The lowest hands bet throughout $0< q\le\sqrt2-1$ and check at $q=1$. For $b=1$ and $b=2$, exact resultant and Sturm certificates prove that the critical parameter is unique:
 
 | Bet $b$ | Unique $q_c(b)$, informational decimal |
 |---:|---:|

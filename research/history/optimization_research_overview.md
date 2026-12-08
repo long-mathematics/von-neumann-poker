@@ -40,7 +40,7 @@ The key representation is
 ```math
 n(n-1)V(n,b)=\min_x\left[\phi(n-1/2-x)+\sum_{s=1}^b\phi(x/T_s)\right],
 \qquad
-\phi(z)=z^2-\operatorname{dist}(z,\mathbb{Z})^2.
+\phi(z)=z^2-\mathrm{dist}(z,\mathbb{Z})^2.
 ```
 
 All minimizers lie within distance one of u_b(n-1/2); a minimizing breakpoint lies on the half-integer grid. Consequently four explicitly chosen half-integers suffice, independent of deck size or correction period. This is O(b) rational arithmetic operations, not a linear bit-complexity bound.
@@ -71,7 +71,7 @@ b_{\rm sat}(n)\sim\sqrt{\frac3{\pi^2-9}}\sqrt n
 The unlimited-cap value approaches the paper's continuous-integer-bet limit strictly from below, with
 
 ```math
-0<V_\infty-V(n,\infty)=\Theta(n^{-3/2}),\qquad
+0< V_\infty-V(n,\infty)=\Theta(n^{-3/2}),\qquad
 V_\infty=\frac{4\pi^2-39}{4\pi^2-36}.
 ```
 

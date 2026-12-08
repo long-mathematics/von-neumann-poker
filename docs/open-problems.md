@@ -16,7 +16,7 @@ A concrete target is to prove or refute its eventual exactness and determine all
 
 ## 2. Negative FGM dependence
 
-The [negative-dependence note](../research/dependent-hands/negative_fgm_transition.md) proves existence of a lowest-hand transition for every positive bet and confines every transition to $\sqrt2-1<q<1$, where $q=-\theta$. Exact resultant/Sturm certificates prove uniqueness for bets 1 and 2.
+The [negative-dependence note](../research/dependent-hands/negative_fgm_transition.md) proves existence of a lowest-hand transition for every positive bet and confines every transition to $\sqrt2-1< q<1$, where $q=-\theta$. Exact resultant/Sturm certificates prove uniqueness for bets 1 and 2.
 
 The remaining question is uniqueness for every positive bet. The three physical polynomial equations and the explicit eliminant provide an exact starting point. A monotonicity argument or a certified positivity decomposition could settle the general case. Strict decrease of a globally defined critical curve $q_c(b)$, and its conjectural limit $\sqrt2-1$ as $b\to\infty$, are further questions, not proved conclusions.
 
