@@ -36,3 +36,17 @@ The new `make check-theory` target reconstructs the algebraic certificates with 
 Publication formula checks preserved all 26 Newman displays. In the bounded-type logarithmic note, 41 of 42 original displays were unchanged modulo notation normalization; the opening definitions were split and supplemented, giving 43 public displays. The metric note preserved its 24 substantive growth/dimension displays and moved its duplicate logarithmic-law development to the dedicated note. Norm bars, set braces, and line spacing were checked after Markdown conversion. The exact-level Hausdorff citation was sharpened to the direct 2001 Beresnevich–Dickinson–Velani paper and Güting's original theorem.
 
 The integration preserves the main manuscript, historical numerical records, and the original negative-FGM polynomial/certificate bytes. General negative-FGM uniqueness, unrestricted three-player pure-equilibrium classification, and a logarithmic law for typical unbounded-type bets remain open. The review passes are part of the research workflow and do not constitute external peer review or proof-assistant formalization.
+
+## Effective algebraic-bet addition — 7 December 2026
+
+The [effective algebraic-bet note](../research/diophantine-extensions/effective_algebraic_bets.md) adds a quantified forward version of the existing continued-fraction criterion and its algebraic application, conditional on the announced effective Roth proposition.
+
+- Checked the exact `EffectiveRoth.lean` proposition against the supplied archive: degree and irreducibility hypotheses, coefficient-sum height, natural logarithm, `Nat.log 2`, discrete exponent $1/(m+1)$, all positive denominators, and absence of a coprimality assumption. Both source hashes are retained in the note and provenance record.
+- Recorded the source's `sorry` and kept the algebraic effectivity claim conditional. No external proof verification or new proof of effective Roth is claimed.
+- Derived the global Diophantine constant from the polynomial derivative bound on $[0,1]$ and the announced threshold. The finite denominator range needs no enumeration.
+- Checked the rational transformation from the bet to $\alpha=b/(b+2)$, preservation of degree and irreducibility, and the coefficient-height bound.
+- Quantified the existing feasible convergent-block construction, gave explicit $A_b$ and $N$, and included all small decks through the no-bet upper bound. This establishes effectivity beyond the qualitative big-$O$ criterion.
+- Checked the exponent identity $\gamma_m=(2m+4)/(3m+5)=2/3+2/(9m+15)$, the accuracy-parameter choice, division by $n(n-1)$, and the value-error cutoff.
+- Separated the unconditional quadratic endpoint from the higher-degree conclusion and retained the existing growth/distribution distinctions.
+
+The addition changes companion mathematical documentation and status indices. The main manuscript, checkers, exact certificates, and retained numerical data are unchanged. The mathematical checks are analytic review within the research workflow, not a numerical proof or proof-assistant formalization.

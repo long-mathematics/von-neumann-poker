@@ -52,6 +52,18 @@ W_1(n)=O(n^\gamma)
 
 In particular, the bound $O(n^{2/3})$ holds exactly for bounded partial quotients. No irrational bet admits a smaller uniform power. The main paper also proves a quantitative escape estimate and an exact common $z^{3/2}$ lower tail for bounded-type bets.
 
+### Effective algebraic bets
+
+The [effective algebraic-bet theorem](research/diophantine-extensions/effective_algebraic_bets.md) makes the forward continued-fraction criterion explicit. Assuming the announced effective Roth statement, every positive algebraic irrational bet has computable constants $C_{b,m}$, for integers $m\ge0$, such that
+
+```math
+W_1(n)\le C_{b,m}n^{(2m+4)/(3m+5)},\qquad
+V(n)-V_1(n)\le2C_{b,m}n^{-(4m+6)/(3m+5)}
+\quad(n\ge2).
+```
+
+Thus $W_1(n)=O_{b,\varepsilon}(n^{2/3+\varepsilon})$ has effective constants and value-error cutoffs for every $\varepsilon>0$. The note gives the announced threshold, a global Diophantine constant, and all-deck poker constants. The supplied Roth file is statement-only (`sorry`); the general algebraic application is conditional on that external input. Quadratic bets already have an unconditional effective endpoint $O(n^{2/3})$ from an elementary polynomial estimate. The endpoint for higher degree does not follow from this addition.
+
 ## Further theory
 
 The [Diophantine extensions](research/diophantine-extensions/README.md) sharpen this picture. For every irrational bet and every $\eta\ge0$,
@@ -80,6 +92,7 @@ and [negative-FGM transition theorems](research/dependent-hands/negative_fgm_tra
 | Topic | Contents | Status |
 |---|---|---|
 | [Diophantine extensions](research/diophantine-extensions/README.md) | Sharp logarithmic growth, almost-everywhere endpoint behavior, Hausdorff spectrum, logarithmic occupation criterion, and a bounded-type counterexample | Analytic proofs; the almost-everywhere unbounded-type logarithmic distribution remains open |
+| [Effective algebraic bets](research/diophantine-extensions/effective_algebraic_bets.md) | Explicit Diophantine-to-poker constants, algebraic-bet power bounds, and finite-deck value-error cutoffs | Transfer proved; general algebraic effectivity assumes the announced effective Roth statement; quadratic endpoint unconditional |
 | [Quadratic bets](research/quadratic-bets/README.md) | Periodic phase laws, logarithmic distribution, exact common-tail endpoint, an exact $\sqrt2$ overlap certificate, and a preserved 40-million-deck numerical illustration | Proof notes and exact certificate; floating-point illustration separately identified |
 | [Finite Newman poker](research/newman/README.md) | Four-candidate exact value, correction sign/zeros/reflection, exact saturation, the explicit $n^{-3/2}$ leading constant, and complete pure-optimal Player 2 classification for integer caps $b\ge2$ | Analytic proofs and reproducible exact arithmetic checks |
 | [Three-player poker](research/three-player/README.md) | Natural density of the equal-caller-threshold family for bets 1–4 and all positive bets outside a countable exceptional set | Analytic proof and exact degree-eight irreducibility certificates; unrestricted pure equilibrium forms remain open |
