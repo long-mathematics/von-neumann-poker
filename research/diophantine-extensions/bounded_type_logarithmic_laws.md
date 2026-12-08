@@ -18,7 +18,7 @@ Throughout Theorems 1 and 2, $\alpha$ has bounded partial quotients. Put
 
 ```math
 L_\alpha=\lbrace (t,\alpha t-p):p,t\in\mathbb Z\rbrace ,\quad
-g_r=\operatorname{diag}(r^{-1},r),\quad
+g_r=\mathrm{diag}(r^{-1},r),\quad
 \Lambda_R=g_RL_\alpha,
 ```
 
@@ -72,23 +72,24 @@ For every bounded continuous $h:[0,\infty)\to\mathbb R$, with $T=\tfrac13\log N$
 
 Consequently:
 
-1. If $\beta_T\Longrightarrow\eta$, then
+**(1)** If $\beta_T\Longrightarrow\eta$, then
 
-   ```math
-   \mathcal L_N\Longrightarrow\mathcal M(\eta),
-   \qquad \mathcal M(\eta)=\int\mu_\Lambda\,d\eta(\Lambda).
-   \tag{3}
-   ```
+```math
+\mathcal L_N\Longrightarrow\mathcal M(\eta),
+\qquad \mathcal M(\eta)=\int\mu_\Lambda\,d\eta(\Lambda).
+\tag{3}
+```
 
-2. The complete cluster set of $\mathcal L_N$ is
+**(2)** The complete cluster set of $\mathcal L_N$ is
 
-   ```math
-   \lbrace \mathcal M(\eta):\eta\in\operatorname{Acc}(\beta_T)\rbrace .
-   \tag{4}
-   ```
+```math
+\lbrace \mathcal M(\eta):\eta\in\mathrm{Acc}(\beta_T)\rbrace .
+\tag{4}
+```
 
-   Every such $\eta$ is a probability measure supported on $\Omega_\alpha$ and invariant under every $g_r$.
-3. A logarithmic law exists exactly when the set in (4) is a singleton. In particular, unique ergodicity of the compact flow on $\Omega_\alpha$ is sufficient.
+Every such $\eta$ is a probability measure supported on $\Omega_\alpha$ and invariant under every $g_r$.
+
+**(3)** A logarithmic law exists exactly when the set in (4) is a singleton. In particular, unique ergodicity of the compact flow on $\Omega_\alpha$ is sufficient.
 
 We do **not** claim that convergence of $\mathcal L_N$ forces convergence of $\beta_T$. The mixture map $\mathcal M$ has not been proved injective.
 
@@ -152,7 +153,7 @@ For any $u\ge0$, translation of an interval yields
 \le2\Vert h\Vert _\infty u.
 ```
 
-Fubini and $\int_0^\infty 3u e^{-3u}\,du=1/3$ show that the integrals of the two sides of (8) over $[0,T]$ differ by at most $2\Vert h\Vert _\infty/3$. Dividing by $T$ in (7) proves (2).
+Fubini and $\int_0^\infty 3u e^{-3u}\thinspace du=1/3$ show that the integrals of the two sides of (8) over $[0,T]$ differ by at most $2\Vert h\Vert _\infty/3$. Dividing by $T$ in (7) proves (2).
 
 The occupation measures lie in the compact space of probabilities on $K$. Their subsequential limits are supported on the forward limit set: every neighborhood of that set contains the entire orbit after a finite time. For fixed $v\in\mathbb R$, translating the time interval changes occupation averages of a bounded test function by at most $2|v|\Vert f\Vert _\infty/T$; hence all occupation limits are flow-invariant.
 
@@ -170,8 +171,8 @@ and define $\alpha=[0;a_1,a_2,\ldots]$ by alternating constant blocks:
 
 ```math
 a_k=\begin{cases}
-1,&K_{j-1}<k\le K_j\text{ and }j\text{ is odd},\\
-2,&K_{j-1}<k\le K_j\text{ and }j\text{ is even}.
+1,&K_{j-1}< k\le K_j\text{ and }j\text{ is odd},\\[2pt]
+2,&K_{j-1}< k\le K_j\text{ and }j\text{ is even}.
 \end{cases}
 \tag{9}
 ```
@@ -190,12 +191,12 @@ Then odd and even $j$ give two distinct limiting laws,
 
 ```math
 \mathcal L_{N_j}\Longrightarrow
-\begin{cases}\overline\mu_1,&j\text{ odd},\\
+\begin{cases}\overline\mu_1,&j\text{ odd},\\[2pt]
 \overline\mu_2,&j\text{ even},\end{cases}
 \tag{10}
 ```
 
-where the explicit periodic-law averages $\overline\mu_d$ are defined below. In particular, there is a positive threshold $z$ for which $\lbrace n:Y_n\le z\rbrace $ has no logarithmic density.
+where the explicit periodic-law averages $\overline\mu_d$ are defined below. In particular, there is a positive threshold $z$ for which $\lbrace n:Y_n\le z\rbrace$ has no logarithmic density.
 
 ### Exact continued-fraction cross-section
 
@@ -342,7 +343,7 @@ J=\max_{(x,y)\in D_1}|xy|>0.
 The difference body is symmetric in both coordinate axes. The anisotropic scaling identity is
 
 ```math
-K_z-K_z=\operatorname{diag}(\sqrt z,z)D_1.
+K_z-K_z=\mathrm{diag}(\sqrt z,z)D_1.
 \tag{21}
 ```
 
@@ -384,7 +385,7 @@ The minimizing phase can be reduced to $[0,\log\rho_d]$ because of the reflectio
 Since $s_2=\sqrt8>\sqrt5=s_1$,
 
 ```math
-z_{*,2}<z_{*,1}.
+z_{*,2}< z_{*,1}.
 ```
 
 Fix any $z$ strictly between these two exact numbers. For every phase of $\Gamma_1$, the body $K_z$ projects injectively up to its boundary onto the lattice torus; its CDF is therefore its area. For $\Gamma_2$, the chosen $z$ is strictly above the minimum first-overlap threshold. By continuity, an open interval of phases has a positive-area overlap, and on those phases the projected area is strictly smaller than the area of $K_z$. At all phases projected area is at most body area. Consequently
@@ -392,7 +393,7 @@ Fix any $z$ strictly between these two exact numbers. For every phase of $\Gamma
 ```math
 \boxed{
 \overline\mu_2([0,z])
-<\operatorname{area}(K_z)
+<\mathrm{area}(K_z)
 =\overline\mu_1([0,z]).}
 \tag{26}
 ```
@@ -400,7 +401,7 @@ Fix any $z$ strictly between these two exact numbers. For every phase of $\Gamma
 Here
 
 ```math
-\operatorname{area}(K_z)
+\mathrm{area}(K_z)
 =\frac{4(B+C)}{3BC\sqrt A}z^{3/2}
 =\frac{4(b+1)\sqrt D}{3b^{3/2}(b+2)}z^{3/2}.
 ```
@@ -415,13 +416,12 @@ The quadratic logarithmic law extends to every bounded-type diagonal orbit with 
 
 The exact criterion is the occupation-measure mixture criterion (4), not convergence of the occupation measures themselves unless injectivity is separately established.
 
-The following questions remain open in these notes:
+The subsequent [Haar logarithmic law](haar_logarithmic_law.md) handles almost every bet by proving the prefix comparison near each nonresonant limit and discarding a null set for invariant probability measures. It leaves the following questions open.
 
-- An almost-everywhere logarithmic law equal to the Haar-random affine-lattice law. Horospherical Birkhoff genericity supplies the natural lattice limit. Extending the poker transfer outside compact lattice families still requires a compact-truncation argument controlling cusp blocks and the moving-basis Fourier errors. Weak convergence of the lattice occupation measures alone does not establish the required finite-game comparison or translation averaging.
 - Full explicit CDFs and moments of the quadratic periodic averages. Their compact supports eliminate cusp integrability issues; exact Voronoi/overlap decomposition and certified algebraic integration are natural computational targets.
-- Unbounded moments of an eventual Haar mixture. These need separate tail estimates and uniform integrability; weak convergence for bounded continuous tests does not supply them.
+- Unbounded moments of the Haar mixture. These need separate tail estimates and uniform integrability; weak convergence for bounded continuous tests does not supply them.
 
-A candidate dynamical input for the almost-everywhere problem is Omri Solan and Andreas Wieser, [*Birkhoff generic points on curves in horospheres*](https://arxiv.org/abs/2301.10671), especially the introduction and Theorem 1.10. Applying such genericity to the poker observable requires the additional transfer argument described above. This result is not used in Theorems 1 or 2.
+For background on genericity along curves see Omri Solan and Andreas Wieser, [*Birkhoff generic points on curves in horospheres*](https://arxiv.org/abs/2301.10671). The full expanding horosphere suffices in the planar problem. Neither Theorem 1 nor Theorem 2 above uses a genericity theorem.
 
 
 ## References and dependencies

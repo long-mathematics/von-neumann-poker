@@ -35,7 +35,7 @@ The new `make check-theory` target reconstructs the algebraic certificates with 
 
 Publication formula checks preserved all 26 Newman displays. In the bounded-type logarithmic note, 41 of 42 original displays were unchanged modulo notation normalization; the opening definitions were split and supplemented, giving 43 public displays. The metric note preserved its 24 substantive growth/dimension displays and moved its duplicate logarithmic-law development to the dedicated note. Norm bars, set braces, and line spacing were checked after Markdown conversion. The exact-level Hausdorff citation was sharpened to the direct 2001 Beresnevich–Dickinson–Velani paper and Güting's original theorem.
 
-The integration preserves the main manuscript, historical numerical records, and the original negative-FGM polynomial/certificate bytes. General negative-FGM uniqueness, unrestricted three-player pure-equilibrium classification, and a logarithmic law for typical unbounded-type bets remain open. The review passes are part of the research workflow and do not constitute external peer review or proof-assistant formalization.
+The integration preserves the main manuscript, historical numerical records, and the original negative-FGM polynomial/certificate bytes. General negative-FGM uniqueness, unrestricted three-player pure-equilibrium classification, and a logarithmic law for typical unbounded-type bets remained open at that stage. The review passes are part of the research workflow and do not constitute external peer review or proof-assistant formalization.
 
 ## Effective algebraic-bet addition — 7 December 2026
 
@@ -45,8 +45,16 @@ The [effective algebraic-bet note](../research/diophantine-extensions/effective_
 - Recorded the source's `sorry` and kept the algebraic effectivity claim conditional. No external proof verification or new proof of effective Roth is claimed.
 - Derived the global Diophantine constant from the polynomial derivative bound on $[0,1]$ and the announced threshold. The finite denominator range needs no enumeration.
 - Checked the rational transformation from the bet to $\alpha=b/(b+2)$, preservation of degree and irreducibility, and the coefficient-height bound.
-- Quantified the existing feasible convergent-block construction, gave explicit $A_b$ and $N$, and included all small decks through the no-bet upper bound. This establishes effectivity beyond the qualitative big-$O$ criterion.
+- Quantified the existing feasible convergent-block construction, gave explicit $A_b$ and $N$, and included all small decks through the no-bet upper bound. This establishes effectivity beyond the qualitative big O criterion.
 - Checked the exponent identity $\gamma_m=(2m+4)/(3m+5)=2/3+2/(9m+15)$, the accuracy-parameter choice, division by $n(n-1)$, and the value-error cutoff.
 - Separated the unconditional quadratic endpoint from the higher-degree conclusion and retained the existing growth/distribution distinctions.
 
 The addition changes companion mathematical documentation and status indices. The main manuscript, checkers, exact certificates, and retained numerical data are unchanged. The mathematical checks are analytic review within the research workflow, not a numerical proof or proof-assistant formalization.
+
+## 8 December 2026 review
+
+- Matched the supplied statement archive and its Lean member against both hashes in the [effective note](../research/diophantine-extensions/effective_algebraic_bets.md). The threshold, integer parameters and strict inequality agree. The file ends in `sorry`. No verification of Roth's announced estimate is claimed.
+- Rechecked the finite-game cost and strip against Theorem 15 and Lemma 27 in the [source paper](https://zenodo.org/records/24840890). The [balanced transfer](../research/diophantine-extensions/balanced_algebraic_bounds.md) covers the small-deck range with a linear estimate and balances the two terms in the convergent bound. The integer checker verifies the two worked examples independently of the announced estimate.
+- For the [logarithmic law](../research/diophantine-extensions/haar_logarithmic_law.md), checked both directions of localization, the moving phase for each fixed frequency, the zero measure of vertical dual resonances, the order of the open-set limits, the summation weights and the expanding direction of the flow. Only bounded continuous tests enter the transfer. The occupation limit must have full mass. The external genericity input is identified in section 4 of that note.
+- Matched all nine public hashes in the [theory manifest](theory_extensions_manifest.json) at `a118847` before presentation edits. Reran the exact, symbolic and numerical targets, including both retained raise witnesses. The 40-million-deck square-root-of-two run reproduced the archived JSON byte for byte (SHA-256 `f543b14f2479ca363da0e72794edabce1dcf629c0c8dce8c4791d0ca80df4a31`). This is a floating-point reproduction.
+- Repaired Markdown displays inside lists, inline delimiters, escaped spaces, set braces and multiline equations. Historical certificates and the manuscript are unchanged. The companion proofs are research notes, without independent peer review or formal verification.

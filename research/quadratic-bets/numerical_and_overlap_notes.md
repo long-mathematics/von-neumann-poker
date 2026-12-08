@@ -36,7 +36,7 @@ The selected profile is evaluated using the stable expression from Lemma 27:
 
 ```math
 Q=\begin{cases}
-b e^2+(b+2)\sigma(c+e),&\sigma\ge0,\\
+b e^2+(b+2)\sigma(c+e),&\sigma\ge0,\\[2pt]
 b e^2+bse+b(b+2)sc+Ds/2-(b+1)s^2,&\sigma=-s<0,
 \end{cases}
 ```
@@ -131,7 +131,7 @@ Choose the rational test level z=47/100. To locate the first overlap rigorously,
 The exact inequalities behind these bounds are
 
 ```math
-4(1/2)<A(9/8)^2,\qquad (1/2)(b+1)/(bB)<1.
+4(1/2)< A(9/8)^2,\qquad (1/2)(b+1)/(bB)<1.
 ```
 
 At both phases r=1 and r=sqrt(2), the inverse coordinate equations

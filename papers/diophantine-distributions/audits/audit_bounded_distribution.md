@@ -23,7 +23,7 @@ P_N=\frac1{N-1}\sum_{n=2}^N\delta_{Y_n},
 
 ```math
 L_\alpha=\{(t,\alpha t-p):p,t\in\mathbb{Z}\},\qquad
-g_r=\operatorname{diag}(r^{-1},r),
+g_r=\mathrm{diag}(r^{-1},r),
 ```
 
 and
@@ -48,14 +48,14 @@ where $U$ is Haar-uniform modulo $\Lambda$, and set
 Let $\Omega_\alpha$ be the set of subsequential limits of $g_RL_\alpha$ as $R\to\infty$. Then $\Omega_\alpha$ is nonempty and compact, and
 
 ```math
-\boxed{\operatorname{Lim}(P_N)=\{\nu_\Lambda:\Lambda\in\Omega_\alpha\}.}
+\boxed{\mathrm{Lim}(P_N)=\{\nu_\Lambda:\Lambda\in\Omega_\alpha\}.}
 ```
 
 This set contains at least two distinct probability measures. Consequently the ordinary empirical laws $P_N$ do not converge.
 
 ## 2. Compactness without a dynamics theorem
 
-Choose consecutive convergent denominators $q_k\le R<q_{k+1}$. The two column vectors
+Choose consecutive convergent denominators $q_k\le R< q_{k+1}$. The two column vectors
 
 ```math
 \left(q_k/R,\,R(q_k\alpha-p_k)\right),\qquad
@@ -64,7 +64,7 @@ Choose consecutive convergent denominators $q_k\le R<q_{k+1}$. The two column ve
 
 form a basis of $g_RL_\alpha$ with determinant $\pm1$. Bounded partial quotients give $q_{k+1}/q_k\le K$, so their first coordinates are bounded. The convergent-error inequalities bound both second coordinates by one in absolute value. Reverse one column when needed to make the determinant one.
 
-Thus the lattices have representatives in a compact set of matrices $B\in\operatorname{SL}_2(\mathbb{R})$ with uniformly bounded entries and inverses. This provides both compactness and a uniform covering-radius bound.
+Thus the lattices have representatives in a compact set of matrices $B\in\mathrm{SL}_2(\mathbb{R})$ with uniformly bounded entries and inverses. This provides both compactness and a uniform covering-radius bound.
 
 The same limit set is obtained by restricting $R$ to $N^{1/3}$: for any $R_j\to\infty$, choose $N_j=\lfloor R_j^3+1/2\rfloor$, so $N_j^{1/3}/R_j\to1$. The associated diagonal matrices converge to the identity.
 
@@ -115,7 +115,7 @@ For all sufficiently large $n$ these satisfy the source's admissibility constrai
 p,t\ge1,\qquad p+t\le n,\qquad -(b+2)\le\sigma\le b.
 ```
 
-It follows that the finite minimum $Q_n$ is $O_b(R^2)$ and is strictly below the no-bet value $bc^2$. In fact $Q_n<bc^2/4$ for large $n$. Lemma 27(b) then gives $|\sigma|=O_b(R^{-1})$ and $|e|=O_b(R)$ for every minimizing pair, so every such pair has bounded $(X,Y)$.
+It follows that the finite minimum $Q_n$ is $O_b(R^2)$ and is strictly below the no-bet value $bc^2$. In fact $Q_n< bc^2/4$ for large $n$. Lemma 27(b) then gives $|\sigma|=O_b(R^{-1})$ and $|e|=O_b(R)$ for every minimizing pair, so every such pair has bounded $(X,Y)$.
 
 Conversely, coercivity of $F$ and the same covering bound imply that every lattice minimizer has bounded $(X,Y)$; it is therefore admissible for the finite game. Comparing minima and using $W_1(n)=Q_n/D+O_b(1)$ proves
 
@@ -248,14 +248,14 @@ Only finitely many vectors can minimize on a compact interval of $r$: one fixed 
 For $z<\delta_\Lambda(r)$ the translates of $K_z$ have disjoint interiors, and
 
 ```math
-\mu_{g_r\Lambda}([0,z])=\operatorname{area}(K_z)/d.
+\mu_{g_r\Lambda}([0,z])=\mathrm{area}(K_z)/d.
 ```
 
-For $z>\delta_\Lambda(r)$ some translates overlap in positive area, so the equality is strict in the direction $<$. The positive-area statement is justified by strict nesting $K_{z_0}\subset\operatorname{int}K_z$ whenever $0\le z_0<z$, and the convex-body identity
+For $z>\delta_\Lambda(r)$ some translates overlap in positive area, so the equality is strict in the direction $<$. The positive-area statement is justified by strict nesting $K_{z_0}\subset\mathrm{int}K_z$ whenever $0\le z_0< z$, and the convex-body identity
 
 ```math
-\operatorname{int}(K_z-K_z)
-=\operatorname{int}K_z-\operatorname{int}K_z.
+\mathrm{int}(K_z-K_z)
+=\mathrm{int}K_z-\mathrm{int}K_z.
 ```
 
 Choosing $z$ between two distinct values of $\delta_\Lambda$ therefore distinguishes the corresponding laws. Consequently $r\mapsto\mu_{g_r\Lambda}$ is not constant on any open interval.
@@ -278,13 +278,13 @@ But a change of variables gives
 \nu_{g_r\Lambda}=\frac3{r^3}\int_0^r u^2\mu_{g_u\Lambda}\,du.
 ```
 
-For bounded continuous $h$, let $M_h(u)=\int h\,d\mu_{g_u\Lambda}$. It is continuous on $(0,\infty)$ and bounded. Thus
+For bounded continuous $h$, let $M_h(u)=\int h\thinspace d\mu_{g_u\Lambda}$. It is continuous on $(0,\infty)$ and bounded. Thus
 
 ```math
 r^3\int h\,d\nu=3\int_0^r u^2M_h(u)\,du
 ```
 
-may be differentiated for every $r>0$, giving $M_h(r)=\int h\,d\nu$. Since bounded continuous functions determine probability measures, $\mu_{g_r\Lambda}$ would be independent of $r$, contradicting Section 5.
+may be differentiated for every $r>0$, giving $M_h(r)=\int h\thinspace d\nu$. Since bounded continuous functions determine probability measures, $\mu_{g_r\Lambda}$ would be independent of $r$, contradicting Section 5.
 
 This proves nonconvergence without any periodicity assumption.
 

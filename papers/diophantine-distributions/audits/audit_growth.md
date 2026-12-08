@@ -38,7 +38,7 @@ Let $Q_n$ be the minimum of $bc^2$ and $Q(p,t)=bc^2-DE(p,t)$ over those pairs. T
 \Delta_b=\frac{bD}{4(b+2)^2}+\frac14.
 ```
 
-Its two lower bounds imply that whenever $Q_n<bc^2/4$, a minimizing admissible pair exists and
+Its two lower bounds imply that whenever $Q_n< bc^2/4$, a minimizing admissible pair exists and
 
 ```math
 |\delta|\le C_bQ_n/n,\qquad
@@ -75,7 +75,7 @@ For explicit admissibility, it suffices to take $q\ge\lceil2/\alpha\rceil$ and $
 
 ```math
 p+t\le(1+\alpha)t_0+\frac12
-=\frac{2c}{b+4}+\frac12<n.
+=\frac{2c}{b+4}+\frac12< n.
 ```
 
 Substitute into (2); the remaining constant term is absorbed into $q^2$. This proves (3) with constants depending only on the fixed bet. $\square$
@@ -109,7 +109,7 @@ q(\alpha t-p)-\delta_k(t-t_0)
 =p_kt-qp+\delta_kt_0.
 ```
 
-Taking distance to the integers and applying (1), if $Q_n<bc^2/4$,
+Taking distance to the integers and applying (1), if $Q_n< bc^2/4$,
 
 ```math
 d_n:=\|\delta_kt_0\|
@@ -133,7 +133,7 @@ This application is admissible for all large $k$, since $N_k/q'=qq'\to\infty$.
 
 ### Exact phase-counting estimate
 
-For $0<s<1/2$, any interval $J$ on the circle, and an interval of $L$ consecutive integers,
+For $0< s<1/2$, any interval $J$ on the circle, and an interval of $L$ consecutive integers,
 
 ```math
 \#\{n:\{sn+\theta\}\in J\}
@@ -165,12 +165,12 @@ Necessity follows from (5): $q'^2\ll(qq'^2)^\gamma$, and rearrangement gives $q'
 For sufficiency, choose the first denominator $q'$ above $n^{1-\gamma}$ and let $q$ be its predecessor. If $q'\le Kq^a$, then
 
 ```math
-n^{1-\gamma}<q'\le K n^{a(1-\gamma)}=K n^{\gamma/2}.
+n^{1-\gamma}< q'\le K n^{a(1-\gamma)}=K n^{\gamma/2}.
 ```
 
 For large $n$, (3) applies at $q'$ and gives $W_1(n)\ll n^\gamma$.
 
-For the last equivalence, a positive lower bound at convergents yields $q'\ll q^a$ by $\Vert q_k\alpha\Vert <1/q_{k+1}$. Conversely, if $q_k\le q<q_{k+1}$, the best-approximation property gives
+For the last equivalence, a positive lower bound at convergents yields $q'\ll q^a$ by $\Vert q_k\alpha\Vert <1/q_{k+1}$. Conversely, if $q_k\le q< q_{k+1}$, the best-approximation property gives
 
 ```math
 \|q\alpha\|\ge\|q_k\alpha\|
@@ -220,7 +220,7 @@ This yields
 
 The identity $\mu(\alpha)=1+\omega$ follows from the two-sided convergent error estimates and Legendre's criterion. This gives the exponent $2(\mu-1)/(2\mu-1)$, with value $1$ at $\mu=\infty$.
 
-The source's Theorem 16(d) supplies infinitely many $n$ with $W_1(n)<b+3$, so the corresponding logarithmic liminf is $0$.
+The source's Theorem 16(d) supplies infinitely many $n$ with $W_1(n)< b+3$, so the corresponding logarithmic liminf is $0$.
 
 ## 6. Optional simplification: state the exponent directly in terms of the bet
 

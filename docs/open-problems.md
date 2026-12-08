@@ -16,7 +16,7 @@ A concrete target is to prove or refute its eventual exactness and determine all
 
 ## 2. Negative FGM dependence
 
-The [negative-dependence note](../research/dependent-hands/negative_fgm_transition.md) proves existence of a lowest-hand transition for every positive bet and confines every transition to $\sqrt2-1<q<1$, where $q=-\theta$. Exact resultant/Sturm certificates prove uniqueness for bets 1 and 2.
+The [negative-dependence note](../research/dependent-hands/negative_fgm_transition.md) proves existence of a lowest-hand transition for every positive bet and confines every transition to $\sqrt2-1< q<1$, where $q=-\theta$. Exact resultant/Sturm certificates prove uniqueness for bets 1 and 2.
 
 The remaining question is uniqueness for every positive bet. The three physical polynomial equations and the explicit eliminant provide an exact starting point. A monotonicity argument or a certified positivity decomposition could settle the general case. Strict decrease of a globally defined critical curve $q_c(b)$, and its conjectural limit $\sqrt2-1$ as $b\to\infty$, are further questions, not proved conclusions.
 
@@ -34,7 +34,7 @@ The two-parameter polynomial copula separates dependence not visible in Pearson 
 
 The ordinary rational–irrational classification, exact power exponent, sharp logarithmic-bound criterion, and metric dimension spectrum are complete. For bounded-type bets, the [logarithmic-law notes](../research/diophantine-extensions/bounded_type_logarithmic_laws.md) give the complete occupation-mixture cluster criterion and an explicit example with no logarithmic limit. Thus the blanket assertion that every bounded-type bet has a logarithmic law is false.
 
-The principal next target is a logarithmic distribution for almost every irrational bet, with the candidate law given by the Haar average of the affine-lattice cost laws. The compact proof needs additional control of cusp visits and affine-translation resonances. The proved almost-everywhere growth envelope does not establish this distributional assertion.
+The [probability-limit transfer](../research/diophantine-extensions/haar_logarithmic_law.md) gives the Haar mixture for almost every bet. What happens along subsequences on which some or all of the lattice occupation mass escapes to the cusp? Can one characterize tightness of the logarithmic loss distributions in terms of the diagonal orbit?
 
 Other questions include explicit piecewise formulas and rigorously enclosed moments for selected quadratic bets, optimal common-tail endpoints in broader bounded-type classes, quantitative convergence to subsequential laws, and injectivity or degeneracies of the occupation-measure mixture map. Unbounded moments need separate tail estimates and uniform integrability.
 

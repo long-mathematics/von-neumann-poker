@@ -2,7 +2,7 @@
 
 The [density theorem](three_player_density.md) proves an exact natural density for deck sizes admitting the equal-caller-threshold family of pure equilibria in Kulhia and Kuikanmäki, [Theorems 77–78 and Corollary 79](https://zenodo.org/records/24840890).
 
-For a fixed bet $b>0$, let $A<C<B$ be the continuous thresholds, and put
+For a fixed bet $b>0$, let $A< C< B$ be the continuous thresholds, and put
 
 ```math
 L=(2b+3)C-b,\qquad

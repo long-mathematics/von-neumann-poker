@@ -64,6 +64,8 @@ V(n)-V_1(n)\le2C_{b,m}n^{-(4m+6)/(3m+5)}
 
 Thus $W_1(n)=O_{b,\varepsilon}(n^{2/3+\varepsilon})$ has effective constants and value-error cutoffs for every $\varepsilon>0$. The note gives the announced threshold, a global Diophantine constant, and all-deck poker constants. The supplied Roth file is statement-only (`sorry`); the general algebraic application is conditional on that external input. Quadratic bets already have an unconditional effective endpoint $O(n^{2/3})$ from an elementary polynomial estimate. The endpoint for higher degree does not follow from this addition.
 
+The [unconditional degree bound](research/diophantine-extensions/balanced_algebraic_bounds.md) gives explicit constants for the exponent $2(d-1)/(2d-1)$ in degree $d\ge2$. It includes two exactly checked value-error cutoffs.
+
 ## Further theory
 
 The [Diophantine extensions](research/diophantine-extensions/README.md) sharpen this picture. For every irrational bet and every $\eta\ge0$,
@@ -74,6 +76,8 @@ W_1(n)=O\!\left(n^{2/3}(\log n)^\eta\right)
 ```
 
 For almost every positive bet, this bound holds exactly when $\eta>2/3$; the endpoint bound fails. The exact Hausdorff dimension of the bet set with power growth exponent $\gamma\in[2/3,1)$ is $4(1-\gamma)/(2-\gamma)$.
+
+For **almost every positive bet**, the [logarithmically weighted distribution](research/diophantine-extensions/haar_logarithmic_law.md) of the normalized loss converges. Its limit is obtained by drawing a Haar-random unimodular lattice, translating it uniformly modulo that lattice, and minimizing the bet's cost. The proof also covers subsequences with any probability limit of the lattice occupation measures.
 
 Logarithmic averaging has a complete occupation-measure criterion for bounded-type bets. An explicit continued fraction with alternating, rapidly lengthening blocks of 1s and 2s proves that bounded partial quotients alone do not guarantee a logarithmic distribution.
 
@@ -91,7 +95,7 @@ and [negative-FGM transition theorems](research/dependent-hands/negative_fgm_tra
 
 | Topic | Contents | Status |
 |---|---|---|
-| [Diophantine extensions](research/diophantine-extensions/README.md) | Sharp logarithmic growth, almost-everywhere endpoint behavior, Hausdorff spectrum, logarithmic occupation criterion, and a bounded-type counterexample | Analytic proofs; the almost-everywhere unbounded-type logarithmic distribution remains open |
+| [Diophantine extensions](research/diophantine-extensions/README.md) | Sharp logarithmic growth, almost-everywhere endpoint behavior, Hausdorff spectrum, Haar logarithmic law, and a bounded-type counterexample | Analytic proofs; the almost-everywhere unbounded-type logarithmic distribution remains open |
 | [Effective algebraic bets](research/diophantine-extensions/effective_algebraic_bets.md) | Explicit Diophantine-to-poker constants, algebraic-bet power bounds, and finite-deck value-error cutoffs | Transfer proved; general algebraic effectivity assumes the announced effective Roth statement; quadratic endpoint unconditional |
 | [Quadratic bets](research/quadratic-bets/README.md) | Periodic phase laws, logarithmic distribution, exact common-tail endpoint, an exact $\sqrt2$ overlap certificate, and a preserved 40-million-deck numerical illustration | Proof notes and exact certificate; floating-point illustration separately identified |
 | [Finite Newman poker](research/newman/README.md) | Four-candidate exact value, correction sign/zeros/reflection, exact saturation, the explicit $n^{-3/2}$ leading constant, and complete pure-optimal Player 2 classification for integer caps $b\ge2$ | Analytic proofs and reproducible exact arithmetic checks |

@@ -22,6 +22,8 @@ The same command independently verifies both retained raise witnesses by evaluat
 
 These checks support the analytic proofs and finite reductions. They are not a proof-assistant formalization or a replacement for the infinite arguments.
 
+The standard-library target also runs [the algebraic cutoff checker](../scripts/check_algebraic_bounds.py). For the square and cube roots of two it verifies the transformed polynomials, rounded constants and smallest integers satisfying the [sufficient value-error inequalities](../research/diophantine-extensions/balanced_algebraic_bounds.md).
+
 ## Exact symbolic theory certificates
 
 The three-player and negative-FGM extensions require SymPy 1.14.0, pinned separately from the numerical optimization dependencies:
@@ -118,7 +120,7 @@ The 60-second limit is per deck size. This command is an experimental setup, not
 python3 research/dependent-hands/dependent_hands_sparse_lp.py
 ```
 
-The supplied script evaluates the fixed-bet-$2$ polynomial-copula example on a grid sequence. Values and mixing fractions are exploratory floating-point outputs; a continuum certificate requires the additional analytic work described in the notes.
+The supplied script evaluates the polynomial-copula example with bet $2$ on a grid sequence. Values and mixing fractions are exploratory floating-point outputs; a continuum certificate requires the additional analytic work described in the notes.
 
 ## Continuous integration
 

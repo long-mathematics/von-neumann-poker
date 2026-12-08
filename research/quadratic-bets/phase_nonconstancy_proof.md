@@ -13,7 +13,7 @@ F(x,y)=Ax^2+B y_++C y_-,\qquad K_z=\{F\le z\}.
 Let Lambda be any full-rank lattice in R^2, of covolume d, and put
 
 ```math
-g_s=\operatorname{diag}(e^{-s},e^s),\qquad \Lambda_s=g_s\Lambda.
+g_s=\mathrm{diag}(e^{-s},e^s),\qquad \Lambda_s=g_s\Lambda.
 ```
 
 For U_s uniform modulo Lambda_s, let mu_s be the law of
@@ -106,7 +106,7 @@ If delta were constant on an open interval, that interval would therefore be cov
 The cumulative distribution function of mu_s is
 
 ```math
-\mu_s([0,z])=\frac1d\operatorname{area}\bigl(\pi_s(K_z)\bigr),
+\mu_s([0,z])=\frac1d\mathrm{area}\bigl(\pi_s(K_z)\bigr),
 ```
 
 where pi_s projects onto R^2/Lambda_s, and the area is the natural quotient area.
@@ -114,13 +114,13 @@ where pi_s projects onto R^2/Lambda_s, and the area is the natural quotient area
 For z<delta(s), different lattice translates of K_z have disjoint interiors, hence
 
 ```math
-\mu_s([0,z])=\operatorname{area}(K_z)/d.
+\mu_s([0,z])=\mathrm{area}(K_z)/d.
 ```
 
 For z>delta(s), at least two translates overlap in a set of positive area. Consequently
 
 ```math
-\mu_s([0,z])<\operatorname{area}(K_z)/d.
+\mu_s([0,z])<\mathrm{area}(K_z)/d.
 ```
 
 Choose phases s_1,s_2 with delta(s_1)<delta(s_2), and z strictly between the two thresholds. The CDFs at z differ, proving mu_(s_1) != mu_(s_2).
@@ -128,7 +128,7 @@ Choose phases s_1,s_2 with delta(s_1)<delta(s_2), and z strictly between the two
 The common small-z expression is explicit:
 
 ```math
-\operatorname{area}(K_z)
+\mathrm{area}(K_z)
 =\frac4{3\sqrt A}\left(\frac1B+\frac1C\right)z^{3/2}.
 ```
 
@@ -215,7 +215,7 @@ The two expressions agree when R=3m. In the inner branch the maximizing X is (B+
 The diagonal flow preserves |xy| and, for a fixed nonzero vector, passes through every positive coordinate pair with the same absolute product. Moreover,
 
 ```math
-K_z-K_z=\operatorname{diag}(\sqrt z,z)(K_1-K_1),
+K_z-K_z=\mathrm{diag}(\sqrt z,z)(K_1-K_1),
 ```
 
 so its maximum absolute coordinate product is J z^(3/2). It follows that

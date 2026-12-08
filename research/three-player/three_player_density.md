@@ -11,7 +11,7 @@ The model has three players, each anteing one, with three distinct cards dealt w
 Fix a bet $b>0$. Let $A,B,C$ be the physical continuous thresholds, uniquely characterized by
 
 ```math
-0<A<C<B<1,\qquad
+0< A< C< B<1,\qquad
 3A^2=(b+3)C^2-b,\quad
 3B^2-2BC-1=0,\quad
 A((2b+3)C-b)=b(1-B).
@@ -56,8 +56,8 @@ Corollary 79(a) gives convergence of normalized thresholds along every sequence 
 
 ```math
 J=\begin{pmatrix}
--6A&0&2(b+3)C\\
-0&6B-2C&-2B\\
+-6A&0&2(b+3)C\\[2pt]
+0&6B-2C&-2B\\[2pt]
 L&b&(2b+3)A
 \end{pmatrix},\qquad
 \det J=-6A(6B-2C)K\ne0.
@@ -82,17 +82,17 @@ L_3=La+A((2b+3)c-2b-6)+be+2b(1-B).
 The open limiting parallelepiped $R$ consists of the deviations satisfying
 
 ```math
--6A<L_1<0,\qquad
-0<L_2<6B-2C,\qquad
--(2b+3)A<L_3<0.
+-6A< L_1<0,\qquad
+0< L_2<6B-2C,\qquad
+-(2b+3)A< L_3<0.
 ```
 
-On the bounded deviation region, the exact finite inequalities differ from these inequalities by $O(1/n)$. Thus any fixed strictly shrunken $R$ gives actual equilibria for all sufficiently large $n$ whenever its phase contains an integer threshold triple. Conversely, every equilibrium phase lies in any fixed expansion of the closure of $R$ for all sufficiently large $n$. The threshold order constraints hold automatically in these bounded regions because $A<C<B$ are strictly separated.
+On the bounded deviation region, the exact finite inequalities differ from these inequalities by $O(1/n)$. Thus any fixed strictly shrunken $R$ gives actual equilibria for all sufficiently large $n$ whenever its phase contains an integer threshold triple. Conversely, every equilibrium phase lies in any fixed expansion of the closure of $R$ for all sufficiently large $n$. The threshold order constraints hold automatically in these bounded regions because $A< C< B$ are strictly separated.
 
 The determinant gives
 
 ```math
-\operatorname{vol}(R)
+\mathrm{vol}(R)
 =\frac{6A(6B-2C)(2b+3)A}{|\det J|}
 =\frac{(2b+3)A}{K}.
 ```
@@ -121,9 +121,9 @@ so $(b+3)C-3A>b$. Consequently,
 
 It follows that $L(b+3)C/(3A)>(2b+3)C$, proving the desired width bound.
 
-If two points of $R$ differ by an integer vector, their $c$ coordinates must therefore coincide. The first inequality then gives $|\Delta a|<1$, and the second gives $|\Delta e|<1$. Both remaining integer differences vanish. Thus $R$ is injective modulo $\mathbb Z^3$, and its image in the torus has Haar measure $\operatorname{vol}(R)$. Its boundary has measure zero.
+If two points of $R$ differ by an integer vector, their $c$ coordinates must therefore coincide. The first inequality then gives $|\Delta a|<1$, and the second gives $|\Delta e|<1$. Both remaining integer differences vanish. Thus $R$ is injective modulo $\mathbb Z^3$, and its image in the torus has Haar measure $\mathrm{vol}(R)$. Its boundary has measure zero.
 
-If $1,A,B,C$ are rationally independent, the phases $n(A,B,C)$ are equidistributed modulo $\mathbb Z^3$. This follows directly from the geometric-series estimate for every nonzero integer Fourier frequency and Weyl's criterion. An integer threshold triple has deviations in $R$ exactly when the negative phase $-n(A,B,C)$ lies in its torus image; these negative phases are equidistributed as well. Apply equidistribution to the shrunken and expanded regions from §1, then let the expansion size tend to zero. Their projected measures tend to $\operatorname{vol}(R)$, since the limiting boundary has measure zero. This proves the density formula.
+If $1,A,B,C$ are rationally independent, the phases $n(A,B,C)$ are equidistributed modulo $\mathbb Z^3$. This follows directly from the geometric-series estimate for every nonzero integer Fourier frequency and Weyl's criterion. An integer threshold triple has deviations in $R$ exactly when the negative phase $-n(A,B,C)$ lies in its torus image; these negative phases are equidistributed as well. Apply equidistribution to the shrunken and expanded regions from §1, then let the expansion size tend to zero. Their projected measures tend to $\mathrm{vol}(R)$, since the limiting boundary has measure zero. This proves the density formula.
 
 ## 3. Exact rational independence for four bets
 
