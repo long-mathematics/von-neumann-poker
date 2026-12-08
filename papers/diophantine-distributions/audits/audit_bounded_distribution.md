@@ -278,13 +278,13 @@ But a change of variables gives
 \nu_{g_r\Lambda}=\frac3{r^3}\int_0^r u^2\mu_{g_u\Lambda}\,du.
 ```
 
-For bounded continuous $h$, let $M_h(u)=\int h\,d\mu_{g_u\Lambda}$. It is continuous on $(0,\infty)$ and bounded. Thus
+For bounded continuous $h$, let $M_h(u)=\int h\thinspace d\mu_{g_u\Lambda}$. It is continuous on $(0,\infty)$ and bounded. Thus
 
 ```math
 r^3\int h\,d\nu=3\int_0^r u^2M_h(u)\,du
 ```
 
-may be differentiated for every $r>0$, giving $M_h(r)=\int h\,d\nu$. Since bounded continuous functions determine probability measures, $\mu_{g_r\Lambda}$ would be independent of $r$, contradicting Section 5.
+may be differentiated for every $r>0$, giving $M_h(r)=\int h\thinspace d\nu$. Since bounded continuous functions determine probability measures, $\mu_{g_r\Lambda}$ would be independent of $r$, contradicting Section 5.
 
 This proves nonconvergence without any periodicity assumption.
 

@@ -40,6 +40,8 @@ where the constants and value-error cutoffs are explicitly computable from a min
 
 **Status:** the transfer is proved; the general algebraic effectivity conclusion assumes the announced Roth statement, whose supplied proof is `sorry`. The note records the exact statement, threshold, source hashes, and dependency. For quadratic bets, an elementary polynomial estimate gives the effective $O(n^{2/3})$ endpoint unconditionally. The addition does not establish bounded partial quotients or the endpoint for higher-degree algebraic bets, or any new empirical law.
 
+The [balanced transfer](../research/diophantine-extensions/balanced_algebraic_bounds.md) bounds the constant by $2A_b M K^{2/(3+2\eta)}$. In every degree $d\ge2$ it gives the unconditional effective exponent $2(d-1)/(2d-1)$, with exact example cutoffs for the square and cube roots of two.
+
 ## Logarithmic growth, metric spectrum, and nonperiodic laws
 
 Proofs: [metric extensions](../research/diophantine-extensions/metric_extensions.md) and [bounded-type logarithmic laws](../research/diophantine-extensions/bounded_type_logarithmic_laws.md). These extend the main manuscript; the original PDF remains the source for its stated theorems.
@@ -94,7 +96,7 @@ Convergence of the lattice occupation measures is sufficient for a logarithmic p
 \qquad L_j=2^{2^j},\qquad b=\frac{2\alpha}{1-\alpha}.
 ```
 
-Its partial quotients are bounded, but its logarithmic empirical distributions have two distinct subsequential limits. The proof uses explicit continued-fraction shadowing and exact first-overlap geometry. An almost-everywhere logarithmic law for unbounded-type bets remains open here.
+Its partial quotients are bounded, but its logarithmic empirical distributions have two distinct subsequential limits. The proof uses explicit continued-fraction shadowing and exact first-overlap geometry. The [noncompact transfer](../research/diophantine-extensions/haar_logarithmic_law.md) now gives the logarithmic law for almost every positive bet. Along any subsequence with a probability limit for the lattice occupation measures, the limit is the corresponding mixture. For almost every bet the mixing measure is Haar probability. This weak convergence also gives convergence of the logarithmic CDF at every threshold.
 
 ## Quadratic irrational refinements
 
@@ -104,11 +106,12 @@ Proof: [quadratic distribution theorem](../research/quadratic-bets/quadratic_bet
 - All ordinary prefix subsequential laws as explicit one-dimensional mixtures.
 - Existence of a logarithmically weighted empirical law.
 - An arithmetic norm-form expression for the exact common-tail endpoint.
-- For $b=\sqrt2$, the endpoint
 
-  ```math
-  \delta_*^3=\frac{27(27\sqrt2-38)}{56}.
-  ```
+For $b=\sqrt2$, the endpoint satisfies
+
+```math
+\delta_*^3=\frac{27(27\sqrt2-38)}{56}.
+```
 
 - An exact field-arithmetic certificate distinguishing two phase CDFs at $z=47/100$; the corresponding set of deck sizes has no natural density, while its logarithmic density exists.
 
@@ -122,23 +125,26 @@ Proofs: [value, correction, and saturation](../research/newman/newman_extension_
 
 - Exact lattice representation of the value and a four-candidate formula using $O(b)$ rational arithmetic operations. This is an arithmetic-operation statement, not a linear bit-complexity claim.
 - For every integer cap $b\ge2$, the periodic correction is nonpositive, vanishes exactly in residues $0,1$ modulo the source's period, and is invariant under $n\mapsto1-n$ modulo that period.
-- Exact finite-deck bet-saturation cutoff and the asymptotic least sufficient cap
 
-  ```math
-  b_{\mathrm{sat}}(n)\sim\sqrt{\frac3{\pi^2-9}}\sqrt n.
-  ```
+The exact bet-saturation cutoff gives the asymptotic least sufficient cap
+
+```math
+b_{\mathrm{sat}}(n)\sim\sqrt{\frac3{\pi^2-9}}\sqrt n.
+```
 
 - Strict approach to the continuous integer-bet limit with error $\Theta(n^{-3/2})$ for the unlimited-cap finite game.
-- The sharper asymptotic, with $u=3/(4\pi^2-36)$ and $V_\infty=1-u$,
 
-  ```math
-  V_\infty-V(n,\infty)
-  \sim Cn^{-3/2},\qquad
-  C=\frac{(\sqrt2-1)\zeta(3/2)\sqrt u}{\pi}
-  =0.3198746222940454094\ldots.
-  ```
+The sharper asymptotic holds with $u=3/(4\pi^2-36)$ and $V_\infty=1-u$.
 
-  The proof reduces optimization to a bounded remainder and evaluates the scaling limit of an infinite rounding energy. It uses positive integer bets and stabilization of finite caps.
+```math
+V_\infty-V(n,\infty)
+\sim Cn^{-3/2},\qquad
+C=\frac{(\sqrt2-1)\zeta(3/2)\sqrt u}{\pi}
+=0.3198746222940454094\ldots.
+```
+
+The proof reduces optimization to a bounded remainder and evaluates the scaling limit of an infinite rounding energy. It uses positive integer bets and stabilization of finite caps.
+
 - Complete classification of Player 2's separate pure optimality for all integer caps $b\ge2$, including the exceptional pairs $(b,n)=(2,5),(3,9),(4,14)$ and the two-card game.
 
 For example, when $b=2$, Player 2 has a pure optimal strategy exactly for

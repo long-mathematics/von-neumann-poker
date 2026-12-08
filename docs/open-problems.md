@@ -34,7 +34,7 @@ The two-parameter polynomial copula separates dependence not visible in Pearson 
 
 The ordinary rational–irrational classification, exact power exponent, sharp logarithmic-bound criterion, and metric dimension spectrum are complete. For bounded-type bets, the [logarithmic-law notes](../research/diophantine-extensions/bounded_type_logarithmic_laws.md) give the complete occupation-mixture cluster criterion and an explicit example with no logarithmic limit. Thus the blanket assertion that every bounded-type bet has a logarithmic law is false.
 
-The principal next target is a logarithmic distribution for almost every irrational bet, with the candidate law given by the Haar average of the affine-lattice cost laws. The compact proof needs additional control of cusp visits and affine-translation resonances. The proved almost-everywhere growth envelope does not establish this distributional assertion.
+The [probability-limit transfer](../research/diophantine-extensions/haar_logarithmic_law.md) gives the Haar mixture for almost every bet. What happens along subsequences on which some or all of the lattice occupation mass escapes to the cusp? Can one characterize tightness of the logarithmic loss distributions in terms of the diagonal orbit?
 
 Other questions include explicit piecewise formulas and rigorously enclosed moments for selected quadratic bets, optimal common-tail endpoints in broader bounded-type classes, quantitative convergence to subsequential laws, and injectivity or degeneracies of the occupation-measure mixture map. Unbounded moments need separate tail estimates and uniform integrability.
 

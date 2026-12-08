@@ -628,13 +628,13 @@ Equation (20) forces $\nu_{g_r\Lambda}=\nu$ for every $r>0$. But (19) says
 \tag{26}
 ```
 
-For any bounded continuous $h$, write $M_h(u)=\int h\,d\mu_{g_u\Lambda}$. This is continuous in $u>0$, by the same finite-minimum argument used above. If the left side of (26) is independent of $r$, differentiation gives
+For any bounded continuous $h$, write $M_h(u)=\int h\thinspace d\mu_{g_u\Lambda}$. This is continuous in $u>0$, by the same finite-minimum argument used above. If the left side of (26) is independent of $r$, differentiation gives
 
 ```math
 \frac d{dr}\left(r^3\int h\,d\nu\right)=3r^2M_h(r),
 ```
 
-so $M_h(r)=\int h\,d\nu$ for all $r>0$. Thus $\mu_{g_r\Lambda}$ would be independent of $r$, contrary to the geometric lemma. This contradiction proves the bounded-partial-quotient case of (B1), completing the classification.
+so $M_h(r)=\int h\thinspace d\nu$ for all $r>0$. Thus $\mu_{g_r\Lambda}$ would be independent of $r$, contrary to the geometric lemma. This contradiction proves the bounded-partial-quotient case of (B1), completing the classification.
 
 ## 9. Consequences and limitations
 

@@ -61,7 +61,7 @@ The paper's Theorem 45 says that the total value is the minimum, for 0 <= m <= 3
 ```math
 W_{n,b}(m)=
 \sum_{k=0}^{n-1}
-\max\left(0,\ 2k-m,\
+\max\left(0,\ 2k-m,\quad
  \max_{1\le s\le b}\left(\frac{sm}{s+2}-s(2k+1)\right)\right).
 ```
 

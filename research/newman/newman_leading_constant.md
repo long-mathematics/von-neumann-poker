@@ -238,8 +238,8 @@ Equations (11)–(14) now give
 \begin{aligned}
 I
 &=\frac{\sqrt2}{\pi}
-\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^{3/2}}\\
-&=\frac{\sqrt2}{\pi}(1-2^{-1/2})\zeta(3/2)\\
+\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^{3/2}}\\[2pt]
+&=\frac{\sqrt2}{\pi}(1-2^{-1/2})\zeta(3/2)\\[2pt]
 &=\frac{\sqrt2-1}{\pi}\zeta(3/2).
 \end{aligned}
 \tag{15}

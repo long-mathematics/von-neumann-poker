@@ -55,7 +55,7 @@ Display mathematics uses GitHub math fences to preserve double norm bars, set de
 
 The quadratic material remains an active supplement. General nonconvergence is consolidated in the main paper, while the quadratic unit description, logarithmic law, optimal common-tail endpoint, and explicit certificate retain additional content.
 
-The later theory notes remove draft-workflow wording, use the same Markdown math conventions, and link their hypotheses to the relevant existing results. The negative-FGM polynomial and rational certificate are preserved byte-for-byte. The new checkers add reproducible summaries and explicit dependency handling around the original algebraic calculations. General FGM uniqueness, unrestricted three-player equilibrium classification, and a typical unbounded-type logarithmic law remain explicitly open.
+The later theory notes remove draft-workflow wording, use the same Markdown math conventions, and link their hypotheses to the relevant existing results. The negative-FGM polynomial and rational certificate are preserved byte-for-byte. The new checkers add reproducible summaries and explicit dependency handling around the original algebraic calculations. General FGM uniqueness, unrestricted three-player equilibrium classification, and a typical unbounded-type logarithmic law were left open at that stage.
 
 ## Evidence and execution history
 
@@ -68,3 +68,7 @@ The audits were independent review passes within the AI-assisted research workfl
 ## License and citation
 
 Original research text, source code, data, and figures in this repository are provided under the [MIT license](../LICENSE), copyright 2026 Christopher D. Long. Third-party tools retain their own licenses. [CITATION.cff](../CITATION.cff) supplies repository citation metadata; cite the relevant manuscript or note when referring to a particular theorem.
+
+## 8 December follow-up
+
+The [logarithmic distribution](../research/diophantine-extensions/haar_logarithmic_law.md) and [balanced estimate](../research/diophantine-extensions/balanced_algebraic_bounds.md) are new companion arguments from this review. The first addresses the earlier typical-bet question. Neither is part of the earlier saved packages. The theory manifest records the historical publication bytes at [the pre-review revision](https://github.com/long-mathematics/von-neumann-poker/tree/a118847902bfcabcc8417adc11d3c952c714ed61). Subsequent Markdown repairs, links and status updates change some current file hashes.

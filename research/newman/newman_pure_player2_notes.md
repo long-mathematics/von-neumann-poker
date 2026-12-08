@@ -69,7 +69,7 @@ Here `u=36/41`, `H=6`, and `(P,Q)=(41,6)`. The inverse of 6 modulo 41 is 7, so
 \boxed{
 \text{Player 2 has a pure optimal strategy}
 \iff
-n\in\{2,5\}\ \text{or}\
+n\in\{2,5\}\ \text{or}\quad
 n\bmod41\in\{0,1,7,14,21,28,35\}.
 }
 ```

@@ -14,6 +14,8 @@ D=(b+1)(b+4),\qquad \kappa=\frac D{b+2}.
 
 Here $V_1$ restricts only the first player to a pure strategy. The finite-game input remains Theorem 15 and Lemma 27 of Kulhia and Kuikanmäki, [*Solutions to Twenty-Eight Problems on von Neumann Poker*](https://zenodo.org/records/24840890), as reproduced and attributed in §2 of the main manuscript.
 
+**Follow-up, 8 December.** The [balanced estimate](balanced_algebraic_bounds.md) reduces the dependence on the Diophantine constant and gives unconditional computable bounds in every degree at a degree-dependent exponent.
+
 ## 1. Effective algebraic-bet theorem
 
 **Theorem (assuming the announced effective Roth statement).** Let $b>0$ be algebraic irrational, and let $f\in\mathbb Z[T]$ be irreducible over $\mathbb Q$, with $f(\alpha)=0$, degree $d\ge2$, and coefficient sum $H=\sum_i|f_i|$. For each integer $m\ge0$, put
@@ -75,7 +77,7 @@ The existing criterion, Theorem 1.1(b) of the main manuscript, has exponent rela
 \gamma=\gamma_m.
 ```
 
-This proves the power bound. Section 4 makes the forward proof of that criterion fully explicit, including small deck sizes, so effectivity is not inferred merely from an unspecified big-$O$ equivalence. Finally, divide by $n(n-1)\ge n^2/2$ to obtain the value bound.
+This proves the power bound. Section 4 makes the forward proof of that criterion fully explicit, including small deck sizes, so effectivity is not inferred merely from an unspecified big O equivalence. Finally, divide by $n(n-1)\ge n^2/2$ to obtain the value bound.
 
 ## 2. The exact announced Roth input
 
@@ -137,7 +139,7 @@ The mean value theorem gives
 =\frac1{dH}q^{-1-\eta}q^{-(d-2-\eta)}.
 ```
 
-For $q<Q$, the last factor is at least $Q^{-\max\{d-2-\eta,0\}}$. For $q\ge Q$, the announced Roth estimate gives the stronger bound $\Vert q\alpha\Vert>q^{-1-\eta}$, and $K\ge1$. This covers every denominator. No search through the enormous range $q<Q$ is needed. ∎
+For $q<Q$, the last factor is at least $Q^{-\max\lbrace d-2-\eta,0\rbrace}$. For $q\ge Q$, the announced Roth estimate gives the stronger bound $\Vert q\alpha\Vert>q^{-1-\eta}$, and $K\ge1$. This covers every denominator. No search through the enormous range $q<Q$ is needed. ∎
 
 All inputs can be computed from a minimal integral polynomial $g$ for $b$ and a rational isolating interval selecting its positive real root. If $\deg g=d$, take
 
@@ -199,7 +201,7 @@ W_b(n)
 &\le\frac1D\left[
 b\left(|e|+\frac{b+2}{2}\right)^2
 +(b+1)(b+2)|\sigma|(c+|e|+1)
-\right]\\
+\right]\\[2pt]
 &\le A_b\left(q^2+\frac nq\right).
 \end{aligned}
 ```

@@ -56,8 +56,8 @@ Corollary 79(a) gives convergence of normalized thresholds along every sequence 
 
 ```math
 J=\begin{pmatrix}
--6A&0&2(b+3)C\\
-0&6B-2C&-2B\\
+-6A&0&2(b+3)C\\[2pt]
+0&6B-2C&-2B\\[2pt]
 L&b&(2b+3)A
 \end{pmatrix},\qquad
 \det J=-6A(6B-2C)K\ne0.

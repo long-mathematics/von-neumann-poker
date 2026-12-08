@@ -16,21 +16,21 @@ and let $p_k/q_k$ be the continued-fraction convergents of $\alpha$. Write $\Ver
 
 The main manuscript's convergent-block bound and uniform excursion-scale lemmas prove the following two estimates, with constants depending only on fixed $b$:
 
-1. For all sufficiently large convergent denominators $q$ and $n\ge C_b q$,
+**(1)** For all sufficiently large convergent denominators $q$ and $n\ge C_b q$,
 
-   ```math
-   W_b(n)\ll_b q^2+n/q.
-   \tag{U}
-   ```
+```math
+W_b(n)\ll_b q^2+n/q.
+\tag{U}
+```
 
-2. For adjacent denominators $q=q_k$, $q'=q_{k+1}$, and $N=qq'^2$, there are integers $n$ in $[N,2N]$ satisfying
+**(2)** For adjacent denominators $q=q_k$, $q'=q_{k+1}$, and $N=qq'^2$, there are integers $n$ in $[N,2N]$ satisfying
 
-   ```math
-   W_b(n)\gg_b q'^2.
-   \tag{E}
-   ```
+```math
+W_b(n)\gg_b q'^2.
+\tag{E}
+```
 
-   In fact a fixed positive proportion of this interval satisfies the lower bound, but that additional strength is unnecessary below.
+In fact a fixed positive proportion of this interval satisfies the lower bound, but that additional strength is unnecessary below.
 
 Also, the main manuscript proves
 
@@ -228,7 +228,7 @@ By the classical Jarník–Besicovitch and Güting theorems ([references](#refer
 
 The envelope theorem in Section 2 concerns growth of $W_b(n)$; it does not assert convergence of a logarithmically weighted empirical distribution. That separate question is treated in [Logarithmic laws for bounded-type bets](bounded_type_logarithmic_laws.md).
 
-For bounded partial quotients, that note identifies the complete logarithmic cluster family with mixtures of the affine-lattice cost laws against the diagonal orbit's occupation limits. It also gives an explicit nonquadratic bet for which logarithmic convergence fails. Thus bounded partial quotients alone are insufficient. Extending distributional transfer to almost every unbounded-type irrational bet remains a further problem requiring control of cusp visits and affine-translation frequencies.
+For bounded partial quotients, that note identifies the complete logarithmic cluster family with mixtures of the affine-lattice cost laws against the diagonal orbit's occupation limits. It also gives an explicit nonquadratic bet for which logarithmic convergence fails. Thus bounded partial quotients alone are insufficient. The subsequent [noncompact transfer](haar_logarithmic_law.md) gives the Haar mixture for almost every positive bet.
 
 ## References
 
@@ -236,5 +236,5 @@ For bounded partial quotients, that note identifies the complete logarithmic clu
 2. C. D. Long, *Diophantine growth and empirical distributions of pure-strategy loss in finite poker*. [Manuscript](../../papers/diophantine-distributions/poker_diophantine_distribution.pdf), especially the convergent-block bound, uniform excursion-scale lemma, and exact growth theorem.
 3. A. Khintchine, *Einige Sätze über Kettenbrüche, mit Anwendungen auf die Theorie der Diophantischen Approximationen*, Math. Ann. **92** (1924), 115–125. [Original scanned volume](https://gdz.sub.uni-goettingen.de/id/PPN235181684_0092?tify=%7B%22view%22%3A%22info%22%2C%22pages%22%3A%5B119%5D%7D).
 4. V. Beresnevich, D. Dickinson and S. Velani, *Measure theoretic laws for lim-sup sets*, arXiv:math/0401118. [Primary research text](https://arxiv.org/pdf/math/0401118), §1.1 and §12.8. Section 1.1 states the Khintchine and Jarník laws in the approximation-function conventions used here.
-5. R. Güting, *On Mahler's function $\theta_1$*, Michigan Math. J. **10** (1963), 161–179. [DOI: 10.1307/mmj/1028998868](https://doi.org/10.1307/mmj/1028998868).
+5. R. Güting, *On Mahler's function θ₁*, Michigan Math. J. **10** (1963), 161–179. [DOI: 10.1307/mmj/1028998868](https://doi.org/10.1307/mmj/1028998868).
 6. V. Beresnevich, D. Dickinson and S. Velani, *Sets of exact ‘logarithmic’ order in the theory of Diophantine approximation*, Math. Ann. **321** (2001), 253–273. [DOI: 10.1007/s002080100225](https://doi.org/10.1007/s002080100225) · [Author-hosted PDF](https://mural.maynoothuniversity.ie/id/eprint/10117/1/DD-Sets-2001.pdf). Section 1.1 states Güting's exact-level theorem and the Jarník–Besicovitch comparison.

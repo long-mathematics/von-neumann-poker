@@ -36,7 +36,7 @@ The selected profile is evaluated using the stable expression from Lemma 27:
 
 ```math
 Q=\begin{cases}
-b e^2+(b+2)\sigma(c+e),&\sigma\ge0,\\
+b e^2+(b+2)\sigma(c+e),&\sigma\ge0,\\[2pt]
 b e^2+bse+b(b+2)sc+Ds/2-(b+1)s^2,&\sigma=-s<0,
 \end{cases}
 ```

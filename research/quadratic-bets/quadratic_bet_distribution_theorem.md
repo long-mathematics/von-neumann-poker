@@ -117,7 +117,7 @@ Both families are weakly continuous and multiplicatively $\varepsilon$-periodic.
 \tag{8}
 ```
 
-**Exact common lower tail.** All these laws are atomless and supported in a common compact interval. There is an explicitly characterizable $z_*>0$ such that, for $0\le z\le z_*$,
+**Exact common lower tail.** All these laws are atomless and supported in a common compact interval. There is an explicitly characterizable $z_{\ast}>0$ such that, for $0\le z\le z_{\ast}$,
 
 ```math
 \mu_r([0,z])=\nu_\rho([0,z])=\overline\mu([0,z])
@@ -133,7 +133,7 @@ where
 \tag{10}
 ```
 
-Consequently, for each fixed $z$ in this interval, the ordinary relative frequency of $Y_n\le z$ does converge, even though the full empirical laws do not. Section 9 expresses the endpoint $z_*$ using a binary quadratic form.
+Consequently, for each fixed $z$ in this interval, the ordinary relative frequency of $Y_n\le z$ does converge, even though the full empirical laws do not. Section 9 expresses the endpoint $z_{\ast}$ using a binary quadratic form.
 
 A norm-minus-one multiplier unit may give a shorter distributional period because $F$ is invariant under horizontal reflection; Section 10 makes this precise.
 
@@ -390,7 +390,7 @@ Apply (23) to the top block and finitely many preceding blocks. The omitted olde
 \begin{aligned}
 \lim_{j\to\infty}\frac1{N_j-1}\sum_{n=2}^{N_j}h(Y_n)
 =\frac1{\rho^3}\bigg[
-&\int_1^{\rho^3}\left(\int h\,d\mu_{u^{1/3}}\right)du\\
+&\int_1^{\rho^3}\left(\int h\,d\mu_{u^{1/3}}\right)du\\[2pt]
 &+\frac1{\varepsilon^3-1}
 \int_1^{\varepsilon^3}\left(\int h\,d\mu_{u^{1/3}}\right)du
 \bigg].
@@ -399,7 +399,7 @@ Apply (23) to the top block and finitely many preceding blocks. The omitted olde
 ```
 
 By multiplicative periodicity, this is
-$3\rho^{-3}\int_0^\rho r^2(\int h\,d\mu_r)\,dr$, proving (7). Formula (24) is also a version using only one finite phase period.
+$3\rho^{-3}\int_0^\rho r^2(\int h\thinspace d\mu_r)\thinspace dr$, proving (7). Formula (24) is also a version using only one finite phase period.
 
 Every phase is attained by $N_j=\lfloor\rho^3\varepsilon^{3j}\rfloor$. Compactness of the phase circle gives all subsequential limits. Continuity and periodicity of $\nu_\rho$ follow from its integral formula.
 
@@ -515,7 +515,7 @@ For strict positive area, a vector realizing an earlier contact lies in the inte
 Choose $r_1,r_2$ with $\delta(r_1)<\delta(r_2)$, and $z$ between them. Equations (29)-(30) distinguish $\mu_{r_1}$ and $\mu_{r_2}$. Hence the local laws are nonconstant.
 
 If the cumulative laws $\nu_r$ were constant, let
-$M_h(r)=\int h\,d\mu_r$ and $N_h(r)=\int h\,d\nu_r$. Continuity and (7) give
+$M_h(r)=\int h\thinspace d\mu_r$ and $N_h(r)=\int h\thinspace d\nu_r$. Continuity and (7) give
 
 ```math
 \frac d{dr}\bigl(r^3N_h(r)\bigr)=3r^2M_h(r).
@@ -537,11 +537,11 @@ Integration yields
 Substituting $A,B,C=bB$ gives (10). Compactness and positivity give
 
 ```math
-z_*=\min_{1\le r\le\varepsilon}\delta(r)>0.
+z_{\ast}=\min_{1\le r\le\varepsilon}\delta(r)>0.
 \tag{31}
 ```
 
-Equations (29) and atomlessness extend the common CDF formula to $0\le z\le z_*$. Mixtures preserve atomlessness and the common compact support, proving (9). The corresponding density on $0<z<z_*$ is
+Equations (29) and atomlessness extend the common CDF formula to $0\le z\le z_{\ast}$. Mixtures preserve atomlessness and the common compact support, proving (9). The corresponding density on $0<z<z_{\ast}$ is
 $\tfrac32\mathcal{C}_b\sqrt z$.
 
 For a fixed $z$ in this interval, all subsequential laws have the same continuous CDF value. Therefore the full counting sequence of relative frequencies at that $z$ converges to $\mathcal{C}_bz^{3/2}$.
@@ -608,7 +608,7 @@ Therefore
 
 ```math
 \boxed{
-z_*=\left(\frac{m_{\mathcal{L}}}J\right)^{2/3}
+z_{\ast}=\left(\frac{m_{\mathcal{L}}}J\right)^{2/3}
 =\left(\frac{m_Q}{J\sqrt\Delta}\right)^{2/3}.
 }
 \tag{35}
@@ -673,9 +673,9 @@ B=\frac{2+3\sqrt2}{7},\quad C=\frac{6+2\sqrt2}{7}.
 The primitive equation is $\alpha^2+2\alpha-1=0$, so $\Delta=8$ and $m_Q=1$. Formula (35) gives
 
 ```math
-z_*^3=\frac{27(27\sqrt2-38)}{56},
+z_{\ast}^3=\frac{27(27\sqrt2-38)}{56},
 \qquad
-z_*=0.4458072340825494785\ldots.
+z_{\ast}=0.4458072340825494785\ldots.
 ```
 
 Also
@@ -700,7 +700,7 @@ converges to
 This is consistent with the failure of a full limiting distribution: the low-value CDF is phase-independent, while later overlaps depend on phase. The common lower-tail mass at the endpoint is
 
 ```math
-\mathcal{C}_{\sqrt2}z_*^{3/2}
+\mathcal{C}_{\sqrt2}z_{\ast}^{3/2}
 =\frac{\sqrt3}{2^{1/4}(1+\sqrt2)}
 =0.6032918287851475\ldots.
 ```
