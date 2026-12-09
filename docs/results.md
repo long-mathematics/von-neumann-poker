@@ -6,6 +6,8 @@ This catalogue is the current status index. Earlier overviews in `research/histo
 
 For each fixed irrational bet, the deck sizes with first-player loss $W_1(n)$ below any fixed bound have natural density zero. Infinitely many deck sizes nevertheless have bounded loss. Combined with Kulhia and Kuikanmäki’s Theorem 27(a) for rational bets, this gives boundedness exactly at rational bets. The proof covers all pure plans, including nonthreshold choices on the post-check branch. [Kuhn proof](../research/kuhn/irrational-loss.md) · [Finite-game source](https://zenodo.org/records/24950569)
 
+For every irrational $b$, the summed loss is $o(n)$ and its logarithmic upper exponent is $2(\mu(b)-1)/(2\mu(b)-1)$, with value one for Liouville bets. The logarithmic lower exponent is zero. The uniform bound $O_b(n^{2/3})$ holds exactly when $b/(2+b)$ has bounded partial quotients. The proof gives matching upper and lower orders for the maximum on the deck intervals associated to each consecutive pair of convergent denominators. [Two-sided estimate and growth theorem](../research/kuhn/exact-growth.md)
+
 ## Fixed positive real bet in von Neumann poker, no raises
 
 Primary proof: [main manuscript](../papers/diophantine-distributions/poker_diophantine_distribution.pdf), with [LaTeX source](../papers/diophantine-distributions/poker_diophantine_distribution.tex).
