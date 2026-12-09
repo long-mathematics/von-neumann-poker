@@ -24,6 +24,8 @@ These checks support the analytic proofs and finite reductions. They are not a p
 
 The standard-library target also runs [the algebraic cutoff checker](../scripts/check_algebraic_bounds.py). For the square and cube roots of two it verifies the transformed polynomials, rounded constants and smallest integers satisfying the [sufficient value-error inequalities](../research/diophantine-extensions/balanced_algebraic_bounds.md).
 
+The [Kuhn checker](../research/kuhn/check_loss.py) also runs under `make check`. It reconstructs terminal payoffs on each ordered deal, exhausts all 78,732 pure first-player plans at the two pairs $(n,b)=(9,2),(10,3/2)$, and checks the finite mismatch inequality. Fifteen larger block plans exercise the boundary formulas in the bounded-subsequence construction. All these checks use rational arithmetic.
+
 ## Exact symbolic theory certificates
 
 The three-player and negative-FGM extensions require SymPy 1.14.0, pinned separately from the numerical optimization dependencies:

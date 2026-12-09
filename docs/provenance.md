@@ -2,7 +2,7 @@
 
 ## Source research
 
-The source is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-Eight Problems on von Neumann Poker*, dated 4 December 2026, [Zenodo record 24840890](https://zenodo.org/records/24840890).
+The von Neumann source is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-Eight Problems on von Neumann Poker*, dated 4 December 2026, [Zenodo record 24840890](https://zenodo.org/records/24840890).
 
 The investigated source-code snapshot was [jaakkokulhia/game-theory-pack at 0d1d468](https://github.com/jaakkokulhia/game-theory-pack/tree/0d1d468). The source paper and that external repository are not redistributed here or relicensed under this repository's MIT license.
 
@@ -26,6 +26,10 @@ The ordinary continued-fraction facts used in the main paper are referenced to H
 The [effective algebraic-bet note](../research/diophantine-extensions/effective_algebraic_bets.md) uses the exact proposition in `statements_only/EffectiveRoth.lean`, supplied in `statements_only.tar.gz` alongside the [ABC/Vojta announcement reference](https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results). The source member was read and its bytes checked against the archive. Its SHA-256 is `c7f5da17aac794d893f722db38bf2534de79d57581eecdd2e53d6f3cf576f548`; the archive SHA-256 is `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`. The announcement page was not independently retrievable during the addition.
 
 The file defines an explicit denominator threshold and an irrationality estimate with exponent $2+1/(m+1)$. Its final theorem is supplied with `sorry`. Accordingly, the general algebraic effectivity theorem is explicitly conditional on that announced input. The new note proves the global finite-denominator reduction and the explicit poker transfer; it does not claim to prove effective Roth or verify its announcement. The external archive is referenced, not redistributed or relicensed. The original main manuscript and prior analytic results are preserved.
+
+## Two-player Kuhn poker
+
+Jaakko Kulhia and Jari Kuikanmäki, *Kuhn Poker with n Cards and Any Bet Size*, 7 December 2026, §12, asks whether the first player's total loss from playing a pure strategy can be unbounded for irrational bets. The Kuhn note uses their equilibrium (Theorem 2), cardwise payoffs (Lemmas 1 and 14), and exact decomposition (Lemma 19 and the proof of Theorem 27). Theorem 27(a) gives the rational-bet bound. The mismatch inequality, localization for arbitrary near-optimal pure plans, density argument, and convergent subsequence are derived in this repository. [Zenodo record 24950569](https://zenodo.org/records/24950569) · [Kuhn research note](../research/kuhn/irrational-loss.md)
 
 ## Imported research packages
 

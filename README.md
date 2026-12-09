@@ -1,6 +1,6 @@
-# von Neumann poker
+# Finite poker games
 
-Research by **Christopher D. Long** on finite von Neumann poker, Diophantine approximation, deterministic strategies, dependent hands, and games with raises.
+Research by **Christopher D. Long** on von Neumann, Kuhn, and Newman poker with finite decks, including the cost of deterministic play, Diophantine approximation, dependent hands, and games with raises.
 
 The starting point is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-Eight Problems on von Neumann Poker* (4 December 2026), [Zenodo record 24840890](https://zenodo.org/records/24840890). Source theorems are attributed separately from the deductions developed here. The repository contains analytic proofs, exact finite certificates, numerical illustrations, and explicitly identified open questions.
 
@@ -12,7 +12,11 @@ The starting point is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-E
 - **Remaining questions:** [open problems](docs/open-problems.md).
 - **Attribution and history:** [sources and provenance](docs/provenance.md).
 
-## Distribution and exact growth
+## Irrational bets in Kuhn poker
+
+In Kuhn poker, the second player can bet after an opening check. For every irrational fixed bet, the first player’s loss from playing a pure strategy, summed over the ordered deals, exceeds every fixed threshold on a set of deck sizes of density one. It returns to a bounded range infinitely often. The proof bounds the cost of mismatching bluffs and value bets even when the first player optimizes every decision after a check. [Proof and bounded-subsequence construction](research/kuhn/irrational-loss.md) · [Kuhn source and open question](https://zenodo.org/records/24950569)
+
+## Distribution and exact growth in von Neumann poker
 
 Fix a positive real bet $b$. In the distinct-card game without raises, let $V(n)$ be the mixed-strategy value and $V_1(n)$ the first player's best guaranteed value when that player must use a pure strategy. Define
 

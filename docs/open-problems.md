@@ -58,6 +58,10 @@ The [leading-constant theorem](../research/newman/newman_leading_constant.md) re
 
 Proof-assistant formalization, rational primal-dual certificates for mixed raised-bet values, repeated ranks, multiple response bet sizes, and longer finite betting trees are potential extensions. The existing tools do not implement all of these models.
 
+## 9. Growth rates in two-player Kuhn poker
+
+For irrational bets, the loss exceeds each fixed bound on a density-one set of deck sizes and has a bounded subsequence. What is its exact upper growth exponent? Which scales admit empirical distributions? The corresponding von Neumann results use a different strategic form. [Kuhn loss bounds](../research/kuhn/irrational-loss.md)
+
 ## Computational priorities
 
 Use the exact value formulas to reduce the search space before a large optimizer run. Preserve model files, solver versions, parameter settings, statuses, strategy witnesses, and independent verification output. The Gurobi adapter and commercial LP imports have not been exercised in the recorded environment; they require a local licensed installation. No workstation-scale calculation is assumed by the completed theorems.
