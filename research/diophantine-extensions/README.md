@@ -65,4 +65,4 @@ The note also constructs an explicit nonquadratic bounded-type bet whose logarit
 
 The metric and bounded-type logarithmic notes contain analytic proofs. The effective algebraic-bet note explicitly separates its proved transfer from its announced external input. These companion notes require no optimization run or numerical certificate, and they leave the main manuscript unchanged. Growth envelopes and empirical distributions are separate assertions.
 
-The [Haar logarithmic law](haar_logarithmic_law.md) extends the transfer to every subsequence with a probability occupation limit. It gives the Haar mixture for almost every bet. Partial escape of mass, moment convergence and quantitative estimates remain further questions.
+The [Haar logarithmic law](haar_logarithmic_law.md) extends the transfer to every subsequence with a probability occupation limit. It gives the Haar mixture for almost every bet. The [cusp theorem](cusp_loss.md) identifies both parts of escaping mass and the exact logarithmic tightness criterion. Unbounded-moment convergence and quantitative estimates remain further questions.
