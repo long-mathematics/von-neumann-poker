@@ -4,14 +4,16 @@
 
 **Theorem.** At each positive rational bet, $W_1$ is eventually constant on each residue class modulo the source's $L(b)$. On each class modulo the source's $D_2(b)$, $W_2$ is eventually affine in $n$. It is eventually zero on the class of 1 and has strictly positive slope on every other class. These moduli suffice. No minimality of the periods or sharp onset is required.
 
-At bet two the eventual answers, in residue order starting at zero, are
+At bet two the eventual answers are as follows. The two middle columns give the first player's two possible losses at a fixed residue modulo six.
 
-```math
-\begin{aligned}
-W_1,\quad n\bmod 12 &: \quad 2/3,\ 0,\ 1/3,\ 0,\ 1,\ 2/3,\ 5/3,\ 0,\ 4/3,\ 2,\ 0,\ 2/3,\\
-W_2,\quad n\bmod 6 &: \quad n/6-2/3,\ 0,\ n/6+4/3,\ n/3-1,\ n/2+1,\ n/3-1/3 .
-\end{aligned}
-```
+| $r=n\bmod 6$ | $W_1$ if $n\equiv r\pmod{12}$ | $W_1$ if $n\equiv r+6\pmod{12}$ | $W_2$ |
+| --- | --- | --- | --- |
+| 0 | $2/3$ | $5/3$ | $n/6-2/3$ |
+| 1 | 0 | 0 | 0 |
+| 2 | $1/3$ | $4/3$ | $n/6+4/3$ |
+| 3 | 0 | 2 | $n/3-1$ |
+| 4 | 1 | 0 | $n/2+1$ |
+| 5 | $2/3$ | $2/3$ | $n/3-1/3$ |
 
 The source computed the bet-two rows through 72 cards and proved the bet-one formulas in §5. Section 4 obtains the bet-two coefficients by optimizing over finite sets proved sufficient for all large decks. Testing a few periods alone would leave open whether a different strategy eventually wins.
 
@@ -25,12 +27,12 @@ e=2k-g,\quad a=g(1-e),\qquad
 \mu=hm,\quad \nu=(1-k)m,\quad \lambda=\mu+\nu=(1-g)m .
 ```
 
-Here $0\lt a\lt h\lt g\lt k\lt e\lt 1$, $k-g=e-k=h$, and $g-h=bh$. The source's $L$ is the least common denominator of $a,h,g,k,e$, and $D_2$ that of $h,1-k$. Let $d_1=1+\lfloor\mu\rfloor$, $d_2=n-\lfloor\nu\rfloor$, $d_0=n-\lfloor\lambda\rfloor$. For large $n$ the optimal strategy $y_*$ for Player 2 calls with the top $\lambda$ cards, and after a check bets with the lowest $\mu$ and highest $\nu$ cards. Fractional cards use the corresponding fractional probabilities. Player 1's actions by rank are $B$ (bet), $F$ (check-fold), $K$ (check-call). [Source, Theorem 2 and Lemmas 1 and 14](https://zenodo.org/records/24950569)
+Here $0\lt a\lt h\lt g\lt k\lt e\lt 1$, $k-g=e-k=h$, and $g-h=bh$. The source's $L$ is the least common denominator of $a,h,g,k,e$, and $D_2$ that of $h,1-k$. Let $d_1=1+\lfloor\mu\rfloor$, $d_2=n-\lfloor\nu\rfloor$, $d_0=n-\lfloor\lambda\rfloor$. For large $n$ the optimal strategy $y_\star$ for Player 2 calls with the top $\lambda$ cards, and after a check bets with the lowest $\mu$ and highest $\nu$ cards. Fractional cards use the corresponding fractional probabilities. Player 1's actions by rank are $B$ (bet), $F$ (check-fold), $K$ (check-call). [Source, Theorem 2 and Lemmas 1 and 14](https://zenodo.org/records/24950569)
 
 We also use the source's optimal mixed strategy $x^\circ$ from Lemma 26. It mixes $B,F$ on ranks up to $d_1$, mixes $K,F$ strictly between $d_1,d_2$, plays $K$ at $d_2$, and mixes $B,K$ above $d_2$. The probabilities are constant in each of the three mixing regions. The probabilities of $B,K,B$, respectively, converge there to $2/(2+b),1/(1+b),2/(2+b)$. Thus both actions in each pair have probability bounded below by a positive constant depending only on the bet. [Source, Lemma 26](https://zenodo.org/records/24950569)
 
 For a pure plan $x$, the two changes in Player 1's payoff at an opponent card $d$, from calling his opening or betting after his check, are
-$z(d)=bB^+(d)-(2+b)B^-(d)$ and $w(d)=b(K^+(d)-K^-(d))-2F^+(d)$. Superscripts count ranks strictly above or below $d$. The loss of $x$ is exactly $S+R_z+R_w$. Here $S$ is his cardwise regret against $y_*$, and $R_z,R_w$ are the opponent's gains from deviating from $y_*$ in the two branches. All contributions are nonnegative. The increments satisfy
+$z(d)=bB^+(d)-(2+b)B^-(d)$ and $w(d)=b(K^+(d)-K^-(d))-2F^+(d)$. Superscripts count ranks strictly above or below $d$. The loss of $x$ is exactly $S+R_z+R_w$. Here $S$ is his cardwise regret against $y_\star$, and $R_z,R_w$ are the opponent's gains from deviating from $y_\star$ in the two branches. All contributions are nonnegative. The increments satisfy
 
 ```math
 z(d+1)-z(d)=-(2+b)B(d)-bB(d+1),\qquad
@@ -65,7 +67,7 @@ Here is how the count bounds enter. The earlier localization proof applies to bo
 
 On one class modulo $L$, the bounded differences from the six predicted lengths belong to fixed translates of the integers. These six offsets and two finite window words thus give only finitely many possibilities. Retain the possibilities occurring for minimizing plans on sufficiently large decks. Every retained set of data defines a feasible plan on all sufficiently large decks in that class. In fact increasing $n$ by $L$ adds $L$ times the six displayed numbers to the respective runs, matches the shifts of $d_1,d_2$ exactly, and preserves opening balance. Every run has strictly positive limiting proportion, so the same description also works backwards down to a sufficiently large common cutoff.
 
-**The cost of fixed data is constant.** Within the windows each card's loss against $y_*$ is independent of the period shift. This follows from the local payoff gaps in source Lemma 14, which use only the offsets and the fractional parts of $\mu,\nu$. At each fixed window rank, $w$ is also invariant. The added check-calls have size $hL$ in each of the middle and high runs. At the lower window their combined contribution $2bhL$ cancels the added middle folds $2(g-h)L$. At the upper window their contributions cancel each other. The endpoint probabilities are fixed on the class.
+**The cost of fixed data is constant.** Within the windows each card's loss against $y_\star$ is independent of the period shift. This follows from the local payoff gaps in source Lemma 14, which use only the offsets and the fractional parts of $\mu,\nu$. At each fixed window rank, $w$ is also invariant. The added check-calls have size $hL$ in each of the middle and high runs. At the lower window their combined contribution $2bhL$ cancels the added middle folds $2(g-h)L$. At the upper window their contributions cancel each other. The endpoint probabilities are fixed on the class.
 
 Only a bounded distance into the adjacent bulks can contribute to $R_w$. In the long $F$ runs adjacent to the lower window the forward increment is $2$. In the long $K$ runs adjacent to the upper window it is $-2b$. Starting with bounded window values, each run acquires the reference sign in a bounded number of steps as one moves into the bulk from its boundary. The low $B$ plateau and the high $B$ plateau then have the betting sign. At the middle switch from $F$ to $K$, both sides have positive values of order $n$ and the single increment is bounded. This also proves the assertion for fixed data transferred to a different deck in the class. Thus every contribution comes from fixed windows and a fixed number of neighboring ranks. Taking the minimum over the finite list proves Conjecture 28.
 
@@ -99,11 +101,11 @@ P(X,A,B)=h\max(0,-(2+b)X)
  +(k-h)\max(-2A,b(A-B))
  +(1-k)\max(bX,b(A+B)).
 ```
-For clarity, compare with the best payoff against $y_*$ at each rank. Changing the three counts by bounded amounts changes each action payoff by $O_b(1)$ uniformly in rank (with the offset bound fixed). Away from bounded neighborhoods of $d_1,d_2$, the excluded action in Lemma 14 has a larger deficit, as in §2. In the low region the two formerly tied actions change by $0,-(2+b)X$. In the middle their changes are $-2A,b(A-B)$ and in the high region they are $bX,b(A+B)$. Thus the three bulk differences are exactly the corresponding maxima. The lengths of these three intervals are affine on the class, with slopes $h,k-h,1-k$.
+For clarity, compare with the best payoff against $y_\star$ at each rank. Changing the three counts by bounded amounts changes each action payoff by $O_b(1)$ uniformly in rank (with the offset bound fixed). Away from bounded neighborhoods of $d_1,d_2$, the excluded action in Lemma 14 has a larger deficit, as in §2. In the low region the two formerly tied actions change by $0,-(2+b)X$. In the middle their changes are $-2A,b(A-B)$ and in the high region they are $bX,b(A+B)$. Thus the three bulk differences are exactly the corresponding maxima. The lengths of these three intervals are affine on the class, with slopes $h,k-h,1-k$.
 
-At each of the finitely many boundary offsets, the changes in the individual action payoffs relative to the same action against $y_*$ are constant on the class. Indeed the two call profiles differ only near $d_0$ and the two bet profiles only near $d_1,d_2$. Their differences are fixed finite words translated with these boundaries, and the boundaries are widely separated. The original action gaps at those ranks are also constant on the class by Lemma 14. The change in the maximum is therefore constant. This proves exact affinity, including the intercept. The minimum over finitely many affine functions eventually selects the smallest slope, then the smallest intercept at that slope.
+At each of the finitely many boundary offsets, the changes in the individual action payoffs relative to the same action against $y_\star$ are constant on the class. Indeed the two call profiles differ only near $d_0$ and the two bet profiles only near $d_1,d_2$. Their differences are fixed finite words translated with these boundaries, and the boundaries are widely separated. The original action gaps at those ranks are also constant on the class by Lemma 14. The change in the maximum is therefore constant. This proves exact affinity, including the intercept. The minimum over finitely many affine functions eventually selects the smallest slope, then the smallest intercept at that slope.
 
-**Determine when a slope can vanish.** The regret relative to $x^\circ$ gives a lower bound on $P$ from each bulk. The absolute differences of the formerly tied actions there are $(2+b)|X|$, $|(2+b)A-bB|$, and $b|X-A-B|$. Each is weighted by its region's positive limiting proportion and the smaller of the corresponding positive action probabilities. All other regrets are nonnegative. Thus $P=0$ requires $X=0$, $A+B=0$, and $(2+b)A=bB$, hence $A=B=0$. This is feasible exactly when $\mu,\nu$ are integers, or $n\equiv1\pmod{D_2}$. There the reference $y_*$ itself is pure and the excess vanishes. Every candidate on each other class has positive slope, so the finite minimum has positive slope as well. This proves Conjecture 29.
+**Determine when a slope can vanish.** The regret relative to $x^\circ$ gives a lower bound on $P$ from each bulk. The absolute differences of the formerly tied actions there are $(2+b)|X|$, $|(2+b)A-bB|$, and $b|X-A-B|$. Each is weighted by its region's positive limiting proportion and the smaller of the corresponding positive action probabilities. All other regrets are nonnegative. Thus $P=0$ requires $X=0$, $A+B=0$, and $(2+b)A=bB$, hence $A=B=0$. This is feasible exactly when $\mu,\nu$ are integers, or $n\equiv1\pmod{D_2}$. There the reference $y_\star$ itself is pure and the excess vanishes. Every candidate on each other class has positive slope, so the finite minimum has positive slope as well. This proves Conjecture 29.
 
 ## 4. Exact bet-two certificates
 
@@ -124,14 +126,12 @@ Let $M=d_2-d_1-2$ be the ordinary middle length, and let $U,Q$ be the ordinary m
 
 Both $|w(d_i)|\le6$ for a plan of loss at most 2. One neighbor is on the betting side and the other on the checking side, each wrong-sign cost is at most 2, and each increment has magnitude at most 4. With indicators $K_j,F_j$ for the special letters, the exact values are
 ```math
-\begin{aligned}
-w(d_1)&=4U+2Q-2M+2\sum_{j=2}^4(K_j-F_j),\\
-w(d_2)&=2(Q-U+K_4-K_1-K_2-F_4).
-\end{aligned}
+w(d_1)=4U+2Q-2M+2\sum_{j=2}^4(K_j-F_j),\qquad
+w(d_2)=2(Q-U+K_4-K_1-K_2-F_4).
 ```
 Consequently $|U-Q|\le6$ and $|Q-M/3|\le6$. For each four-letter word and each integer pair in this box the checker computes $S$ from the displayed costs. It discards violations of the budget, balance or boundary bounds. The remaining $R_w$ follows from the increment formula in §1 on twelve ranks to either side of each special pair. This is sufficient because the two anchors have absolute value at most 6, the changes across special letters have magnitude at most 4 per step, and the neighboring ordinary runs have slopes $2$ or $-4$. Once the correct signs are reached the remaining long runs contribute zero as in §2. The fractional choices at $d_1,d_2$ are included. The checker verifies the signs at the ends of each evaluated interval and that all six runs fit.
 
-For each residue $r$ the representative $n=1200+r$ has all retained runs long enough. Under $n\mapsto n+12$, $M$ increases by 6, and both $U,Q$ increase by 2. The six lengths increase by their integral proportions from §2 and the computation is identical. Taking the least cost gives the first displayed row of the note. The checker also reconstructs a minimizing word and re-evaluates its full guarantee by rank on the representative deck and after adding one period. This supplies the promised upper witnesses as well as an exhaustive lower bound on the eventual minima.
+For each residue $r$ the representative $n=1200+r$ has all retained runs long enough. Under $n\mapsto n+12$, $M$ increases by 6, and both $U,Q$ increase by 2. The six lengths increase by their integral proportions from §2 and the computation is identical. Taking the least cost gives the two middle columns of the opening table. The checker also reconstructs a minimizing word and re-evaluates its full guarantee by rank on the representative deck and after adding one period. This supplies the promised upper witnesses as well as an exhaustive lower bound on the eventual minima.
 
 ### The six second-player affine functions
 
@@ -141,6 +141,6 @@ P\ \ge\ |X|/3+|4A-2B|/6+|X-A-B|/3 .
 ```
 The checker finds a feasible slope at most $1/2$ on each class. Any triple with slope this small must satisfy $|X|\le3/2$, $|A+B|\le3$ and $|4A-2B|\le3$, hence $|A|\le3/2$, $|B|\le9/2$. Searching the slightly wider box $|X|\le2$, $|A|\le2$, $|B|\le5$ suffices. We enumerate its integral counts, minimize the explicit $P$, and compute the smallest intercept among all triples tied at that slope.
 
-To evaluate an intercept, take $n=6000+r$ on class $r$ and sum the best of the three action payoffs directly by rank, subtract the mixed value in source Theorem 2 and subtract $nP$. The affine decomposition in §3 already holds for every triple in this box at these representatives. Indeed the opening payoff changes by at most 8, and either checking payoff by at most 14. Outside the 100-rank windows about $d_1,d_2$, the excluded action has deficit greater than 28 by the gaps in Lemma 14. The three shifted profiles have disjoint boundary neighborhoods, with all displaced ranks well inside their respective 100-rank windows about $d_0,d_1,d_2$. These inequalities persist along the residue class. Thus this evaluation determines the exact intercept. The checker additionally compares with the direct evaluation one period later. For example, on the class $n=6j$ the least slope is $1/6$, attained by $C=3j$, $l=j$, $v=2j$. The offsets are $(1/2,1/6,1/3)$ and the intercept is $-2/3$. The least affine functions on all six classes give the second displayed row.
+To evaluate an intercept, take $n=6000+r$ on class $r$ and sum the best of the three action payoffs directly by rank, subtract the mixed value in source Theorem 2 and subtract $nP$. The affine decomposition in §3 already holds for every triple in this box at these representatives. Indeed the opening payoff changes by at most 8, and either checking payoff by at most 14. Outside the 100-rank windows about $d_1,d_2$, the excluded action has deficit greater than 28 by the gaps in Lemma 14. The three shifted profiles have disjoint boundary neighborhoods, with all displaced ranks well inside their respective 100-rank windows about $d_0,d_1,d_2$. These inequalities persist along the residue class. Thus this evaluation determines the exact intercept. The checker additionally compares with the direct evaluation one period later. For example, on the class $n=6j$ the least slope is $1/6$, attained by $C=3j$, $l=j$, $v=2j$. The offsets are $(1/2,1/6,1/3)$ and the intercept is $-2/3$. The least affine functions on all six classes give the final column of the opening table.
 
 These results prove the patterns in the source's Table 5 for all sufficiently large decks and establish the rational-bet conjectures with their stated moduli. Determining the first deck size after which each formula always holds is a further question.
