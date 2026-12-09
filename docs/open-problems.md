@@ -2,68 +2,24 @@
 
 The [results catalogue](results.md) records what is proved. The items here remain open in this repository. The [conjecture register](../README.md#conjecture-status-and-sources) also tracks earlier solutions, partial answers, and open questions from the source literature.
 
-## 1. Separate pure optimality of Player 1 in finite Newman poker
+## Finite games and equilibrium forms
 
-Player 2's classification is complete for integer caps $b\ge2$. The corresponding classification for Player 1 is not. The exact four-candidate value is a benchmark for integer feasibility formulations and arithmetic conjectures. Keep separate pure optimality distinct from existence of a pure equilibrium for both players.
+- **Raises and combined menus.** At bet 2 and additional raise 6 the finite certificates settle decks 2 through 140. Determine whether every deck permitting a pure equilibrium also permits one in the continuous threshold order, including other stakes and more betting rounds. Classify values for general menus combining opening bets and raises. [Raised games](../research/raises/README.md) · [13-card value](../research/raises/mixed-value-13.md) · [Finite extensions](../research/finite-extensions/README.md)
+- **Suited decks and opening bets.** The large-deck suited existence criterion covers small bets, and finite rational opening sets admit an effective periodic existence test. Exact finite-game algorithms give the suited players’ separate losses. Seek simpler loss formulas and classify the remaining strategy profiles and arbitrary real menus. [Finite extensions](../research/finite-extensions/README.md)
+- **Three-player games.** The equal-caller threshold family has a density at every positive bet. An effective discrepancy bound holds when the three thresholds and 1 are rationally independent and the bet is algebraic. Seek sharper rates, rates on dependent phase orbits, and the contribution of unrestricted equilibrium forms. In three-player Kuhn, classify the branches beyond the all-check range and the four-card results. [All-bet density and the all-check branch](../research/three-player/all-bet-density.md)
+- **Kuhn mixed-value bounds.** Determine the sharp cutoffs outside the real-bet interval $[1,2]$ and for the dimensions of the optimal-strategy faces. For the rational-bet pure losses, seek a simpler numerator/denominator formula for the coefficients and onsets. [Small decks](../research/kuhn/small-deck-values.md) · [Pure-loss onsets](../research/kuhn/sharp-onsets.md)
 
-For the cap-two game, the source's §23.4 reports, only over $41\le n\le90$, the residue pattern
+## Loss distributions and asymptotics
 
-```math
-n\bmod41\in\{0,1,2,16,17,18,24,25,26,40\}.
-```
+- **Kuhn distributions.** The ordinary prefixes fail to converge at unbounded type and for an explicit family of quadratic bets. A bounded-type example also lacks a logarithmic law. Logarithmic tightness has an exact criterion at every irrational bet. Determine the finite parts of the Kuhn logarithmic cluster laws and the ordinary laws at bounded type. [Cusp theorem](../research/diophantine-extensions/cusp_loss.md)
+- **Von Neumann distributions.** The full compactified logarithmic cluster law now includes both zero and escaping mass. At one prescribed bet, reflected periodic orbit measures give the same mixture and the log loss converges while lattice occupations do not. Characterize further degeneracies and obtain quantitative convergence rates and higher moments. At bet equal to the square root of two a certified first-moment enclosure and an all-overlap fixed-phase CDF algorithm are available. [Cusp classification](../research/diophantine-extensions/cusp_loss.md) · [Quadratic moment and CDF](../research/quadratic-bets/sqrt2-moment-and-cdf.md)
+- **Higher-degree algebraic bets.** An all-deck order-$n^{2/3}$ bound is equivalent to bounded partial quotients of $b/(b+2)$. The available effective estimates do not establish bounded partial quotients of higher-degree algebraic irrationals. [Effective bounds](../research/diophantine-extensions/balanced_algebraic_bounds.md)
+- **Unlimited integer-bet Newman.** The remainder after the leading term is $O(n^{-7/4})$. Its sharp order, any second coefficient, and the possibility of an oscillating correction remain open. [Remainder proof](../research/newman/newman_remainder.md)
 
-A concrete target is to prove or refute its eventual exactness and determine all small exceptions. The missing ingredient is a finite-state or block-extension reduction giving necessity as well as sufficiency; agreement over several periods is not an infinite proof.
+## Dependent hands
 
-## 2. Negative FGM dependence
+A positive continuous reverse-TP2 density suffices for a pure equilibrium. In a zero-correlation polynomial example the unique equilibrium forces both players to mix on the same interval. Determine the phase diagram throughout the polynomial family. Classify other joint hand laws, including general complete mixes. The random-share simplex game and the all-bet negative-FGM transition are resolved in the linked research drafts. [Pure equilibria](../research/dependent-hands/reverse-likelihood.md) · [Polynomial benchmark](../research/dependent-hands/polynomial-equilibrium.md) · [Share solution](../research/dependent-hands/random-share-equilibrium.md) · [FGM curve](../research/dependent-hands/fgm-critical-curve.md)
 
-The [negative-dependence note](../research/dependent-hands/negative_fgm_transition.md) proves existence of a lowest-hand transition for every positive bet and confines every transition to $\sqrt2-1< q<1$, where $q=-\theta$. Exact resultant/Sturm certificates prove uniqueness for bets 1 and 2.
+## Verification
 
-The remaining question is uniqueness for every positive bet. The three physical polynomial equations and the explicit eliminant provide an exact starting point. A monotonicity argument or a certified positivity decomposition could settle the general case. Strict decrease of a globally defined critical curve $q_c(b)$, and its conjectural limit $\sqrt2-1$ as $b\to\infty$, are further questions, not proved conclusions.
-
-## 3. Pure equilibria with raises beyond the assumed threshold order
-
-The unrestricted sparse MILP can search the complete finite game. The principal question is whether existence of any pure equilibrium implies existence of one of the canonical threshold form used in the source. A nonthreshold equilibrium alone does not refute this existence statement.
-
-Positive witnesses can be certified exactly by the included checks. A negative claim requires an exact infeasibility certificate or a mathematical obstruction; a floating-point solver status is insufficient.
-
-## 4. Certified continuum equilibria for richer dependent-hand densities
-
-The two-parameter polynomial copula separates dependence not visible in Pearson correlation. The current grid LP provides exploratory evidence. Next steps are exact polynomial or interval verification of continuum best responses, followed by a phase classification. Grid mixing does not itself prove that every continuum equilibrium must randomize.
-
-## 5. Noncompact logarithmic laws and explicit distributions
-
-The ordinary rational–irrational classification, exact power exponent, sharp logarithmic-bound criterion, and metric dimension spectrum are complete. For bounded-type bets, the [logarithmic-law notes](../research/diophantine-extensions/bounded_type_logarithmic_laws.md) give the complete occupation-mixture cluster criterion and an explicit example with no logarithmic limit. Thus the blanket assertion that every bounded-type bet has a logarithmic law is false.
-
-The [probability-limit transfer](../research/diophantine-extensions/haar_logarithmic_law.md) gives the Haar mixture for almost every bet. What happens along subsequences on which some or all of the lattice occupation mass escapes to the cusp? Can one characterize tightness of the logarithmic loss distributions in terms of the diagonal orbit?
-
-Other questions include explicit piecewise formulas and rigorously enclosed moments for selected quadratic bets, optimal common-tail endpoints in broader bounded-type classes, quantitative convergence to subsequential laws, and injectivity or degeneracies of the occupation-measure mixture map. Unbounded moments need separate tail estimates and uniform integrability.
-
-The [effective algebraic-bet theorem](../research/diophantine-extensions/effective_algebraic_bets.md), conditional on the announced effective Roth statement, adds computable $O(n^{2/3+\varepsilon})$ constants and value-error cutoffs. It does not settle the $O(n^{2/3})$ endpoint for higher-degree algebraic bets, which remains equivalent to bounded partial quotients, or a logarithmic growth bound or distribution for those bets.
-
-## 6. Three-player equilibrium densities beyond the generic threshold theorem
-
-The [density theorem](../research/three-player/three_player_density.md) settles the source's equal-caller-threshold family for bets 1–4 and for every positive bet outside a countable exceptional set. It leaves:
-
-- A classification of the exceptional bet parameters and the density at those parameters.
-- Effective error terms for the counting function.
-- The contribution of other threshold arrangements or unrestricted pure equilibrium forms.
-
-The proved density counts the specified family; it is not a classification of all deck sizes admitting some pure equilibrium.
-
-## 7. Further terms in the unlimited integer-bet Newman asymptotic
-
-The [leading-constant theorem](../research/newman/newman_leading_constant.md) replaces the order estimate by an exact asymptotic equivalent involving $\zeta(3/2)$. A useful next problem is an effective remainder and the structure of any oscillatory second correction. The infinite rounding-energy representation isolates the arithmetic quantity that must be controlled.
-
-## 8. Verification and richer finite games
-
-Proof-assistant formalization, rational primal-dual certificates for mixed raised-bet values, repeated ranks, multiple response bet sizes, and longer finite betting trees are potential extensions. The existing tools do not implement all of these models.
-
-## 9. Loss distributions in two-player Kuhn poker
-
-The upper growth exponent is now known for every irrational bet, as is the exact criterion for each uniform power bound. Which ordinary and logarithmic empirical laws arise for the normalized Kuhn loss? The two-sided comparison allows multiplicative constants and does not determine a limiting law. [Kuhn growth proof](../research/kuhn/exact-growth.md)
-
-For rational bets, can the least onsets and the residue constants, slopes and intercepts be expressed directly in terms of the numerator and denominator? Finite algorithms determine the least onsets for both players, and every bet-two formula starts at its first legal deck. The window enumeration for Player 1 can be large. [Sharp-onset results](../research/kuhn/sharp-onsets.md)
-
-## Computational priorities
-
-Use the exact value formulas to reduce the search space before a large optimizer run. Preserve model files, solver versions, parameter settings, statuses, strategy witnesses, and independent verification output. The Gurobi adapter and commercial LP imports have not been exercised in the recorded environment; they require a local licensed installation. No workstation-scale calculation is assumed by the completed theorems.
+The new proofs are research drafts. Independent review, proof-assistant formalization of the analytic steps, and further direct checks of the exact certificates remain worthwhile. See the [audit record](audit-record.md) and [reproduction commands](reproduction.md).

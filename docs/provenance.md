@@ -80,3 +80,8 @@ Original research text, source code, data, and figures in this repository are pr
 ## 8 December follow-up
 
 The [logarithmic distribution](../research/diophantine-extensions/haar_logarithmic_law.md) and [balanced estimate](../research/diophantine-extensions/balanced_algebraic_bounds.md) are new companion arguments from this review. The first addresses the earlier typical-bet question. Neither is part of the earlier saved packages. The theory manifest records the historical publication bytes at [the pre-review revision](https://github.com/long-mathematics/von-neumann-poker/tree/a118847902bfcabcc8417adc11d3c952c714ed61). Subsequent Markdown repairs, links and status updates change some current file hashes.
+
+
+## Conjecture follow-up, 9 December 2026
+
+The [register](../README.md#conjecture-status-and-sources) attributes each question to the primary finite or continuous game source. The new Newman first-player criterion, noninteger von Neumann cutoff, all-bet FGM curve, random-share equilibrium, exceptional three-player density, finite-menu results, cusp classification and small-deck Kuhn proof are project research drafts. Billingham's three-player all-check threshold and the source authors' integer-bet cutoff and finite computations are prior results. The project independently certifies finite instances and states which general questions remain. [Von Neumann source](https://zenodo.org/records/24840890) · [Kuhn source](https://zenodo.org/records/24950569) · [Billingham](https://arxiv.org/abs/1802.04670)

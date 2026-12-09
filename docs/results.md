@@ -10,6 +10,10 @@ For each fixed irrational bet, the deck sizes with first-player loss $W_1(n)$ be
 
 For every irrational $b$, the summed loss is $o(n)$ and its logarithmic upper exponent is $2(\mu(b)-1)/(2\mu(b)-1)$, with value one for Liouville bets. The logarithmic lower exponent is zero. The uniform bound $O_b(n^{2/3})$ holds exactly when $b/(2+b)$ has bounded partial quotients. The proof gives matching upper and lower orders for the maximum on the deck intervals associated to each consecutive pair of convergent denominators. [Two-sided estimate and growth theorem](../research/kuhn/exact-growth.md)
 
+The least deck size for the mixed-value formula is 4 when $1<b<2$ and 3 at either endpoint. The three-card mixed value is explicit for every real bet. [Small decks and exact interval certificate](../research/kuhn/small-deck-values.md)
+
+The normalized first-player loss admits a continued-fraction criterion for tightness under logarithmic weighting. Ordinary prefixes fail to converge for all unbounded-type bets and for a family of quadratic bets. One bounded-type example has no logarithmic law. [Cusp classification](../research/diophantine-extensions/cusp_loss.md)
+
 ## Fixed positive real bet in von Neumann poker, no raises
 
 Primary proof: [main manuscript](../papers/diophantine-distributions/poker_diophantine_distribution.pdf), with [LaTeX source](../papers/diophantine-distributions/poker_diophantine_distribution.tex).
@@ -29,6 +33,8 @@ Let $W(n)=n(n-1)(V(n)-V_1(n))$, $Y_n=W(n)/n^{2/3}$, $\alpha=b/(b+2)$, and $P_N=(
 | Common exact $z^{3/2}$ lower tail for bounded type | Corollary 7.6; positive interval of validity, endpoint not claimed optimal in this generality |
 
 The finite-game dependencies are the source's Theorem 15 and Lemma 27. The manuscript supplies the asymptotic proofs, including rational Möbius invariance of the irrationality exponent. These are analytic results; no numerical scan is a premise.
+
+For rational bets, a finite maximum over imbalance classes and strategy translates gives the least deck size for source Theorem 14(b). For example it gives 10 for $1/2$, 8 for $2/3$, and 126 for $3/2$. [Cutoff formula and verification](../research/finite-cutoffs/von-neumann-rational-cutoff.md)
 
 ## Effective algebraic-bet bounds
 
@@ -106,6 +112,8 @@ Convergence of the lattice occupation measures is sufficient for a logarithmic p
 
 Its partial quotients are bounded, but its logarithmic empirical distributions have two distinct subsequential limits. The proof uses explicit continued-fraction shadowing and exact first-overlap geometry. The [noncompact transfer](../research/diophantine-extensions/haar_logarithmic_law.md) now gives the logarithmic law for almost every positive bet. Along any subsequence with a probability limit for the lattice occupation measures, the limit is the corresponding mixture. For almost every bet the mixing measure is Haar probability. This weak convergence also gives convergence of the logarithmic CDF at every threshold.
 
+The [cusp classification](../research/diophantine-extensions/cusp_loss.md) completes the logarithmic cluster law when lattice occupation measures lose mass. Time spent deep in a convergent excursion splits at $R=(q_kq_{k+1})^{1/4}$. Early and late time contribute atoms at zero and infinity respectively. A bounded-type example has a convergent logarithmic poker law and two distinct lattice occupation limits.
+
 ## Quadratic irrational refinements
 
 Proof: [quadratic distribution theorem](../research/quadratic-bets/quadratic_bet_distribution_theorem.md). The general paper subsumes quadratic nonconvergence, but the following additional conclusions remain specific contributions of the quadratic notes:
@@ -124,6 +132,8 @@ For $b=\sqrt2$, the endpoint satisfies
 - An exact field-arithmetic certificate distinguishing two phase CDFs at $z=47/100$; the corresponding set of deck sizes has no natural density, while its logarithmic density exists.
 
 The retained 40-million-deck sweep uses a stable proxy for the loss and long-double arithmetic. Its role is numerical illustration. The exact certificate and analytic transfer argument establish the theorem.
+
+At bet $\sqrt2$, exact quadrature bounds give $0.37463<\mathbb E[Y]<0.38951$ for the logarithmic law. A finite geometric algorithm includes multiple overlaps in the fixed-phase CDF. [Moment enclosure and CDF](../research/quadratic-bets/sqrt2-moment-and-cdf.md)
 
 ## Finite Newman poker
 
@@ -161,7 +171,7 @@ For example, when $b=2$, Player 2 has a pure optimal strategy exactly for
 n\in\{2,5\}\quad\text{or}\quad n\bmod41\in\{0,1,7,14,21,28,35\}.
 ```
 
-The notes contain the proofs and finite reductions. Two standard-library checkers independently compare the formulas with the source objective and reproduce exact certificates. Player 1's separate pure-optimality classification remains open here.
+The notes contain the proofs and finite reductions. Two standard-library checkers independently compare the formulas with the source objective and reproduce exact certificates. Player 1's separate classification now has an effective period and finite-exception test at every positive integer cap. At cap two the ten proposed residues modulo 41 hold on all decks. The remainder after the unlimited-bet leading correction is $O(n^{-7/4})$. [Player 1 classification](../research/newman/newman_pure_player1_notes.md) · [Remainder](../research/newman/newman_remainder.md)
 
 ## Three-player threshold-equilibrium densities
 
@@ -182,7 +192,7 @@ d_b=\frac{(2b+3)A}{K}.
 
 Degree-eight irreducibility certificates establish the hypothesis for $b=1,2,3,4$. The respective densities are approximately $0.0824268668$, $0.0451085084$, $0.0258034439$, and $0.0157239807$. Analytic dependence on the bet proves the formula for all positive bets outside a countable exceptional set.
 
-The proof includes bounded deviations of every sufficiently large finite equilibrium and injectivity of the limiting parallelepiped modulo the integer lattice. It does not classify other pure equilibrium forms or settle the exceptional parameters. The [checker](../research/three-player/verify_three_player_density.py) reconstructs the four polynomials and their finite-field certificates.
+The proof includes bounded deviations of every sufficiently large finite equilibrium and injectivity of the limiting parallelepiped modulo the integer lattice. The [all-bet proof](../research/three-player/all-bet-density.md) gives the density on every exceptional phase orbit closure as well. All positive transcendental bets are generic. At one dependent algebraic bet the density lies between 0.20449884 and 0.20449886, while the ambient determinant lies between 0.08651686 and 0.08651688. Ordered unequal callers require a rational bet and have density zero when the thresholds and 1 are rationally independent. The note also proves an effective density error bound at independent algebraic bets, with power $1/32$ up to logarithms at bets 1–4. The unrestricted classification remains open. The [checker](../research/three-player/verify_three_player_density.py) reconstructs the four polynomials and their finite-field certificates.
 
 ## Dependent continuous hands
 
@@ -207,12 +217,21 @@ q_c(1)=0.669003112286528044\ldots,\qquad
 q_c(2)=0.583941121752823257\ldots.
 ```
 
-The retained integer polynomial, rational guard intervals, Sturm signs, and rational root enclosures are independently recomputed by the [verification program](../research/dependent-hands/verify_fgm_b1_b2.py). Analytic existence supplies a physical zero; the single eliminant root in the entire physical guard interval then establishes uniqueness without assuming every elimination root is physical. Uniqueness for every positive bet remains open.
+The retained integer polynomial, rational guard intervals, Sturm signs, and rational root enclosures are independently recomputed by the [verification program](../research/dependent-hands/verify_fgm_b1_b2.py). Analytic existence supplies a physical zero; the single eliminant root in the entire physical guard interval then establishes uniqueness without assuming every elimination root is physical. The [all-bet theorem](../research/dependent-hands/fgm-critical-curve.md) proves uniqueness, strict decrease and both endpoint limits for every positive bet.
 
-The [polynomial-copula notes](../research/dependent-hands/dependent_hands_research_notes.md) contain further exact density/correlation calculations and a sparse numerical LP. For that richer polynomial-copula family, the grid calculations remain exploratory evidence for continuum phases and necessary mixing.
+The [polynomial-copula notes](../research/dependent-hands/dependent_hands_research_notes.md) contain further exact density/correlation calculations and a sparse numerical LP. For the zero-correlation benchmark the [certified continuum equilibrium](../research/dependent-hands/polynomial-equilibrium.md) is unique and both players must mix over a common interval of length greater than 0.2685.
+
+The [random-share equilibrium](../research/dependent-hands/random-share-equilibrium.md) gives both strategies and the value for all $N\ge4$ below the zero-value threshold. The [reverse-TP2 theorem](../research/dependent-hands/reverse-likelihood.md) supplies a sufficient distributional condition for pure optimal strategies. The [polynomial benchmark certificate](../research/dependent-hands/polynomial-value.md) excludes monotone calling at zero correlation.
 
 ## Games with one raise
 
 The [raise notes](../research/raises/raise_search_notes.md) prove the sparse unrestricted pure-equilibrium MILP formulation and two partial canonicalization lemmas. The supplied positive profiles are checked using exact ordered-deal payoffs. Two concrete certificates are retained, with portable LP models.
 
-The 139-instance pilot is an aggregate numerical record. Solver-reported infeasibility has no independent exact certificate. Existence of a canonical threshold equilibrium whenever any pure equilibrium exists remains open.
+The original 139-instance pilot used numerical feasibility tests. The follow-up certificates establish every outcome in that range exactly. Existence of a canonical threshold equilibrium whenever any pure equilibrium exists beyond the certified range remains open.
+
+
+At opening bet 2 and raise 6 exact certificates settle the mixed value and both separate pure-optimality predicates for every deck through 140. At 13 cards the value is $4/39$ and only Player 1 has a pure optimum. [Direct 13-card proof](../research/raises/mixed-value-13.md) · [Certificate collection](../research/raises/README.md)
+
+## Further finite games
+
+The suited-deck existence criterion extends to $0<b<1$ on large decks. Exact finite-deck tests determine separate optimality and loss at every deck size. Fixed finite rational opening menus without raises have effectively periodic pure-existence sets. A separate rank-by-rank reconstruction gives optimal strategies in the finite simultaneous-bid game. [Finite game proofs and scope](../research/finite-extensions/README.md)

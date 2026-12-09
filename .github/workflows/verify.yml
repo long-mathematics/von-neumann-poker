@@ -21,6 +21,10 @@ jobs:
         run: make check
       - name: Install the pinned symbolic algebra dependency
         run: python -m pip install --requirement requirements-theory.txt
+      - name: Install PARI/GP for exact polynomial elimination
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
       - name: Reconstruct exact theory extension certificates
         run: make check-theory
       - name: Compare the numerical hull with direct finite optimization

@@ -34,29 +34,39 @@ The [sharp-onset checker](../research/kuhn/check_sharp_onsets.py) verifies the f
 python3 research/kuhn/second_onsets.py 1/2
 ```
 
+The standard-library target also checks the rational von Neumann cutoff, the Newman first-player criterion, the quadratic moment bound, the 139 raised-game certificates, the finite-menu and suited-deck examples, the exceptional three-player density, the rational copula profile, and the unique continuum equilibrium in the polynomial benchmark. To query specific bets or decks use, for example,
+
+```bash
+python3 research/finite-cutoffs/von_neumann_cutoff.py 7/5
+python3 research/newman/newman_pure_player1.py --cap 2 --deck 40
+python3 research/three-player/check_exceptional_density.py
+```
+
 ## Exact symbolic theory certificates
 
-The three-player and negative-FGM extensions require SymPy 1.14.0, pinned separately from the numerical optimization dependencies:
+Install SymPy 1.14.0 from the pinned requirements. The all-bet negative-FGM resultant certificate also requires the PARI/GP executable `gp` (Debian/Ubuntu package `pari-gp`).
 
 ```bash
 python3 -m pip install -r requirements-theory.txt
 make check-theory
 ```
 
-This runs two exact certificate programs and writes `build/theory_verification.json`:
+The first two checkers write `build/theory_verification.json`. The target also runs the all-bet resultant certificate and the real-interval Kuhn checker.
 
 | Checker | Scope |
 |---|---|
 | Three-player density | The threshold-elimination identity; four degree-eight finite-field irreducibility certificates for bets 1–4; four rank-four coefficient checks excluding rational relations |
 | Negative-FGM transitions | Full resultant reconstruction and factorization; two degree-23 specialized polynomials; physical guard intervals; Sturm root counts; rational root enclosures |
 
-The negative-FGM checker also computes the two Sturm sequences with a separate standard-library rational-polynomial implementation and compares all 96 endpoint signs with the symbolic implementation. Informational decimal fields are excluded from proof inputs. The programs use explicit verification conditions that remain active under Python's `-O` option.
+The negative-FGM checker also computes the two Sturm sequences with a separate standard-library rational-polynomial implementation and compares all 96 endpoint signs with the symbolic implementation. Informational decimal fields are excluded from proof inputs. The two earlier programs use explicit verification conditions that remain active under Python's `-O` option. Run the full suite with normal Python settings because several new finite certificates use assertions.
 
-To run either checker on its own:
+For individual checks run the corresponding program.
 
 ```bash
 python3 research/three-player/verify_three_player_density.py
 python3 research/dependent-hands/verify_fgm_b1_b2.py
+python3 research/dependent-hands/verify_fgm_all_bets.py
+python3 research/kuhn/check_value_interval.py
 ```
 
 The geometric density argument, physical transition existence, Newman leading-constant asymptotic, metric consequences, and logarithmic-law proofs are analytic arguments in their respective notes. Exact polynomial computation checks their finite algebraic inputs; it does not replace those analytic arguments. The retained [publication check record](theory_extensions_verification.json) describes the environment and evidence scope.
