@@ -15,7 +15,7 @@ from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
 
 
-def solve(n, theta, eta):
+def solve(n, theta, eta, *, with_strategies=False):
     """Return value, mixed fractions, timing, and sparse coefficient count."""
     b = 2.0
     edges = np.linspace(0, 1, n + 1)
@@ -75,7 +75,7 @@ def solve(n, theta, eta):
     beta = -result.ineqlin.marginals / w
     gamma = result.x[:n]
     mixed = lambda z: np.count_nonzero((z > 1e-6) & (z < 1 - 1e-6)) / n
-    return {
+    summary = {
         "cells": n,
         "value": float(result.fun),
         "mixed_betting_fraction": float(mixed(beta)),
@@ -84,6 +84,9 @@ def solve(n, theta, eta):
         "variables": nvar,
         "stored_nonzeros": aub.nnz + aeq.nnz,
     }
+    if with_strategies:
+        summary.update(beta=beta, gamma=gamma)
+    return summary
 
 
 if __name__ == "__main__":

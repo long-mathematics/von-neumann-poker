@@ -30,7 +30,7 @@ For $b=1$ and $b=2$, there is exactly one critical parameter $q_c(b)$. The lowes
 | 1 | 0.669003112286528044… | −0.669003112286528044… |
 | 2 | 0.583941121752823257… | −0.583941121752823257… |
 
-The parameters are specified exactly by the polynomial and isolating intervals in §4. Uniqueness for every positive bet remains open.
+The parameters are specified exactly by the polynomial and isolating intervals in §4. The [all-bet continuation](fgm-critical-curve.md) proves uniqueness and strict decrease for the full range of bets.
 
 ## 1. The boundary where the lowest hand is indifferent
 
@@ -237,4 +237,4 @@ python3 research/dependent-hands/verify_fgm_b1_b2.py
 
 The same checks run under `make check-theory`. The decimal values in the statement are informational renderings of the certified rational enclosures.
 
-The unique-transition conjecture for arbitrary $b>0$ remains open. The explicit equations above provide a starting point for that question; see the [current research questions](../../docs/open-problems.md) for its status and related targets.
+The [all-bet continuation](fgm-critical-curve.md) uses these equations to prove that the transition is unique, varies analytically, has strictly negative derivative, and approaches the two endpoints of the universal window.
