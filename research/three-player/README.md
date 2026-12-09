@@ -38,3 +38,5 @@ python3 research/three-player/verify_three_player_density.py
 The [checker](verify_three_player_density.py) reconstructs each degree-eight polynomial, verifies that its degree is preserved modulo the displayed prime, and proves irreducibility over that finite field by the exact Frobenius-power and polynomial-gcd criteria. The analytic proof then converts irreducibility to rational independence of the thresholds.
 
 These checks also run with the other symbolic certificates under `make check-theory`. The displayed decimal densities are illustrations; the formula and irreducibility certificates establish the result.
+
+The [all-bet density proof](all-bet-density.md) extends existence to dependent threshold frequencies and gives the phase-subgroup formula, including boundary components. Every exceptional bet is algebraic.
