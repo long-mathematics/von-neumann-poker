@@ -14,18 +14,19 @@ V_\infty-V(n,\infty)\sim
 \qquad u=\frac3{4\pi^2-36}.
 ```
 
-The leading constant is approximately $0.3198746222940454094$. The proof reduces the infinite lattice energy to a convergent improper integral and evaluates it analytically.
+The [remainder estimate](newman_remainder.md) gives an explicit finite-deck error bound and an asymptotic error of order $n^{-7/4}$ after the leading term. The leading constant is approximately $0.3198746222940454094$. The proof reduces the infinite lattice energy to a convergent improper integral and evaluates it analytically.
 
 [Pure optimal Player 2 strategies](newman_pure_player2_notes.md): the full classification for all integer caps $b\ge2$, including the residue classes and exceptional small games.
 
-These are deductions from [Kulhia and Kuikanmäki's source paper](https://zenodo.org/records/24840890), Theorem 45, and the scalar identities developed in the notes. The unrestricted value is the eventual stabilized value as the finite integer bet cap increases, as in the source's Theorem 47(b). The Player 2 result concerns that player's separate pure optimality; it does not require a pure optimal strategy for Player 1. Player 1's classification remains open here.
+These are deductions from [Kulhia and Kuikanmäki's source paper](https://zenodo.org/records/24840890), Theorem 45, and the scalar identities developed in the notes. The unrestricted value is the eventual stabilized value as the finite integer bet cap increases, as in the source's Theorem 47(b). The [Player 1 classification](newman_pure_player1_notes.md) gives a count criterion, effective periods and a finite exception calculation for every cap. At cap two exactly ten classes modulo 41 admit a pure optimal first player, with no small exceptions.
 
 ## Exact arithmetic checks
 
-Both scripts use only Python's standard library:
+These checkers use the Python standard library.
 
 ```bash
 python3 research/newman/newman_extension_check.py
+python3 research/newman/newman_pure_player1.py
 python3 research/newman/newman_pure_player2_check.py
 ```
 
