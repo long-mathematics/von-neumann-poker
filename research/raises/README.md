@@ -31,3 +31,5 @@ The [139-instance pilot](raise_pilot_summary.json) is an aggregate record from a
 Gurobi is an optional licensed backend; its adapter and commercial imports were not exercised in the recorded environment. `--export-lp` both exports and solves, and is not an export-only mode. The time limit is per deck size.
 
 The conjecture that existence of any pure equilibrium implies existence of a canonical threshold equilibrium remains open. An equilibrium with nonthreshold indifferent actions is not a counterexample to that existence conjecture.
+
+The [exact 2–140 deck classification](finite-exclusions.md) certifies all 77 unrestricted exclusions and gives each player’s separate pure-optimality flag. The [verifier](check_bet2_raise6.py) takes rational mixed strategies as input and runs an exhaustive integer prefix search.
