@@ -62,7 +62,7 @@ Proof-assistant formalization, rational primal-dual certificates for mixed raise
 
 The upper growth exponent is now known for every irrational bet, as is the exact criterion for each uniform power bound. Which ordinary and logarithmic empirical laws arise for the normalized Kuhn loss? The two-sided comparison allows multiplicative constants and does not determine a limiting law. [Kuhn growth proof](../research/kuhn/exact-growth.md)
 
-For rational bets, what are the least onset deck sizes for the two eventual pure-loss formulas? Can their residue constants, slopes and intercepts be expressed directly in terms of the numerator and denominator of the bet? The period and affinity statements are proved, and the bet-two coefficients are explicit. [Rational-bet theorem](../research/kuhn/rational-periods.md)
+For rational bets, can the least onsets and the residue constants, slopes and intercepts be expressed directly in terms of the numerator and denominator? Finite algorithms determine the least onsets for both players, and every bet-two formula starts at its first legal deck. The window enumeration for Player 1 can be large. [Sharp-onset results](../research/kuhn/sharp-onsets.md)
 
 ## Computational priorities
 

@@ -28,6 +28,12 @@ The [Kuhn checker](../research/kuhn/check_loss.py) also runs under `make check`.
 
 The [rational-bet checker](../research/kuhn/check_rational_periods.py) runs as part of `make check`. It enumerates the finite bet-two first-player boundary patterns, evaluates the second-player slope and intercept candidates, and prints the coefficients in residue order. It also compares the two-block reduction rank by rank with all 6,096 betting sets in its six small-deck bet suites. The infinite-deck-size conclusions use the [analytic reduction](../research/kuhn/rational-periods.md).
 
+The [sharp-onset checker](../research/kuhn/check_sharp_onsets.py) verifies the first legal deck in each bet-two class, including mixed-value certificates for 3–6 cards and all finite-to-infinite polynomial checks. To print the second-player formula, first deck and full exception list for each residue at another rational bet, run the following command with the desired positive fraction. Its time and memory use depend on the bet.
+
+```bash
+python3 research/kuhn/second_onsets.py 1/2
+```
+
 ## Exact symbolic theory certificates
 
 The three-player and negative-FGM extensions require SymPy 1.14.0, pinned separately from the numerical optimization dependencies:

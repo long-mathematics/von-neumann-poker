@@ -11,6 +11,7 @@ check:
 	$(PYTHON) scripts/check_algebraic_bounds.py
 	$(PYTHON) research/kuhn/check_loss.py
 	$(PYTHON) research/kuhn/check_rational_periods.py
+	$(PYTHON) research/kuhn/check_sharp_onsets.py
 
 check-theory:
 	$(PYTHON) scripts/check_theory_extensions.py
