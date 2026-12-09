@@ -10,6 +10,7 @@ check:
 	$(PYTHON) scripts/verify_exact.py
 	$(PYTHON) scripts/check_algebraic_bounds.py
 	$(PYTHON) research/kuhn/check_loss.py
+	$(PYTHON) research/kuhn/check_rational_periods.py
 
 check-theory:
 	$(PYTHON) scripts/check_theory_extensions.py

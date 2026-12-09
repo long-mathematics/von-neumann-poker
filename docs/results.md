@@ -4,6 +4,8 @@ This catalogue is the current status index. Earlier overviews in `research/histo
 
 ## Two-player Kuhn poker
 
+For every fixed positive rational bet, the first player’s total pure loss is eventually constant on each residue class modulo the source’s $L(b)$. The second player’s is eventually affine on each class modulo $D_2(b)$, zero on the class of 1 and increasing on every other class. The bet-two formulas in source Table 5 are proved for all sufficiently large decks by finite residue certificates. [Project proof of Conjectures 28 and 29](../research/kuhn/rational-periods.md) · [Exact checker](../research/kuhn/check_rational_periods.py) · [Source conjectures](https://zenodo.org/records/24950569)
+
 For each fixed irrational bet, the deck sizes with first-player loss $W_1(n)$ below any fixed bound have natural density zero. Infinitely many deck sizes nevertheless have bounded loss. Combined with Kulhia and Kuikanmäki’s Theorem 27(a) for rational bets, this gives boundedness exactly at rational bets. The proof covers all pure plans, including nonthreshold choices on the post-check branch. [Kuhn proof](../research/kuhn/irrational-loss.md) · [Finite-game source](https://zenodo.org/records/24950569)
 
 For every irrational $b$, the summed loss is $o(n)$ and its logarithmic upper exponent is $2(\mu(b)-1)/(2\mu(b)-1)$, with value one for Liouville bets. The logarithmic lower exponent is zero. The uniform bound $O_b(n^{2/3})$ holds exactly when $b/(2+b)$ has bounded partial quotients. The proof gives matching upper and lower orders for the maximum on the deck intervals associated to each consecutive pair of convergent denominators. [Two-sided estimate and growth theorem](../research/kuhn/exact-growth.md)

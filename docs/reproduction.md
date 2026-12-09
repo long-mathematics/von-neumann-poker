@@ -26,6 +26,8 @@ The standard-library target also runs [the algebraic cutoff checker](../scripts/
 
 The [Kuhn checker](../research/kuhn/check_loss.py) also runs under `make check`. It reconstructs terminal payoffs on each ordered deal, exhausts all 78,732 pure first-player plans at the two pairs $(n,b)=(9,2),(10,3/2)$, and checks the finite mismatch inequality. Forty-five block plans across five decks exercise the boundary formulas in the pure-strategy construction, the exact sum on the post-check ramp, its quadratic upper bound, and the residual opening-bet regret. All these checks use rational arithmetic.
 
+The [rational-bet checker](../research/kuhn/check_rational_periods.py) runs as part of `make check`. It enumerates the finite bet-two first-player boundary patterns, evaluates the second-player slope and intercept candidates, and prints the coefficients in residue order. It also compares the two-block reduction rank by rank with all 6,096 betting sets in its six small-deck bet suites. The infinite-deck-size conclusions use the [analytic reduction](../research/kuhn/rational-periods.md).
+
 ## Exact symbolic theory certificates
 
 The three-player and negative-FGM extensions require SymPy 1.14.0, pinned separately from the numerical optimization dependencies:

@@ -33,6 +33,8 @@ Jaakko Kulhia and Jari Kuikanmäki, *Kuhn Poker with n Cards and Any Bet Size*, 
 
 The [Kuhn growth note](../research/kuhn/exact-growth.md) extends the block construction to growing displacements. It proves a two-sided comparison for the actual Kuhn loss, then applies the grid and determinant arguments of the [von Neumann manuscript](../papers/diophantine-distributions/poker_diophantine_distribution.tex) with the Kuhn high-bet count. The [conjecture register](../README.md#conjecture-status-and-sources) gives attribution by question and by game.
 
+Conjectures 28 and 29 and the predicted bet-two table are due to Kulhia and Kuikanmäki. The [rational-bet proof](../research/kuhn/rational-periods.md) uses their finite equilibrium, cardwise payoffs, interior optimal strategy of Lemma 26 and bounded-regret estimates of Theorem 27. The reduction of arbitrary betting sets, the bounded-offset residue arguments and the exact evaluation of the eventual bet-two coefficients are developed in the project. The [upstream authors’ record](https://github.com/jaakkokulhia/game-theory-pack/tree/9f577b8de9906895cd86e60296ff2b3e1ee268e2/kuhn) labels the conjectures open. The project proofs have not been independently peer reviewed.
+
 ## Imported research packages
 
 The repository consolidates work developed on 5 December 2026:
