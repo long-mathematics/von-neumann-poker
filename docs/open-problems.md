@@ -1,6 +1,6 @@
 # Remaining research questions
 
-The [results catalogue](results.md) records what is proved. The items here remain open in this repository.
+The [results catalogue](results.md) records what is proved. The items here remain open in this repository. The [conjecture register](../README.md#conjecture-status-and-sources) also tracks earlier solutions, partial answers, and open questions from the source literature.
 
 ## 1. Separate pure optimality of Player 1 in finite Newman poker
 
@@ -58,9 +58,9 @@ The [leading-constant theorem](../research/newman/newman_leading_constant.md) re
 
 Proof-assistant formalization, rational primal-dual certificates for mixed raised-bet values, repeated ranks, multiple response bet sizes, and longer finite betting trees are potential extensions. The existing tools do not implement all of these models.
 
-## 9. Growth rates in two-player Kuhn poker
+## 9. Loss distributions in two-player Kuhn poker
 
-For irrational bets, the loss exceeds each fixed bound on a density-one set of deck sizes and has a bounded subsequence. What is its exact upper growth exponent? Which scales admit empirical distributions? The corresponding von Neumann results use a different strategic form. [Kuhn loss bounds](../research/kuhn/irrational-loss.md)
+The upper growth exponent is now known for every irrational bet, as is the exact criterion for each uniform power bound. Which ordinary and logarithmic empirical laws arise for the normalized Kuhn loss? The two-sided comparison allows multiplicative constants and does not determine a limiting law. [Kuhn growth proof](../research/kuhn/exact-growth.md)
 
 ## Computational priorities
 

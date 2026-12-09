@@ -31,6 +31,8 @@ The file defines an explicit denominator threshold and an irrationality estimate
 
 Jaakko Kulhia and Jari Kuikanmäki, *Kuhn Poker with n Cards and Any Bet Size*, 7 December 2026, §12, asks whether the first player's total loss from playing a pure strategy can be unbounded for irrational bets. The Kuhn note uses their equilibrium (Theorem 2), cardwise payoffs (Lemmas 1 and 14), and exact decomposition (Lemma 19 and the proof of Theorem 27). Theorem 27(a) gives the rational-bet bound. The mismatch inequality, localization for arbitrary near-optimal pure plans, density argument, and convergent subsequence are derived in this repository. [Zenodo record 24950569](https://zenodo.org/records/24950569) · [Kuhn research note](../research/kuhn/irrational-loss.md)
 
+The [Kuhn growth note](../research/kuhn/exact-growth.md) extends the block construction to growing displacements. It proves a two-sided comparison for the actual Kuhn loss, then applies the grid and determinant arguments of the [von Neumann manuscript](../papers/diophantine-distributions/poker_diophantine_distribution.tex) with the Kuhn high-bet count. The [conjecture register](../README.md#conjecture-status-and-sources) gives attribution by question and by game.
+
 ## Imported research packages
 
 The repository consolidates work developed on 5 December 2026:
