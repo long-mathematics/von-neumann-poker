@@ -12,9 +12,20 @@ check:
 	$(PYTHON) research/kuhn/check_loss.py
 	$(PYTHON) research/kuhn/check_rational_periods.py
 	$(PYTHON) research/kuhn/check_sharp_onsets.py
+	$(PYTHON) research/newman/newman_pure_player1.py
+	$(PYTHON) research/finite-cutoffs/von_neumann_cutoff.py
+	$(PYTHON) research/quadratic-bets/sqrt2_moment.py
+	$(PYTHON) research/raises/check_mixed_value.py
+	$(PYTHON) research/raises/check_bet2_raise6.py
+	$(PYTHON) research/finite-extensions/check_extensions.py
+	$(PYTHON) research/three-player/check_exceptional_density.py
+	$(PYTHON) research/dependent-hands/verify_polynomial_value.py
+	$(PYTHON) research/dependent-hands/verify_polynomial_equilibrium.py
 
 check-theory:
 	$(PYTHON) scripts/check_theory_extensions.py
+	$(PYTHON) research/kuhn/check_value_interval.py
+	$(PYTHON) research/dependent-hands/verify_fgm_all_bets.py
 
 build/quadratic_loss_probe: research/quadratic-bets/quadratic_loss_probe.cpp
 	mkdir -p build

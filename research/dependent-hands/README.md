@@ -14,6 +14,8 @@ The [negative-dependence theorem](negative_fgm_transition.md) proves that a lowe
 \sqrt2-1< q<1.
 ```
 
+The [all-bet critical-curve theorem](fgm-critical-curve.md) proves that the transition is unique, real analytic and strictly decreasing from 1 to $\sqrt2-1$ as the bet runs from zero to infinity. Its [certificate](verify_fgm_all_bets.py) uses SymPy and PARI/GP.
+
 The lowest hands bet throughout $0< q\le\sqrt2-1$ and check at $q=1$. For $b=1$ and $b=2$, exact resultant and Sturm certificates prove that the critical parameter is unique:
 
 | Bet $b$ | Unique $q_c(b)$, informational decimal |
@@ -30,6 +32,10 @@ python3 research/dependent-hands/verify_fgm_b1_b2.py
 
 These symbolic checks also run under `make check-theory`. They reconstruct the polynomial elimination and verify the exact root counts and enclosures; the analytic proof establishes existence and controls which roots can represent an equilibrium transition.
 
+## Uniform random shares
+
+The [random-share theorem](random-share-equilibrium.md) gives the exact thresholds and value in radicals for all $N\ge3$ and positive bets below the zero-value threshold. It recovers source Theorem 39 for three shares and solves the question in §23.3 for four or more.
+
 ## Polynomial-copula extension
 
 The [research notes](dependent_hands_research_notes.md) introduce a two-parameter density with uniform marginals, compute its correlation, derive a sparse prefix-moment LP, and give a counterexample to a classification based only on negative correlation. Exact density and payoff calculations are distinguished from exploratory grid calculations.
@@ -41,4 +47,4 @@ python3 -m pip install -r requirements.txt
 python3 research/dependent-hands/dependent_hands_sparse_lp.py
 ```
 
-Grid values and mixing fractions are floating-point evidence, not certified continuum phase statements. Negative-FGM transition uniqueness for arbitrary positive bets and the broader polynomial-copula phase classification remain open. See the [current research questions](../../docs/open-problems.md).
+The [reverse likelihood-ratio criterion](reverse-likelihood.md) proves existence of pure equilibria for continuous positive RR2 densities. It certifies a region of the polynomial family with both parameters nonzero. For the zero-correlation example, the [continuum certificate](polynomial-value.md) bounds the value by $0.08686499<V<0.08692530$ and rules out every monotone calling profile. The [benchmark equilibrium](polynomial-equilibrium.md) identifies the unique strategies, proves that both players mix on the same interval of length greater than 0.2685, and narrows the value to $0.0868758908574<V<0.0868758909100$. The full phase diagram remains open. See the [current research questions](../../docs/open-problems.md).

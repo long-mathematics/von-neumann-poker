@@ -66,3 +66,5 @@ Every selected maximizing profile in the 40-million-deck run was feasible. An in
 ## Further work
 
 The full distributions are specified by area and one-dimensional integration formulas. One can expand them into piecewise expressions for selected bets, compute rigorous interval enclosures for moments, or formalize the proof in Lean. The first exact lower-tail segment and the nonexistence of an ordinary global limit are already proved in the included note.
+
+The [certified first moment and CDF algorithm](sqrt2-moment-and-cdf.md) enclose the logarithmic mean at the square-root-of-two bet and handle every overlap at a fixed phase.

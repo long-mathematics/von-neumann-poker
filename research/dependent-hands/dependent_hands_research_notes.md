@@ -27,7 +27,7 @@ Orthogonality gives
 \mathrm{Corr}(X,Y)=\frac{\theta}{3},
 ```
 
-independently of $\eta$. Varying $\eta$ therefore changes the dependence structure while preserving Pearson correlation. The line $\eta=0$ is the paper's FGM family. A useful next target is a certified classification of equilibrium interval patterns in this larger family, beginning with fixed bet $b=2$.
+independently of $\eta$. Varying $\eta$ therefore changes the dependence structure while preserving Pearson correlation. The line $\eta=0$ is the paper's FGM family. The [reverse likelihood-ratio result](reverse-likelihood.md) certifies a region with pure optimal strategies for every bet. The full classification of equilibrium intervals in this larger family remains open.
 
 ## A sparse LP using prefix moments
 
@@ -85,7 +85,7 @@ For $b=2,\theta=0,\eta=0.8$:
 
 An independently implemented dense formulation agrees at $N=80,160,320$ to approximately $10^{-15}$. At $N=1280$, the sparse model has 6,403 variables and 21,760 stored nonzeros, including explicitly stored zero coefficients. The observed solve times here were about 0.18 seconds at $N=1280$ and 0.55 seconds at $N=2560$.
 
-Roughly one quarter of the returned betting and calling probabilities are strictly between zero and one under a $10^{-6}$ classification tolerance. This persists under refinement, suggesting a continuum mixing interval even though correlation is zero. **This is not a proof:** finite LP solutions can be nonunique, floating-point tolerances affect the reported mixing fraction, and grid mixing does not establish the absence of pure continuum equilibria. The displayed values are numerical approximations, not certified enclosures.
+Roughly one quarter of the returned betting and calling probabilities are strictly between zero and one under a $10^{-6}$ classification tolerance. This persists under refinement, suggesting a continuum mixing interval even though correlation is zero. **This is not a proof:** finite LP solutions can be nonunique, floating-point tolerances affect the reported mixing fraction, and grid mixing does not establish the absence of pure continuum equilibria. The displayed values are numerical approximations. A [later continuum certificate](polynomial-value.md) uses a rounded pair of 640-cell profiles to bound the value and proves that every optimal calling rule is nonmonotone. The [benchmark equilibrium](polynomial-equilibrium.md) proves necessary mixing and gives both exact profiles.
 
 ## Route to an exact or validated result
 
