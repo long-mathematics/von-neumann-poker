@@ -2,9 +2,9 @@
 
 9 December 2026
 
-In the two-player Kuhn game with $n$ distinct cards dealt without replacement, each player antes one and either player may open for the same fixed bet $b>0$. Let $W_1(n)=n(n-1)(V(n)-V_1(n))$, the first player's loss over the ordered deals when required to use a pure strategy. The opponent can optimize separately after an opening bet and after a check.
+In the two-player Kuhn game with $n$ distinct cards dealt without replacement, each player antes one and either player may open for the same fixed bet $b\gt 0$. Let $W_1(n)=n(n-1)(V(n)-V_1(n))$, the first player's loss over the ordered deals when required to use a pure strategy. The opponent can optimize separately after an opening bet and after a check.
 
-**Theorem.** For every irrational $b>0$, put $\mu(b)=\sup\{\nu: |b-p/q|<q^{-\nu}\text{ for infinitely many reduced }p/q\}$. Then $W_1(n)=o(n)$ and
+**Theorem.** For every irrational $b\gt 0$, put $\mu(b)=\sup\lbrace \nu: |b-p/q|\lt q^{-\nu}\text{ for infinitely many reduced }p/q\rbrace$. Then $W_1(n)=o(n)$ and
 
 ```math
 \limsup_{n\to\infty}\frac{\log(1+W_1(n))}{\log n}
@@ -43,7 +43,7 @@ Here $x_+=\max(x,0)$, and the inequality follows by integrating the decreasing s
 
 ## 2. Convergent denominators give matching scales
 
-Write $p/q=p_k/q_k$ for a continued-fraction convergent to $\alpha$, and $Q=q_{k+1}$ in the rest of the note. We use $1/(q+Q)<|q\alpha-p|<1/Q$. In any block $a,\dots,a+q-1$ the numbers $\alpha(a+j)$ are within $1/Q$ modulo one of the translated grid $\alpha a+jp/q$. One is within $1/(2q)+1/Q$ of an integer. Use the block ending at $\lfloor h_n\rfloor$ in the definition of $F_n$. This gives, for every convergent denominator $q$ and every sufficiently large $n$,
+Write $p/q=p_k/q_k$ for a continued-fraction convergent to $\alpha$, and $Q=q_{k+1}$ in the rest of the note. We use $1/(q+Q)\lt |q\alpha-p|\lt 1/Q$. In any block $a,\dots,a+q-1$ the numbers $\alpha(a+j)$ are within $1/Q$ modulo one of the translated grid $\alpha a+jp/q$. One is within $1/(2q)+1/Q$ of an integer. Use the block ending at $\lfloor h_n\rfloor$ in the definition of $F_n$. This gives, for every convergent denominator $q$ and every sufficiently large $n$,
 
 ```math
 W_1(n)\ll_b 1+q^2+n/q. \tag{1}
@@ -57,7 +57,7 @@ For the lower bound set $N=qQ^2$ and $\delta=q\alpha-p$. For any integers $H,L$ 
 \lVert\delta h_n\rVert \ \le\ q F_n/n+\sqrt{F_n}/Q. \tag{2}
 ```
 
-There is an integer $n\in[N,2N]$ with $\lVert\delta h_n\rVert\ge1/4$ for every sufficiently large $k$. The phase has step of absolute size $s|\delta|$, which tends to zero, and traverses distance $Ns|\delta|\ge sN/(q+Q)\to\infty$ across the interval. It therefore crosses a half-integer and has a sampled value within one step of it. At such a deck (2) implies $F_n\ge cQ^2$ for an absolute $c>0$, since otherwise its right side is at most $c+\sqrt c$. Conversely, (1) at denominator $Q$ bounds every loss in the interval by $O_b(Q^2)$. By the two-sided estimate, for every sufficiently late consecutive pair,
+There is an integer $n\in[N,2N]$ with $\lVert\delta h_n\rVert\ge1/4$ for every sufficiently large $k$. The phase has step of absolute size $s|\delta|$, which tends to zero, and traverses distance $Ns|\delta|\ge sN/(q+Q)\to\infty$ across the interval. It therefore crosses a half-integer and has a sampled value within one step of it. At such a deck (2) implies $F_n\ge cQ^2$ for an absolute $c\gt 0$, since otherwise its right side is at most $c+\sqrt c$. Conversely, (1) at denominator $Q$ bounds every loss in the interval by $O_b(Q^2)$. By the two-sided estimate, for every sufficiently late consecutive pair,
 
 ```math
 \max_{qQ^2\le n\le 2qQ^2} W_1(n)\asymp_b Q^2. \tag{3}
@@ -67,14 +67,14 @@ The grid and determinant arguments are the arithmetic steps of the von Neumann p
 
 ## 3. Recovering the exponent and its endpoint
 
-Let $\omega=\limsup_k\log q_{k+1}/\log q_k$. Applying (3) along indices approaching $\omega$ gives an upper growth exponent of at least $2\omega/(1+2\omega)$, including the limit $1$ for $\omega=\infty$. If $\omega$ is finite, fix $\tau>\omega$. For large $n$ take the first convergent denominator $Q$ above $n^{1/(1+2\tau)}$. Its predecessor $q$ lies below or at that threshold, so $Q\le q^\tau\le n^{\tau/(1+2\tau)}$ eventually. Formula (1) at $Q$ gives $W_1(n)\ll_{b,\tau} n^{2\tau/(1+2\tau)}$. Let $\tau$ decrease to $\omega$. For infinite $\omega$, sublinearity gives the upper bound $1$.
+Let $\omega=\limsup_k\log q_{k+1}/\log q_k$. Applying (3) along indices approaching $\omega$ gives an upper growth exponent of at least $2\omega/(1+2\omega)$, including the limit $1$ for $\omega=\infty$. If $\omega$ is finite, fix $\tau\gt \omega$. For large $n$ take the first convergent denominator $Q$ above $n^{1/(1+2\tau)}$. Its predecessor $q$ lies below or at that threshold, so $Q\le q^\tau\le n^{\tau/(1+2\tau)}$ eventually. Formula (1) at $Q$ gives $W_1(n)\ll_{b,\tau} n^{2\tau/(1+2\tau)}$. Let $\tau$ decrease to $\omega$. For infinite $\omega$, sublinearity gives the upper bound $1$.
 
 The standard convergent estimates and Legendre's criterion give $\mu(\alpha)=1+\omega$. The rational map $b\mapsto b/(b+2)$ and its inverse preserve irrationality exponents. In either direction the reduced denominators of close rational approximants change by bounded factors (the possible cancellation divides two), and their approximation errors change by bounded positive factors. This yields the stated formula in terms of $b$. The bounded subsequence in the earlier Kuhn note yields the zero lower exponent. [Continued-fraction details](../../papers/diophantine-distributions/poker_diophantine_distribution.tex) · [Bounded subsequence](irrational-loss.md#4-a-bounded-subsequence)
 
-More precisely, for $2/3\le\gamma<1$ and $a=\gamma/(2(1-\gamma))$,
+More precisely, for $2/3\le\gamma\lt 1$ and $a=\gamma/(2(1-\gamma))$,
 
 ```math
 W_1(n)=O_b(n^\gamma)\quad\Longleftrightarrow\quad q_{k+1}=O_b(q_k^a)
 ```
 
-with $\gamma$ fixed. Necessity follows by substituting (3) into the proposed bound. For sufficiency, take the first $Q>n^{1-\gamma}$. The hypothesis gives $Q\ll n^{a(1-\gamma)}=n^{\gamma/2}$, and (1) applies. Taking $\gamma=2/3$ gives the bounded-partial-quotient criterion. Formula (3) also rules out every power below $2/3$ because $Q\ge q$. For a bet with $\mu(b)=2$ and unbounded partial quotients of $\alpha$, the exponent is exactly $2/3$ and $W_1(n)/n^{2/3}$ is unbounded.
+with $\gamma$ fixed. Necessity follows by substituting (3) into the proposed bound. For sufficiency, take the first $Q\gt n^{1-\gamma}$. The hypothesis gives $Q\ll n^{a(1-\gamma)}=n^{\gamma/2}$, and (1) applies. Taking $\gamma=2/3$ gives the bounded-partial-quotient criterion. Formula (3) also rules out every power below $2/3$ because $Q\ge q$. For a bet with $\mu(b)=2$ and unbounded partial quotients of $\alpha$, the exponent is exactly $2/3$ and $W_1(n)/n^{2/3}$ is unbounded.
