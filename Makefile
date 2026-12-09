@@ -9,6 +9,7 @@ PAPER = poker_diophantine_distribution
 check:
 	$(PYTHON) scripts/verify_exact.py
 	$(PYTHON) scripts/check_algebraic_bounds.py
+	$(PYTHON) research/kuhn/check_loss.py
 
 check-theory:
 	$(PYTHON) scripts/check_theory_extensions.py

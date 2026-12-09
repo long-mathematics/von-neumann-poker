@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the relevant manuscript or research note and this repository."
-title: "von Neumann poker: Diophantine growth, distributions, and deterministic strategies"
+title: "Finite poker games and the cost of deterministic play"
 type: software
 authors:
   - family-names: Long
@@ -12,6 +12,8 @@ date-released: 2026-12-05
 keywords:
   - game theory
   - von Neumann poker
+  - Kuhn poker
+  - Newman poker
   - Diophantine approximation
   - continued fractions
   - lattice distributions

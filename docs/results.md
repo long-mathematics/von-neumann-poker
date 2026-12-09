@@ -2,7 +2,11 @@
 
 This catalogue is the current status index. Earlier overviews in `research/history/` are preserved snapshots. All models below use the source conventions stated in the corresponding note; the finite distinct-card games deal without replacement.
 
-## Fixed positive real bet, no raises
+## Two-player Kuhn poker
+
+For each fixed irrational bet, the deck sizes with first-player loss $W_1(n)$ below any fixed bound have natural density zero. Infinitely many deck sizes nevertheless have bounded loss. Combined with Kulhia and Kuikanmäki’s Theorem 27(a) for rational bets, this gives boundedness exactly at rational bets. The proof covers all pure plans, including nonthreshold choices on the post-check branch. [Kuhn proof](../research/kuhn/irrational-loss.md) · [Finite-game source](https://zenodo.org/records/24950569)
+
+## Fixed positive real bet in von Neumann poker, no raises
 
 Primary proof: [main manuscript](../papers/diophantine-distributions/poker_diophantine_distribution.pdf), with [LaTeX source](../papers/diophantine-distributions/poker_diophantine_distribution.tex).
 
