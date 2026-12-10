@@ -6,9 +6,9 @@ The starting point is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-E
 
 ## Start here
 
-- [Diophantine growth and empirical distributions of pure-strategy loss in finite poker](papers/diophantine-distributions/poker_diophantine_distribution.pdf) · [LaTeX](papers/diophantine-distributions/poker_diophantine_distribution.tex) · [mathematical audit](papers/diophantine-distributions/audits/submission-review.md).
-- [The cost of deterministic play in finite Kuhn poker at rational bets](papers/rational-bet-kuhn/rational-bet-kuhn.pdf) · [LaTeX](papers/rational-bet-kuhn/rational-bet-kuhn.tex) · [mathematical audit](papers/rational-bet-kuhn/audits/submission-review.md).
-- Hexagon received both manuscripts on 9 December 2026 under CC BY 4.0. The version identifiers are `2612.00995v1` for the Diophantine paper and `2612.00994v1` for the Kuhn paper.
+- [Diophantine growth and empirical distributions of pure-strategy loss in finite poker](https://hexagonmath.org/2612.00995v1) · [PDF](papers/diophantine-distributions/poker_diophantine_distribution.pdf) · [LaTeX](papers/diophantine-distributions/poker_diophantine_distribution.tex) · [mathematical audit](papers/diophantine-distributions/audits/submission-review.md).
+- [The cost of deterministic play in finite Kuhn poker at rational bets](https://hexagonmath.org/2612.00994v1) · [PDF](papers/rational-bet-kuhn/rational-bet-kuhn.pdf) · [LaTeX](papers/rational-bet-kuhn/rational-bet-kuhn.tex) · [mathematical audit](papers/rational-bet-kuhn/audits/submission-review.md).
+- Both papers were deposited on 9 December 2026. Hexagon lists 10 December 2026 as the publication date for both first versions and distributes them under CC BY 4.0.
 - **All results and their status:** [results catalogue](docs/results.md).
 - **Reproduction:** [build and verification commands](docs/reproduction.md).
 - [Conjecture status and sources](#conjecture-status-and-sources) tracks prior answers, project proofs, partial results, and open problems.
