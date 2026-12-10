@@ -73,7 +73,7 @@ python3 research/kuhn/check_value_interval.py
 
 The geometric density argument, physical transition existence, Newman leading-constant asymptotic, metric consequences, and logarithmic-law proofs are analytic arguments in their respective notes. Exact polynomial computation checks their finite algebraic inputs; it does not replace those analytic arguments. The retained [publication check record](theory_extensions_verification.json) describes the environment and evidence scope.
 
-## Compile the manuscript
+## Compile the manuscripts
 
 With Tectonic installed:
 
@@ -81,7 +81,7 @@ With Tectonic installed:
 make paper
 ```
 
-The build writes logs to `build/paper/` and copies the two PDFs into their respective paper directories. Either standalone source also compiles with two passes of `pdflatex`. The [Diophantine audit](../papers/diophantine-distributions/audits/submission-review.md) and [Kuhn audit](../papers/rational-bet-kuhn/audits/submission-review.md) document the source checks and independent calculations.
+The build writes logs to `build/paper/` and copies the three PDFs into their respective paper directories. Each standalone source also compiles with two passes of `pdflatex`. The [Diophantine audit](../papers/diophantine-distributions/audits/submission-review.md), [rational-bet Kuhn audit](../papers/rational-bet-kuhn/audits/submission-review.md), and [irrational-bet Kuhn audit](../papers/irrational-bet-kuhn/audits/submission-review.md) document the source checks and independent calculations.
 
 ## Numerical distribution illustration
 
