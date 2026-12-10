@@ -8,6 +8,7 @@
 | Kuhn poker | [Finite-deck values, pure-strategy losses and sharp deck sizes](#kuhn-poker) |
 | Finite war of attrition | [Four source questions and six follow-ups](finite-war-of-attrition.md) |
 | Discrete first-price and all-pay auctions | [Four source questions and nine follow-ups or comparisons](discrete-auctions.md) |
+| Related games and research directions | [Five small games with open questions and first targets](unusual-games.md) |
 
 **Status conventions.** A *source proof* refers to the cited theorem in a preprint. A *project proof* refers to a linked research draft awaiting independent mathematical review. *Partial* identifies a restriction such as a particular family of strategies, hand distributions or stakes. *Finite check* gives the tested range. *Open* records the outstanding question in the sources examined as of the date above. The authors list which statements they formalized in Lean in each paper’s verification inventory. Here, chapter, theorem and problem numbers are local to their respective papers.
 

@@ -81,7 +81,7 @@ With Tectonic installed:
 make paper
 ```
 
-The build log is left in `build/paper/`; the rendered PDF is copied to the paper directory. Alternatively, run `pdflatex` twice on the standalone source using a standard LaTeX installation. The checked-in PDF is available without either tool.
+The build writes logs to `build/paper/` and copies the two PDFs into their respective paper directories. Either standalone source also compiles with two passes of `pdflatex`. The [Diophantine audit](../papers/diophantine-distributions/audits/submission-review.md) and [Kuhn audit](../papers/rational-bet-kuhn/audits/submission-review.md) document the source checks and independent calculations.
 
 ## Numerical distribution illustration
 
