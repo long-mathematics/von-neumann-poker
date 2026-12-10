@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pure-strategy loss in finite Kuhn poker at irrational bets},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Pure-strategy loss in finite Kuhn poker at irrational bets}
+\author{Christopher D. Long}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kulhia and Kuikanm\"aki asked whether the cost of requiring the first player to use a deterministic strategy in finite Kuhn poker stays bounded at an irrational bet. We prove that for each positive irrational bet the loss, summed over ordered deals, exceeds every fixed threshold on a set of deck sizes of density one, yet is bounded along an infinite subsequence. The loss is sublinear, and its upper growth exponent is $2(\mu-1)/(2\mu-1)$, where $\mu$ is the irrationality exponent of the bet, with value one when $\mu$ is infinite. This is the exponent of the fixed-bet von Neumann game. To control the additional decision after an opening check, we compare the loss in both directions with the cost of approximating the equilibrium number of high opening bets while balancing high bets against bluffs.
+\end{abstract}
+
+\section{Game and results}
+Two players ante one chip each and receive distinct ranks from $1,\ldots,n$ uniformly without replacement, with $n\ge3$. Player 1 may bet $b>0$ or check. After a check, Player 2 may bet $b$ or check to showdown. A bet may be called or folded to. A fold gives the bettor a net chip. At showdown the higher rank wins a net $1+b$ after a call and one chip after two checks. Let $V(n)$ be Player 1's value with randomization, and let $V_1(n)$ be his best guarantee with a pure strategy against an unrestricted opponent. We measure the cost of the restriction in chips summed over ordered deals,
+\[
+ W_1(n)=n(n-1)\bigl(V(n)-V_1(n)\bigr).
+\]
+The bet is fixed as $n$ varies. Ganzfried computed finite-deck strategies at bet one \cite[\S6.2]{G}. Kulhia and Kuikanm\"aki \cite[Theorem~2]{KK} give an optimal defense for all sufficiently large decks at every positive bet. They bound $W_1$ at rational bets and ask whether it can stay bounded at an irrational bet \cite[Theorem~27 and \S12]{KK}. For rational bets, $W_1$ is eventually periodic \cite{Rational}. We answer their irrational-bet question and determine the rate of growth.
+
+For an irrational $x$, let $\mu(x)$ be the supremum of the real numbers $\eta$ for which $|x-p/q|<q^{-\eta}$ for infinitely many reduced fractions $p/q$ with $q>0$.
+
+\begin{theorem}\label{main}
+For every positive irrational bet $b$, the following assertions hold.
+\begin{enumerate}
+\item For each fixed $A\ge0$, the deck sizes with $W_1(n)\le A$ have natural density zero. There are nevertheless infinitely many decks with $W_1(n)$ bounded by a constant depending only on $b$.
+\item One has $W_1(n)=o(n)$ and
+\[
+ \limsup_{n\to\infty}\frac{\log(1+W_1(n))}{\log n}
+ =\frac{2(\mu(b)-1)}{2\mu(b)-1},\qquad
+ \liminf_{n\to\infty}\frac{\log(1+W_1(n))}{\log n}=0.
+\]
+At $\mu(b)=\infty$ the upper exponent is one.
+\item Put $\alpha=b/(b+2)$ and let $q_k$ be its convergent denominators. For $2/3\le\gamma<1$,
+\[
+ W_1(n)=O_b(n^\gamma)\quad\Longleftrightarrow\quad
+ q_{k+1}=O_b\bigl(q_k^{\,\gamma/(2(1-\gamma))}\bigr)
+\]
+with $\gamma$ fixed. No irrational bet admits a uniform power below $2/3$.
+\end{enumerate}
+\end{theorem}
+
+For example, a quadratic irrational bet has upper exponent $2/3$ and satisfies the endpoint bound $W_1(n)=O_b(n^{2/3})$. In general this endpoint holds exactly when $\alpha$ has bounded partial quotients. Long \cite{VN} obtains the same growth exponent in von Neumann poker, where an opening check ends the betting. The main additional step here is to allow Player 1 to choose which checked cards call and Player 2 to exploit this choice.
+
+Set $s=2/((1+b)(2+b))$, $h_n=s(n-1)$, and write $\norm{x}=\dist(x,\Z)$. The following estimate contains the game-specific part of the proof.
+\begin{theorem}\label{comparison}
+For any fixed $b>0$ and all sufficiently large $n$, put
+\begin{equation}\label{F}
+ F_n=\min_{H\in\Z}\bigl((H-h_n)^2+n\norm{\alpha H}\bigr).
+\end{equation}
+Then $1+W_1(n)\asymp_b 1+F_n$. The comparison constants are positive and depend only on the bet.
+\end{theorem}
+Here $H$ represents the number of high ranks used to open. Its displacement from $h_n$ costs quadratically, while its mismatch with an integer count of bluffs costs proportionally to the deck size.
+
+\section{Loss against an optimal defense}
+Write $m=n-1$. For the rest of the game analysis $n$ is sufficiently large in terms of $b$. Define
+\[
+ \xi=\frac{bm}{(1+b)(2+b)},\quad \nu=\frac{m}{1+b},\quad
+ \lambda=\xi+\nu,\quad
+ d_1=1+\floor{\xi},\quad d_0=n-\floor{\lambda},\quad d_2=n-\floor{\nu}.
+\]
+We use the optimal strategy $y$ of \cite[Theorem~2]{KK}. Against an opening bet it calls above $d_0$ and folds below. After a check it bets below $d_1$ and above $d_2$ and checks strictly between them. At $d_0$ it calls with probability $\{\lambda\}$, and at $d_1,d_2$ it bets after a check with probabilities $\{\xi\},\{\nu\}$, respectively. The three locations $d_1,d_0,d_2$ are respectively $hm+O(1),gm+O(1),km+O(1)$, where
+\[
+ h=\frac{b}{(1+b)(2+b)},\qquad g=\alpha,\qquad k=\frac{b}{1+b},\qquad
+ 0<h<g<k<1.
+\]
+
+A pure plan $x$ assigns one action to each rank. Write $B$ for opening, $K$ for checking and calling, and $F$ for checking and folding. Let $D(x)$ be the difference between the summed mixed value and the summed guarantee of $x$. With superscripts $+$ and $-$ counting the designated cards strictly above and below a responding rank $d$, define
+\begin{equation}\label{zw}
+ z(d)=bB^+(d)-(2+b)B^-(d),\qquad
+ w(d)=b(K^+(d)-K^-(d))-2F^+(d).
+\end{equation}
+These are the changes in Player 1's payoff when Player 2 calls an opening instead of folding, or bets after a check instead of checking. Strict counts exclude the impossible equal-rank deal. For example, a checked fold changes the payoff by $-2$ if it would have won at showdown and by zero otherwise.
+
+Let $S$ be the summed loss of $x$ against $y$ relative to playing a best action at each first-player card. If the reference probability of calling at $d$ is $p$, changing to a best response gains $p\pos{z(d)}+(1-p)\pos{-z(d)}$ for Player 2, where $t_+=\max(0,t)$. The analogous expression uses $w$ and the probability of betting after a check. Denote the sums by $R_z$ and $R_w$. As $y$ is optimal and the responding decisions can be varied separately at every card,
+\begin{equation}\label{regret}
+ D(x)=S+R_z+R_w,\qquad W_1(n)=\min_x D(x).
+\end{equation}
+
+\begin{lemma}\label{mismatch}
+Let $L$ and $H$ count openings strictly below and strictly above $d_0$. There exists $c_b>0$ such that every pure plan satisfies
+\[
+ D(x)\ge c_b n\min\{1,|bH-(2+b)L|\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $r=\floor{n\min(g-h,k-g)/4}$. The full band $[d_0-r,d_0+r]$ lies strictly between $d_1$ and $d_2$. For a first-player rank $c$ strictly between these two cutoffs, the advantage of the best checking action over opening is, by \cite[Lemma~14]{KK},
+\begin{equation}\label{midcost}
+ \begin{cases}
+ 2(c-1-\xi),&c<d_0,\\
+ b\floor{\lambda}-2\xi,&c=d_0,\\
+ b(1+2(n-c)-2\nu),&c>d_0 .
+ \end{cases}
+\end{equation}
+Throughout the band this is bounded below by a positive multiple of $n$. In particular the middle expression divided by $n$ tends to $2(g-h)$. If any card in the band opens, $S$ already supplies the bound. Otherwise $z=bH-(2+b)L$ is constant there. At the $r$ cards below $d_0$ the reference folds, and at the $r$ above it the reference calls. One side contributes $r|z|$ to $R_z$. Neither case restricts the check-call assignments.
+\end{proof}
+
+\begin{lemma}\label{location}
+If $E=D(x)\le c_bn/2$, the high opening count satisfies $|H-h_n|\ll_b1+\sqrt E$.
+\end{lemma}
+\begin{proof}
+Take $t=2+\lceil\sqrt E\rceil$. Count as exceptions every $K$ below $d_1$, every $B$ strictly between $d_1,d_2$, and every $F$ above $d_2$. There are $O_b(t)$ in total. For the first kind its loss against $y$ is $(2+2b)(\xi-c)+(2+b)$, and for the last it is $(2+2b)(\nu-(n-c))-(2+b)$, again by \cite[Lemma~14]{KK}. Together with \eqref{midcost}, these formulas give a loss $\gg_b t$ per exceptional card outside the $t$-neighborhoods of the two boundaries (at $d_0$ the gap is $\gg_b n$). Thus there are $O_b(E/t)$ such cards outside and $O(t)$ inside.
+
+At each $d_i$, $i=1,2$, one also has $|w(d_i)|\ll_b t$. Indeed, with $F(d),K(d)$ the corresponding indicators, \eqref{zw} gives
+\[
+ w(d+1)-w(d)=2F(d+1)-b(K(d)+K(d+1)).
+\]
+Each step has absolute size at most $2+2b$. On the first $t$ strict ranks on the betting side of the boundary the sum of $w_+$ is at most $E$ by \eqref{regret}. On the first $t$ ranks on the checking side the sum of $(-w)_+$ is at most $E$. Both sets fit since $t=O_b(\sqrt n)$. One value on the first side is at most $E/t$, and one on the second side is at least $-E/t$. Moving each back to the boundary proves the claim, since $E/t\le t$.
+
+Put $J=d_2-d_1-1$ and $T=n-d_2$. Let $U$ count $K$ strictly between $d_1,d_2$ and let $Q$ count $K$ above $d_2$. Substitution in \eqref{zw}, counting the exceptional cards and the two boundary cards in the errors, gives
+\[
+ \begin{aligned}
+ w(d_1)&=(b+2)U+bQ-2J+O_b(t),\\
+ w(d_2)&=b(Q-U)+O_b(t),\qquad H=T-Q+O_b(t).
+ \end{aligned}
+\]
+For instance, the strict middle contains $J-U+O_b(t)$ folds. Hence $Q=U+O_b(t)=J/(1+b)+O_b(t)$. Since $J=gm+O(1)$ and $T=\nu+O(1)$, this yields $H=sm+O_b(t)$.
+\end{proof}
+
+\section{A matching deterministic strategy}
+We prove Theorem~\ref{comparison}. Take a minimizing plan with $E=W_1(n)$. If $E\le c_bn/2$, Lemmas~\ref{mismatch} and~\ref{location} give
+\[
+ |\alpha H-L|\ll_b E/n,\qquad (H-h_n)^2\ll_b1+E .
+\]
+Thus $F_n\ll_b1+E$. If $E>c_bn/2$, use an integer nearest $h_n$ in \eqref{F}, which gives $F_n\le 1/4+n/2$.
+
+Conversely choose a minimizer $H$ of \eqref{F}, let $r=H-h_n$ and take $L$ nearest $\alpha H$. The preceding elementary bound on $F_n$ gives $|r|\le\sqrt{1/4+n/2}$. Keep $J,T$ as above and put $Q=T-H$. In increasing rank order the plan has the following runs.
+\[
+\begin{array}{c|l}
+ 1,\ldots,d_1 & B^L F^{d_1-L}\\
+ d_1+1,\ldots,d_2-1 & F^{J-Q}K^Q\\
+ d_2 & K\\
+ d_2+1,\ldots,n & K^Q B^H .
+\end{array}
+\]
+An exponent gives the number of cards in the run. The counts are legal uniformly for all such $r$ and sufficiently large $n$. Indeed $Q=J/(1+b)-r+O_b(1)$, so both $Q$ and $J-Q$ have positive linear leading terms, as do $H,L$. Also
+\[
+ d_1-L=(h-\alpha s)m+O_b(1+|r|),\qquad
+ h-\alpha s=\frac{b^2}{(1+b)(2+b)^2}>0.
+\]
+By \cite[Lemma~14]{KK}, $B,F$ are best at $c\le d_1$, $F,K$ are best in the strict middle, $K$ is best at $d_2$, and $K,B$ are best above $d_2$. Consequently $S=0$ for this plan.
+
+The function $z$ is nonincreasing and equals $\Delta=bH-(2+b)L$ between its opening blocks. Every card's contribution to $R_z$ is at most $|\Delta|$, including the fractional decision at $d_0$. Thus $R_z\le n(2+b)\norm{\alpha H}$. For the other decision \eqref{zw} gives
+\[
+ w(d_2)=0,\qquad u:=w(d_1)=(2+2b)Q+b-2J=-(2+2b)r+O_b(1).
+\]
+Starting at $d_1$, the values are $u-2i$ for $1\le i\le d_1-L$ ranks to its left, and $u+2i$ for $1\le i\le J-Q$ ranks to its right. Starting at $d_2$, they are $2bi$ on its $Q$ neighboring $K$ ranks to the left and $-2bi$ on its $Q$ neighboring $K$ ranks to the right. These formulas follow from the first-difference identity in Lemma~\ref{location}. On the low opening cards below $L$ the value stays negative, since $d_1-L\gg_b n$ and $u=O_b(\sqrt n)$. On the high opening cards it stays negative after the final $K$ run. The $d_2$ ramps have the required signs. Only one of the two ramps at $d_1$ can have a wrong sign. Including the card $d_1$ gives
+\[
+ R_w\le |u|+\sum_{i\ge1}\pos{|u|-2i}
+ \le |u|+u^2/4\ll_b1+r^2,
+\]
+by integrating the decreasing summand from zero. Combining the two response costs in \eqref{regret} proves the other direction of Theorem~\ref{comparison}.
+
+\section{Small losses and large losses}
+We now take $b$ irrational. Let $p/q$ be a convergent of $\alpha$ and let $Q$ be the next convergent denominator. The letters $q,Q$ in this section always denote denominators. We use the classical inequalities \cite[Chapters X--XI]{HW}
+\begin{equation}\label{cf}
+ \frac{1}{q+Q}<|\delta|<\frac1Q,\qquad \delta=q\alpha-p.
+\end{equation}
+First we prove Theorem~\ref{main}(1). Take $n=1+\lfloor q/s+1/2\rfloor$. Substituting $H=q$ in \eqref{F} gives $F_n=O_b(1)$ since $n\asymp_b q$, $|q-h_n|\le s/2$, and $\norm{\alpha q}\le1/q$. This gives the bounded subsequence. Conversely, $W_1(n)\le A$ implies $F_n\le C_{b,A}$ by Theorem~\ref{comparison}. Some integer $H$ then has $|H-h_n|\le\sqrt{C_{b,A}}$ and $\norm{\alpha H}\le C_{b,A}/n$. For any fixed integer $P\ge1$, the minimum of $\norm{j\alpha}$ over $1\le j\le P$ is positive. Hence any two distinct such counts arising from sufficiently large decks differ by more than $P$. Each count corresponds to at most $1+\floor{2\sqrt{C_{b,A}}/s}$ decks. Up to deck $N$ the counts lie in an interval of length $sN+O_{b,A}(1)$. The upper density of qualifying decks is $O_{b,A}(1/P)$ for every $P$, hence zero.
+
+We adapt the arithmetic argument of \cite{VN} to the center $h_n$ of Kuhn poker. In any block of $q$ consecutive integers $a,\ldots,a+q-1$, the values $\alpha(a+j)$ lie within $1/Q$ modulo one of the translated grid $\alpha a+jp/q$. Some value has distance at most $1/(2q)+1/Q$ from an integer. Taking the block ending at $\floor{h_n}$ gives
+\begin{equation}\label{grid}
+ W_1(n)\ll_b 1+q^2+n/q .
+\end{equation}
+Hold $q$ fixed, divide by $n$, then let $q$ grow. This proves $W_1(n)=o(n)$.
+
+\begin{lemma}\label{scale}
+For every sufficiently late consecutive pair $q,Q$,
+\[
+ \max_{qQ^2\le n\le2qQ^2}W_1(n)\asymp_b Q^2 .
+\]
+\end{lemma}
+\begin{proof}
+For a minimizer $H$ in \eqref{F} and a nearest integer $L$ to $\alpha H$, the identity
+\[
+ q(\alpha H-L)-\delta(H-h_n)=pH-qL+\delta h_n
+\]
+implies $\norm{\delta h_n}\le qF_n/n+\sqrt{F_n}/Q$. Put $N=qQ^2$. The phases $\delta h_n$ have step $s\delta$ tending to zero in absolute value. Across $N\le n\le 2N$ their total change in absolute value is $Ns|\delta|\ge sN/(q+Q)\to\infty$. At some deck they are within one step of a half-integer, so $\norm{\delta h_n}\ge1/4$. There $F_n\ge cQ^2$ for a fixed $c>0$, since $c+\sqrt c<1/4$ for small $c$. Theorem~\ref{comparison} transfers this lower bound to $W_1(n)$ for large $Q$. For the reverse bound use \eqref{grid} at denominator $Q$, with $n\le2qQ^2$ and $q\le Q$.
+\end{proof}
+
+\paragraph{An eight-card example.}
+For $b=\sqrt2$ and $n=8$ the value and the optimal pure guarantee already differ. In the notation of Section~2, $\xi=21-14\sqrt2$ and $\nu=-7+7\sqrt2$ have floors 1 and 2. The value formula of \cite[Theorem~2]{KK} gives
+\[
+ n(n-1)V=-\frac{b(n-1)(bn+2)}{(1+b)(2+b)^2}
+ +\{\xi\}(1-\{\xi\})+b\{\nu\}(1-\{\nu\})=-184+127\sqrt2.
+\]
+Direct enumeration of all $3^8$ plans gives a best summed pure guarantee of $-6$, attained by $F^4K^4$. Thus $W_1(8)=127\sqrt2-178$. The \href{https://github.com/long-mathematics/von-neumann-poker/tree/main/papers/irrational-bet-kuhn/audits}{accompanying checker} computes the terminal payoffs at each responding card, minimizes the two decisions separately, and compares integer pairs representing $a+c\sqrt2$ by squaring integers.
+
+\section{The exponent}
+Let $\omega=\limsup_k\log q_{k+1}/\log q_k$. Take a maximizing deck in Lemma~\ref{scale} from each interval along a subsequence realizing $\omega$. This gives the lower bound $2\omega/(1+2\omega)$ for the limsup in Theorem~\ref{main}(2). The bound is one for infinite $\omega$. For finite $\omega$ take $\tau>\omega$. At large $n$, the first denominator $Q>n^{1/(1+2\tau)}$ and its predecessor $q$ satisfy $Q\le q^\tau\le n^{\tau/(1+2\tau)}$. Applying \eqref{grid} at $Q$ gives $W_1(n)\ll_{b,\tau}n^{2\tau/(1+2\tau)}$. Let $\tau$ decrease to $\omega$. For infinite $\omega$, sublinearity gives the upper bound one.
+
+By \eqref{cf} and Legendre's convergent criterion, $\mu(\alpha)=1+\omega$. Indeed convergents attain the resulting exponents from below, and every reduced approximation with error less than $1/(2q^2)$ is a convergent. The case $\omega=1$ also uses the infinitely many convergents with error less than $1/q^2$. The maps $b\mapsto b/(2+b)$ and $\alpha\mapsto2\alpha/(1-\alpha)$ preserve this exponent. For approximants near a fixed input, the transformed denominators before reduction are comparable to the original denominators and cancellation divides two. The change in error is by bounded positive factors in both directions. This proves the limsup formula, while the bounded subsequence gives the zero liminf.
+
+Finally a uniform bound $W_1(n)\ll_b n^\gamma$ in Lemma~\ref{scale} implies $Q^{2(1-\gamma)}\ll_b q^\gamma$. Conversely assume the denominator bound in Theorem~\ref{main}(3), and take the first $Q>n^{1-\gamma}$. Its predecessor satisfies $q\le n^{1-\gamma}$, so $Q\ll_b n^{\gamma/2}$. Both terms in \eqref{grid} at $Q$ are $O_b(n^\gamma)$. At $\gamma=2/3$ this requires $Q=O_b(q)$, exactly bounded partial quotients. For $\gamma<2/3$ the bound would contradict Lemma~\ref{scale} since $Q\ge q$ (it suffices to check $0\le\gamma<2/3$). This completes Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The exponent describes the largest losses across deck sizes. The comparison in Theorem~\ref{comparison} controls their order up to bet-dependent factors. Identifying all limiting distributions for normalized Kuhn losses requires finer information.
+
+\begin{thebibliography}{9}
+\bibitem{KK} J. Kulhia and J. Kuikanm\"aki, \emph{Kuhn Poker with $n$ Cards and Any Bet Size: The Value and Optimal Play Without Randomisation}, 2026. \url{https://doi.org/10.5281/zenodo.24950569}.
+\bibitem{VN} C. D. Long, \emph{Diophantine growth and empirical distributions of pure-strategy loss in finite poker}, Hexagon preprint 2612.00995v1, 2026. \url{https://hexagonmath.org/2612.00995v1}.
+\bibitem{Rational} C. D. Long, \emph{The cost of deterministic play in finite Kuhn poker at rational bets}, Hexagon preprint 2612.00994v1, 2026. \url{https://hexagonmath.org/2612.00994v1}.
+\bibitem{G} S. Ganzfried, \emph{Human strategic decision making in parametrized games}, Mathematics 10 (2022), 1147. Revised preprint, 2026. \url{https://arxiv.org/abs/2104.14744v5}.
+\bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, sixth edition, Oxford University Press, 2008.
+\end{thebibliography}
+\end{document}

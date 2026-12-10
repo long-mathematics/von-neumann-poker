@@ -5,6 +5,7 @@ PAPER_DIR = papers/diophantine-distributions
 PAPER = poker_diophantine_distribution
 KUHN_DIR = papers/rational-bet-kuhn
 KUHN_PAPER = rational-bet-kuhn
+IRRATIONAL_KUHN = papers/irrational-bet-kuhn/irrational-bet-kuhn
 
 .PHONY: check check-theory check-numerics paper figures
 
@@ -13,6 +14,7 @@ check:
 	$(PYTHON) scripts/check_algebraic_bounds.py
 	$(PYTHON) research/attrition/check_concessions.py
 	$(PYTHON) research/kuhn/check_loss.py
+	$(PYTHON) papers/irrational-bet-kuhn/audits/check_eight_cards.py
 	$(PYTHON) research/kuhn/check_rational_periods.py
 	$(PYTHON) research/kuhn/check_sharp_onsets.py
 	$(PYTHON) research/newman/newman_pure_player1.py
@@ -44,6 +46,8 @@ paper:
 	cp build/paper/$(PAPER).pdf $(PAPER_DIR)/$(PAPER).pdf
 	tectonic --keep-logs --outdir build/paper $(KUHN_DIR)/$(KUHN_PAPER).tex
 	cp build/paper/$(KUHN_PAPER).pdf $(KUHN_DIR)/$(KUHN_PAPER).pdf
+	tectonic --keep-logs --outdir build/paper $(IRRATIONAL_KUHN).tex
+	cp build/paper/irrational-bet-kuhn.pdf $(IRRATIONAL_KUHN).pdf
 
 figures:
 	$(PYTHON) research/quadratic-bets/plot_oscillation.py --output-dir build/figures
