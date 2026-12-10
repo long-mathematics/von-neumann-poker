@@ -15,6 +15,8 @@ The starting point is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-E
 
 ## Conjecture status and sources
 
+The [problem-by-problem index](docs/finite-game-problems.md) follows all 28 numbered von Neumann poker questions back to their sources. It also covers the Chapter 23 follow-ups, both Kuhn loss conjectures, the [finite war of attrition](docs/finite-war-of-attrition.md) and [discrete auctions](docs/discrete-auctions.md). Each entry records the scope of its proof or the unresolved case.
+
 **Literature checked 9 December 2026.** This register covers one-card Kuhn, von Neumann, and Newman poker and their mathematical extensions with dependence, several bets, raises, or additional players. Each entry gives the rules under which its answer holds. “Project proof” means an argument in a linked research draft awaiting independent mathematical review. For open entries, we found no general resolution in the primary literature checked. Kulhia and Kuikanmäki's two problem lists supply the numbering below. [Von Neumann questions, Chapters 2 and 23][vn-source] · [Kuhn questions, §§2, 10 and 12][kuhn-source] · [Authors' verification repository][kk-code]
 
 ### Questions previously resolved by others
