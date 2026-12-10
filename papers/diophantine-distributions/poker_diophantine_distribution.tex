@@ -65,9 +65,15 @@ amount \(b>0\). The second player then folds or calls. The first player's
 net payoff is \(1\) after a fold and \(\pm(1+b)\) after a called bet;
 a checked showdown gives \(\pm1\).
 
-Krityakierne, Thanatipanonda and Zeilberger asked which finite decks
-admit pure equilibria \cite{KTZ}. Kulhia and Kuikanm\"aki derived the
-separate costs of pure play \cite{KK}.
+The one-bet game originates in the analysis of poker by von Neumann
+and Morgenstern \cite[Section~19]{vNM}. Krityakierne, Thanatipanonda
+and Zeilberger asked which finite decks admit pure equilibria
+\cite{KTZ}. Kulhia and Kuikanm\"aki derived the separate costs of
+pure play \cite{KK}. Their Theorem~16 proves that the first player's
+total loss stays bounded exactly for rational bets. For badly
+approximable irrational bets they identified the \(n^{2/3}\) scale.
+Their Section~23.1 asks for the distribution on that scale and for the
+growth at unbounded type.
 
 Let \(V(n)\) be the value with both players unrestricted and \(V_1(n)\)
 the first player's best guaranteed value when his strategy must be pure.
@@ -145,8 +151,9 @@ if \(b\in\Q\). For rational \(b\), the limit is \(\delta_0\).
 For irrational \(b\), the failure of convergence has the following
 more precise form.
 \begin{enumerate}[label=(\alph*)]
-\item If \(\alpha\) has bounded partial quotients, all \(P_N\) have a
-common compact support, but their cluster set contains at least two
+\item If \(\alpha\) has bounded partial quotients, the supports of
+all \(P_N\) lie in a common compact interval. The cluster set of these
+measures contains at least two
 distinct probability measures. The complete cluster set is given in
 Theorem~\ref{thm:cluster}.
 \item For every fixed \(M\ge0\), there is a constant \(C_{b,M}\) such that,
@@ -583,7 +590,11 @@ constants for approximations sufficiently close to $b$.
 The inverse transformation $p/q\mapsto2p/(q-p)$ has the same
 properties near $\alpha\in(0,1)$. Denominator and error
 comparability preserve the supremal approximation exponent,
-proving equality. This establishes the limsup in
+proving equality. They also preserve the uniform lower bound
+\(\inf_{q\ge1}q\|qb\|>0\), since this is a lower bound on
+\(q^2|b-p/q|\) over rational approximants. Thus bounded type
+for the bet \(b\) is equivalent to bounded type for \(\alpha\).
+This establishes the limsup in
 \eqref{eq:main_exponent} in the stated form. The liminf is zero
 by Lemma~\ref{lem:bounded_subsequence} and $W(n)\ge0$.
 \end{proof}
@@ -691,7 +702,11 @@ The limiting cost function is
  \label{eq:lattice-cost}
 \end{equation}
 where $y_+=\max(y,0)$ and $y_-=\max(-y,0)$. All three coefficients
-are positive. We use the usual topology of lattices: convergence means that
+are positive. A related planar lattice representation of a rotation
+sequence appears in Marklof and Str\"ombergsson's proof of the three
+gap theorem \cite{MS}. Here the deck size determines both the diagonal
+scale and a horizontal translation; the observable is the minimum of
+$F$ on the translated lattice. We use the usual topology of lattices: convergence means that
 basis matrices can be chosen to converge to a basis matrix of the limiting
 lattice.
 
@@ -1134,6 +1149,11 @@ Priority comparisons refer to the cited version of \cite{KK}.
 \begin{thebibliography}{9}
 \small
 \setlength{\itemsep}{2pt}
+\bibitem{vNM}
+J. von Neumann and O. Morgenstern,
+\emph{Theory of Games and Economic Behavior},
+Princeton University Press, Princeton, NJ, 1944, Section~19.
+
 \bibitem{KK}
 J. Kulhia and J. Kuikanm\"aki,
 \emph{Solutions to Twenty-Eight Problems on von Neumann Poker},
@@ -1147,6 +1167,12 @@ T. Krityakierne, T. A. Thanatipanonda, and D. Zeilberger,
 \emph{Von Neumann and Newman Pokers with Finite Decks},
 The Mathematical Intelligencer 47 (2025), 314--322.
 \url{https://doi.org/10.1007/s00283-025-10420-2}.
+
+\bibitem{MS}
+J. Marklof and A. Str\"ombergsson,
+The three gap theorem and the space of lattices,
+\emph{American Mathematical Monthly} 124 (2017), 741--745.
+\url{https://doi.org/10.4169/amer.math.monthly.124.8.741}.
 
 \bibitem{HW}
 G. H. Hardy and E. M. Wright,

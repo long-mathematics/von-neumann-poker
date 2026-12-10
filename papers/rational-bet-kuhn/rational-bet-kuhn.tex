@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cost of deterministic play in finite Kuhn poker at rational bets},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\fracpart}[1]{\{#1\}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ord}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathrm B}
+\newcommand{\F}{\mathrm F}
+\newcommand{\K}{\mathrm K}
+\newcommand{\opt}{^{*}}
+\title{The cost of deterministic play in finite Kuhn poker at rational bets}
+\author{Christopher D. Long}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In two-player Kuhn poker with $n$ distinct cards, how much does a player lose by committing to a deterministic strategy? Kulhia and Kuikanm\"aki conjectured that, at every positive rational bet, the first player's loss summed over the ordered deals is eventually periodic, and the second player's is eventually affine on prescribed residue classes. We prove both conjectures with their proposed moduli. For the first player, bounded loss forces an exact balance between high and low opening bets. Sorting the remaining actions leaves a finite set of strategies up to translation. For the second player, two integer counts suffice, and a lower bound confines optimal counts to a fixed neighborhood of their equilibrium values. At a two-chip bet all twelve first-player constants and all six second-player lines hold on every deck with at least three cards. Twelve is the least period for the first player.
+\end{abstract}
+
+\section{The game and the result}
+
+Each player antes one chip and receives one card from the ranks $1,\dots,n$, dealt uniformly without replacement, with $n\ge3$. Player 1 opens for a fixed $b>0$ or checks. An opening bet can be called or folded to. Following a check, Player 2 may check to showdown or bet the same $b$; Player 1 may call or fold. Net payoffs are $\pm1$ on an uncalled bet or an unbet showdown and $\pm(1+b)$ on a called bet. The higher card wins a showdown. Kuhn solved the three-card, one-chip game \cite{kuhn}. Ganzfried studied larger decks \cite{ganzfried}. Kulhia and Kuikanm\"aki obtained the mixed value at large decks for every bet and computed the two players' pure losses for bet one \cite{kk}.
+
+Let $V$ be the per-deal value to Player 1. Let $V_1$ be his best guarantee when he must use a pure plan, and let $V_2=\min_{y\text{ pure}}\max_x u(x,y)$, where $u$ is Player 1's expected payoff. Only the indicated player is restricted. Write
+\[
+ M=n(n-1)V,\qquad W_1=n(n-1)(V-V_1),\qquad W_2=n(n-1)(V_2-V).
+\]
+The sums count both possible orders of each pair of distinct ranks. Define
+\begin{equation}\label{thresholds}
+ g=\frac b{2+b},\quad h=\frac g{1+b},\quad k=\frac b{1+b},\quad
+ e=2k-g,\quad a=g(1-e).
+\end{equation}
+For rational $b>0$, let $L$ be the least common denominator of $a,h,g,k,e$, and $D_2$ the least common denominator of $h,1-k$. These are the periods proposed in \cite[Conjectures 28 and 29]{kk}.
+
+\begin{theorem}\label{main}
+For every rational $b>0$, the following hold.
+\begin{enumerate}
+\item On each residue class modulo $L$, $W_1(n)$ is eventually constant.
+\item On each residue class modulo $D_2$, $W_2(n)$ is eventually affine in $n$. Its slope is strictly positive except on the class of $1$, where the loss eventually vanishes.
+\end{enumerate}
+The coefficients and the least deck from which each formula holds permanently on its class are effectively computable.
+\end{theorem}
+
+\begin{theorem}\label{two}
+At $b=2$, the following formulas hold for every $n\ge3$. In the first column $r=n\bmod 6$; the two entries for $W_1$ distinguish the two classes modulo twelve. The least period of $W_1$ is twelve.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$r$ & $W_1$ if $n\equiv r\ (12)$ & $W_1$ if $n\equiv r+6\ (12)$ & $W_2$\\
+\midrule
+0 & $2/3$ & $5/3$ & $n/6-2/3$\\
+1 & $0$ & $0$ & $0$\\
+2 & $1/3$ & $4/3$ & $n/6+4/3$\\
+3 & $0$ & $2$ & $n/3-1$\\
+4 & $1$ & $0$ & $n/2+1$\\
+5 & $2/3$ & $2/3$ & $n/3-1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+Kulhia and Kuikanm\"aki gave this table for $3\le n\le72$ by dynamic programming \cite[Table 5]{kk}. The arguments below extend the formulas beyond every finite enumeration. Section~\ref{twosection} gives a short unrestricted lower bound for Player 1 and a finite arithmetic certificate for Player 2. Our only game-theoretic inputs from \cite{kk} are their large-deck mixed equilibrium and their bounds on pure losses, stated next. We give the localization and reductions for arbitrary pure strategies.
+
+\section{Equilibrium input and cardwise payoffs}\label{input}
+
+Put $m=n-1$, $\mu=hm$, $\nu=(1-k)m$ and $\lambda=\mu+\nu=(1-g)m$. Define
+\[
+ d_1=1+\floor{\mu},\quad d_0=n-\floor{\lambda},\quad d_2=n-\floor{\nu},
+ \qquad \phi=\fracpart{\mu},\quad\psi=\fracpart{\nu}.
+\]
+For $n\ge n_0=\max(4+b+2/b,\ 3+3b/2+b^2/4)$, the following optimal defense $y\opt$ and value are due to \cite[Theorem 2]{kk}. Against an opening it calls with the top $\lambda$ ranks. After a check it bets with the bottom $\mu$ and top $\nu$ ranks. A fractional rank contributes precisely its fractional probability. Moreover,
+\begin{equation}\label{mixed}
+ M=-\frac{b(n-1)(bn+2)}{(1+b)(2+b)^2}+\phi(1-\phi)+b\psi(1-\psi).
+\end{equation}
+We use \cite[Theorem 27]{kk} in the following form: for fixed positive rational $b$, $W_1\le C_b$ and $W_2\le n\max(2,b)$ for all sufficiently large $n$, with explicit $C_b$ and starting deck. Specifically if $b=p/q$ in lowest terms and $A=(p+q)/\gcd(p,2)$, one can take $C_b=(2+b)^2/16+(2+b)/2+bA^2/4+bA$.
+
+Encode a pure plan of Player 1 by a word on $\B,\F,\K$, respectively open, check-fold, check-call, in increasing rank order. For a letter $X$ let $X^-(d),X^+(d)$ count its ranks strictly below and above $d$, and write $X(d)$ for its indicator. At opponent rank $d$ the changes in Player 1's summed payoff due to a call or a bet after a check are respectively
+\begin{equation}\label{zw}
+ z(d)=bB^+(d)-(2+b)B^-(d),\qquad
+ w(d)=b(K^+(d)-K^-(d))-2F^+(d).
+\end{equation}
+Here and below a count such as $B^+$ refers to the corresponding letter $\B$. Each identity follows by subtracting the baseline response (fold or check) on each deal. In particular
+\begin{align}
+ z(d+1)-z(d)&=-(2+b)B(d)-bB(d+1),\label{incr}\\
+ w(d+1)-w(d)&=2F(d+1)-b(K(d)+K(d+1)).\notag
+\end{align}
+For $t\in[0,1]$ put $\ell(t,u)=t\pos{u}+(1-t)\pos{-u}$, where $\pos{s}=\max(s,0)$. If $\gamma_d,\eta_d$ are the two response probabilities of $y\opt$, the loss of a pure plan $x$ is
+\begin{equation}\label{regret}
+ E(x)=S+\sum_d\ell(\gamma_d,z(d))+\sum_d\ell(\eta_d,w(d))=:S+R_z+R_w .
+\end{equation}
+Indeed $S$ is the sum over Player 1's ranks of his deficit from a best action against $y\opt$. Its best-response return equals $M$. At each opponent rank a best reply to $x$ then replaces a randomized action of $y\opt$ by the sign-minimizing deterministic action in each of the two branches. This yields the two sums independently.
+
+Here are the cardwise deficits needed for $S$. Omitting the two boundary ranks, the tied maximizing pairs against $y\opt$ are $\B,\F$ for $c<d_1$, $\F,\K$ for $d_1<c<d_2$, and $\K,\B$ for $c>d_2$. The remaining action's deficit is
+\begin{equation}\label{gaps}
+\begin{cases}
+(2+2b)(\mu-c)+(2+b),&c<d_1,\\
+2(c-1-\mu),&d_1<c<d_0,\\
+b\floor{\lambda}-2\mu,&c=d_0,\\
+b(1+2(n-c)-2\nu),&d_0<c<d_2,\\
+(2+2b)(\nu-(n-c))-(2+b),&c>d_2 .
+\end{cases}
+\end{equation}
+At $d_1$ the only possibly positive deficit is $(2+b)\phi$ for $\K$. At $d_2$, $\K$ is best, $\B$ costs $b(1-\psi)$ and $\F$ costs $b\psi$. For example, if $A(c)=\sum_{d<c}\eta_d$, the return from check-fold minus the checked showdown is $-2A(c)$, and that from check-call is $b(A(c)+A(c+1)-\lambda)$. Opening instead earns $2(n-c)+b\sum_{d<c}\gamma_d-(2+b)\sum_{d>c}\gamma_d$ above showdown. Substituting the three cutoff counts gives \eqref{gaps}, as in \cite[Lemmas 1 and 14]{kk}. All formulas in this paragraph hold for the large-deck range used below, in which $d_1<d_0<d_2$.
+
+\section{Localization for the first player}\label{first}
+
+We fix $b=p/q$ in lowest terms and consider a minimizing word with $E(x)\le C_b$. Constants in this section depend on $b$ alone. A window is an interval of integer ranks, endpoints included.
+
+\begin{lemma}\label{localone}
+There are disjoint windows of a fixed radius $R$ about $d_1,d_2$ such that, for all sufficiently large decks, the three intervals outside them admit only $\B,\F$; $\F,\K$; and $\K,\B$, respectively, in any minimizing word. If $P,H$ count its opening bets strictly below and above $d_0$, then
+\[
+ bH=(2+b)P,\qquad R_z=0.
+\]
+A minimizer can be chosen to have the three outer-window intervals sorted in the orders $\B\F,\F\K,\K\B$, with either letter repeated any number of times.
+\end{lemma}
+\begin{proof}
+In \eqref{gaps}, the low and high deficits and the two middle flanks grow at least linearly in distance from their respective nearest outer boundaries, up to a fixed additive constant. The exceptional middle rank $d_0$ has deficit $b\floor{\lambda}-2\mu=2(g-h)m+O_b(1)$. Choose integer $R>2+(C_b+2+2b)/\min(2,b)$ and take $n$ sufficiently large. Any excluded action outside the windows then costs more than $C_b$ in $S$ alone. All remaining actions there cost zero.
+
+The central interval contains at least $\epsilon_b n$ strict ranks on each side of $d_0$ for some $\epsilon_b>0$, since $h<g<k$. It has no openings. Throughout this interval $z=bH-(2+b)P$. The defense folds strictly below $d_0$ and calls strictly above it. The larger of the two wrong-sign costs in \eqref{regret} is therefore at least $\epsilon_b n|z|$. Because $z\in q^{-1}\ord$, for sufficiently large $n$ this forces $z=0$. Monotonicity in \eqref{incr} then gives $R_z=0$ everywhere, including the fractional card at $d_0$.
+
+An adjacent swap changes $w$ only at the swapped ranks. Directly from \eqref{zw}, the changes there, listed from left to right, are $(-2,0)$ for $\F\B\to\B\F$, $(b+2,b)$ for $\K\F\to\F\K$, and $(-b,-b)$ for $\B\K\to\K\B$. In the two outer intervals $\eta_d=1$, so decreases improve the wrong-sign cost. In the central interval $\eta_d=0$, so increases improve it. Sorting within each interval preserves $P,H$ and $S$ and cannot increase $R_w$.
+\end{proof}
+
+\begin{lemma}\label{templates}
+On each class modulo $L$, a finite collection of sorted words, specified by two fixed window words and six affine run lengths, contains a minimizer at every sufficiently large deck. Every member is then feasible and has loss independent of deck size on the class.
+\end{lemma}
+\begin{proof}
+Record both window words and the two numbers $w_i=w(d_i)$. The latter belong to $q^{-1}\ord$ and satisfy $|w_i|\le C_b+2+2b$. In fact the strict left and right neighbors of each $d_i$ have opposite prescribed responses, so one gives $w\le C_b$ and the other $w\ge-C_b$. Use the increment bound in \eqref{incr} to return one step to the anchor. Thus only finitely many records are possible.
+
+Let $M_0$ be the length of the ordinary middle interval, $U$ its number of $\K$ letters and $Q$ the number of $\K$ letters in the ordinary high interval. The window words determine constants $t_1,t_2$ for which
+\begin{equation}\label{anchors}
+ w_1=(b+2)U+bQ-2M_0+t_1,\qquad
+ w_2=b(Q-U)+t_2 .
+\end{equation}
+Indeed count the $\K$'s above and below each anchor and the $\F$'s above it in \eqref{zw}. The low ordinary interval has no $\K$, and the high ordinary interval has no $\F$. For each of the finitely many window letters add $b$ for $\K$ above, $-b$ for $\K$ below and $-2$ for $\F$ above; these are exactly the constants. The system is invertible since $b(2+2b)>0$. The upper interval length minus $Q$, plus upper-window openings, gives $H$. Then $P=gH$ determines the low ordinary opening count after subtracting lower-window openings. This reconstructs all three sorted intervals from the record.
+
+Under $n\mapsto n+L$, $d_1$ and $d_2$ shift by $hL$ and $kL$, and $M_0$ increases by $(k-h)L=gL$. Equation \eqref{anchors} increases $U,Q$ by $hL$. Reading the two runs in each interval in increasing order, the six increments are consequently $L$ times
+\begin{equation}\label{increments}
+        a,\quad h-a,\quad g-h,\quad k-g,\quad e-k,\quad 1-e .
+\end{equation}
+For example $H$ increases by $(1-k-h)L=(1-e)L$, and $g(1-e)=a$. The six numbers in \eqref{increments} are strictly positive, and their products with $L$ are integers. Discard records giving noninteger counts. Every remaining record yields feasible counts once $n$ is sufficiently large in the class, and the constructed word realizes its prescribed anchors and opening balance. The list contains all minimizing sorted words on that tail.
+
+For a fixed record, the deficits at fixed offsets from the two anchors are constant on the class by \eqref{gaps} and the two boundary formulas. Elsewhere $S$ vanishes. The anchor values, the neighboring increments through each window, and the two fractional decisions there are all fixed. In the long $\F$ runs next to the lower window $w$ increases by $2$ per rank; in the long $\K$ runs next to the upper window it decreases by $2b$ per rank. Consequently the wrong-sign costs in the four runs vanish beyond a fixed distance from their respective near window edges. To see that no new costs arise at their far edges, move from the lower window into the low $\F$ tail: the values become arbitrarily negative. The single transition to the low $\B$ plateau has bounded increment, and the plateau has increment zero. From the upper window into the high $\K$ tail the values also become arbitrarily negative and remain so on the high $\B$ plateau. In the middle the values grow positive from both windows toward the $\F\K$ transition, where the single increment is again bounded. This proves that $R_w$ is a fixed finite sum. The equality $R_z=0$ follows from the balance as in Lemma~\ref{localone}.
+\end{proof}
+
+Taking the minimum over the finite list proves Theorem~\ref{main}(1). The argument is effective. The localization threshold can be found on each class by checking that the $d_0$ deficit exceeds $C_b$ and that each strict side of $d_0$ in the ordinary middle has more than $qC_b$ ranks. Both inequalities persist. Each anchor and window record is finite and explicit. One can extend the four adjacent runs until their strict signs have a margin exceeding $2+2b$ at the far transition. Their lengths then increase while the near-window values stay fixed. This gives a computable starting deck for constancy. The finite prefix can be checked by enumerating all $3^n$ pure words and computing the finite mixed value by rational linear programming. The last exceptional deck on each class determines its least onset. This is an algorithmic conclusion; its running time need not be small.
+
+\section{An exact reduction for the second player}\label{second}
+
+For a pure defense write $C$ for its number of calls and $T$ for the number of bets after a check. Let $J(T)$ be the least value at an integer $j$ of $\max(-2j,b(2j-T))$. The minimizing $j$ is among $i,i+1$ where $i=\floor{bT/(2+2b)}$. Define
+\[
+ A=\max(2n-(2+b)C,2),\qquad D=b(\max(C,T)-1).
+\]
+
+\begin{lemma}\label{envelope}
+At fixed $C,T$ a single pure defense minimizes the first player's best return at every rank simultaneously. Its best return above the checked showdown at rank $c$ is
+\begin{equation}\label{planes}
+ Y(c;C,T)=\max\{A-2c,\ J(T),\ D-2b(n-c)\}.
+\end{equation}
+Hence the best pure defense is found by minimizing $\sum_{c=1}^n Y(c;C,T)$ over $0\le C,T\le n$.
+\end{lemma}
+\begin{proof}
+Moving calls to the highest $C$ ranks weakly decreases every opening payoff: their marginal contributions at a fixed opening card are $b,0,-(2+b)$ as the calling rank crosses it. For these top calls the opening gain above showdown is the maximum of $2(n-c)-(2+b)C$ and $b(C-1)-2b(n-c)$. The former applies for $C\le n-c$ and the latter for $C\ge n-c+1$.
+
+For the betting set let $s(c)$ count its cards strictly below $c$. The best checking payoff above showdown is
+\[
+ \max\{-2s(c),\ b(s(c)+s(c+1)-T)\}.
+\]
+If $T>0$, hold the $(i+1)$-st betting card fixed at rank $t$. Below $t$ the first term dominates: either $s(c)<i$, or $s(c)=i$ and $c$ is not a betting card. Above $t$ the second dominates since $s(c)\ge i+1$. Move the preceding $i$ bets to the bottom and the later $T-i-1$ bets to the top. The counts weakly increase below $t$ and weakly decrease above it, improving all affected checking payoffs for the defender. At the pivot the counts stay unchanged.
+
+In the remaining gap the payoffs before the pivot, at it, and after it are respectively $u=-2i$, $\max(u,v-b)$, and $v=b(2i+2-T)$. The middle value is between $u$ and $v$. When $u\le v$, slide the pivot to the top block, and otherwise slide it to the bottom block. This weakly decreases each rank's payoff and makes the ordinary gap value $\min(u,v)=J(T)$. For the equality, intersect the two lines defining $J$ at $bT/(2+2b)$ and evaluate at its two adjacent integers.
+
+For precision, the resulting checking payoff is the maximum of the three lines $-2(c-1)$, $J(T)$ and $b(T-1)-2b(n-c)$. On ordinary bottom betting cards the first is the attained check-fold payoff; on ordinary top betting cards the last is the attained check-call payoff. Each bounds the respective action from below everywhere, since $s(c)\le c-1$ and at most $n-c$ bets lie above $c$. The gap has payoff $J(T)$. Values on bottom betting cards decrease toward the gap, and on top betting cards increase away from it. At the movable pivot, if placed at the bottom its payoff is $u=J(T)$ or the bottom line $u$ with $v=J(T)<u$; if placed at the top its payoff is $\max(J(T),v-b)$ with $v-b$ the top line there. These comparisons apply also to adjacent blocks. For $T=0$ the checking payoff is identically zero and the formula remains valid. Including the opening lines gives \eqref{planes}. The recoverable showdown baseline sums to zero over all ranks.
+\end{proof}
+
+\begin{lemma}\label{box}
+Write $s=\floor\mu$, $v=\floor\nu$, $u=n-s-v$, $x=C-\lambda$, $z=C-T$, $\alpha=bv-ku$, $\delta=ku$, and $\epsilon(T)=J(T)+kT$. For all large $n$, if $E=\sum_cY(c;C,T)-M$, then
+\begin{align}
+ E\ \ge\ &-2\phi-b\psi+u\epsilon(T)
+       +\alpha\pos{x}+((2+b)s-\alpha)\pos{-x}\notag\\
+ &+\delta\pos{z}+(bv-\delta)\pos{-z}.\label{boxeq}
+\end{align}
+The four coefficients of the positive parts are bounded below by a positive multiple of $n$. Also, $\epsilon(T)\ge0$, with equality exactly when $bT/(2+2b)$ is an integer.
+\end{lemma}
+\begin{proof}
+The real minimum of $\max(-2j,b(2j-T))$ is $-kT$, attained only at $j=bT/(2+2b)$. For the other terms in \eqref{boxeq}, select the decreasing line in \eqref{planes} on the first $s$ ranks, the constant on the middle $u$, and the increasing line on the last $v$. Compare with the three baseline returns $2-2c$, $-2\mu$, $b(\lambda-1)-2b(n-c)$ on those same regions. By the equilibrium return formulas of Section~\ref{input}, the baseline sum is $M-2\phi-b\psi$: the two missing amounts are at $d_1=s+1$ and $d_2=n-v$, respectively. Indeed the maximized low return there is $-2s$ and the maximized high-boundary return is $-2\mu+b\psi$.
+
+The selected pieces exceed baseline by $(2+b)\pos{-x}$, by $\epsilon(T)-k(x-z)$ since $k\lambda=2\mu$, and by $bx+b\pos{-z}$, respectively. Multiplication by $s,u,v$ and collection of terms gives the bound. As $n\to\infty$, $(s,u,v)/n\to(h,g,1-k)$. Using $b(1-k)=(2+b)h=k$, the four coefficients divided by $n$ tend in order to $k(1-g),kg,kg,k(1-g)$, all positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(2)]
+Fix a residue modulo $d=D_2$ and consider the offsets $(x,z)$ of a minimizing defense. By Lemma~\ref{box} and the large-deck bound $W_2\le n\max(2,b)$, they are bounded. Since $\lambda$ changes by $(1-g)d$ under $n\mapsto n+d$, all offsets belong to a fixed finite subset of translates of $\ord^2$. Each such pair gives integral $C,T$ and is feasible on a tail since $0<1-g<1$.
+
+For any fixed pair in this set, increasing $n$ by $d$ increases both $C,T$ by $(1-g)d$ and increases $i$ by $hd$, all integral. Consequently $A$ is unchanged, $D$ increases by $b(1-g)d$, and $J$ decreases by $2hd$ (both candidate heights shift equally). Let
+\[
+ l=\floor{(A-J)/2},\qquad j=1+\floor{(D-J)/(2b)} .
+\]
+These lengths increase by $hd,(1-k)d$, respectively. For sufficiently large $n$ both are nonnegative and $l+j\le n$, since their combined slope is $1-g<1$. The two sets of ranks where an outer line can exceed the middle line are then disjoint. Including any zero excess at an endpoint, the total is
+\begin{equation}\label{ramps}
+ nJ+l(A-J)-l(l+1)+j(D-J)-bj(j-1).
+\end{equation}
+It is quadratic or lower in the number of periods. The mixed value \eqref{mixed} is also quadratic on the class. Their difference is $O_b(n)$ for each fixed offset pair: the pure strategy in Lemma~\ref{envelope} differs from $y\opt$ in calls or bets on only boundedly many ranks, since $C-\lambda,T-\lambda$ are fixed and the lower bet count is $bT/(2+2b)+O(1)=\mu+O(1)$. On each Player 1 rank this changes any action payoff by $O_b(1)$. Thus the difference in question is affine. The minimum of finitely many affine functions is eventually affine.
+
+If one of these functions has slope zero, dividing \eqref{boxeq} by $n$ first forces $x=z=0$. Then $C=T=\lambda$ is integral. The remainder $\epsilon(T)$ is constant on the class, because $k(1-g)=2h$. The positive middle proportion $g$ forces $\epsilon(T)=0$. Thus $\mu=b\lambda/(2+2b)$ and $\nu=\lambda-\mu$ are both integers. This is equivalent to $n\equiv1\bmod d$. On that class $y\opt$ is pure. On every other class every candidate has strictly positive slope, so their eventually selected minimum does as well.
+
+For effectivity choose $\rho=\frac12\min(kg,k(1-g))$. On the class the four coefficients in \eqref{boxeq} are affine. Advance past $n_0$ to a deck $N$ where all exceed $\rho N$; the inequalities then persist by their slopes. All minimizing pairs satisfy
+\[
+ |x|+|z|\le (\max(2,b)+(2+b)/N)/\rho .
+\]
+Enumerate these rational offsets and, for each, advance to the first common deck on the class where $C,T\in[0,n]$, $l,j\ge0$ and $l+j\le n$. The linear increments just established show that the search terminates and the inequalities persist. Evaluate \eqref{ramps} at two successive points to recover each exact line. Take the smallest slope and then smallest intercept; intersections with all other lines give a computable common starting point. Direct enumeration of $C,T$ and rational mixed-value computation on the remaining finite prefix give the least onset. This completes Theorem~\ref{main}.
+\end{proof}
+
+\section{The two-chip formula on every deck}\label{twosection}
+
+Now $b=2$, so $h=1/6$, $g=1/2$, $k=2/3$, $L=12$ and $D_2=6$. For $n\ge7$, \eqref{mixed} gives
+\begin{equation}\label{m2}
+ M_n=-(n^2-1)/12+\phi(1-\phi)+2\psi(1-\psi).
+\end{equation}
+This formula also holds for $3\le n\le6$. Table~\ref{certs} gives exact mixed equilibria certifying it there. For a direct check, for each rank $c$ add the three gains above checked showdown from Section~\ref{input}, weighted by that rank's own action probabilities, to compute the strategy's return. Maximizing the three gains instead gives Player 2's guarantee for that rank; minimizing the two responses in \eqref{zw} gives Player 1's guarantee. Both summed guarantees equal the last column.
+
+\begin{table}[htbp]
+\centering
+{\small\begin{tabular}{c@{\quad}llllr}
+\toprule
+$n$ & opening & check-call & call opening & bet after check & $M_n$\\
+\midrule
+3 & $0,0,0$ & $0,0,12$ & $0,0,12$ & $0,0,12$ & $0$\\
+4 & $6,0,0,12$ & $0,0,12,0$ & $0,0,6,12$ & $6,0,0,12$ & $-1$\\
+5 & $4,0,0,0,8$ & $0,0,4,12,4$ & $0,2,0,10,12$ & $8,0,0,4,12$ & $-4/3$\\
+6 & $2,0,0,0,0,4$ & $0,0,0,8,12,8$ & $0,1,0,5,12,12$ & $10,0,0,0,8,12$ & $-7/3$\\
+\bottomrule
+\end{tabular}}
+\caption{Multiply each displayed action vector by $1/12$. The first two columns of probabilities specify Player 1's unconditional action weights at each rank.}\label{certs}
+\end{table}
+
+\subsection{First-player witnesses and unrestricted optimality}
+
+Use a word $\B^p\F^f\K^j\B^H$ with $H=2p$ and $t=f-j\ge0$. Its summed guarantee is
+\begin{equation}\label{witness}
+       G=-3p^2-p-t(t-1)-2\floor{j^2/4}.
+\end{equation}
+Indeed, first let Player 2 fold to all openings and check after each check. Each opening at $c$ adds $2(n-c)$ above showdown. Calling gains $z=2B^+-4B^-$ to Player 1, positive on the low bets when present, zero between the opening blocks, and $4-6i$ on the $i$th high bet. Summing the baseline and $\min(z,0)$ gives $2pn-p(p+1)-2H^2$. For the other branch the $w$ values in the four blocks are, successively, $-2t,\ 2(i-t),\ 2(j+1-2i),\ -2j$, with $i$ starting at 1 inside a block. Their negative contributions total $-2pt-t(t-1)-2\floor{j^2/4}-2jH$. Using $n=3p+2j+t$ proves \eqref{witness}.
+
+Choose the following seeds and, for every further twelve cards, add $(1,5,4,2)$ to $(p,f,j,H)$.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ n&3&4&5&6&7&8&9&10&11&12&13&14\\ \hline
+ p&0&0&0&0&0&0&0&1&1&1&1&1\\
+ f&2&2&3&3&4&5&5&4&5&5&6&6\\
+ j&1&2&2&3&3&3&4&3&3&4&4&5
+\end{array}
+\]
+All are legal and $t$ increases by one each period. Equation \eqref{witness} gives the twelve guarantees $0,-2,-2,-4,-4,-6,-8,-8,-10,-12,-14,-16$. Under $n\mapsto n+12$, $G$ changes by $-6p-4j-2t-12=-2n-12$, exactly the change in \eqref{m2}. Hence the losses of these words are the claimed constants on their entire classes.
+
+At bet two each terminal outcome is odd, and $n(n-1)$ is even. A pure plan has a deterministic minimizing reply, so its summed guarantee is even. On eleven classes the words have loss strictly below two: the next possible guarantee exceeds the mixed value. On the remaining class $n=12s+9$ an improvement would require a pure optimum. Here $d_1=2s+2$, $d_2=8s+7$, and both post-check mixing probabilities are strictly fractional. With zero loss the action restrictions in Section~\ref{input} must hold at every rank: through $d_1$ use only $\B,\F$, strictly between $d_1,d_2$ only $\F,\K$, at $d_2$ use $\K$, and above it only $\K,\B$. The central interval includes a card at which $y\opt$ folds surely and one at which it calls surely (already at $s=0$), so \eqref{regret} and the constancy of $z$ there force $H=2P$. Here $P,H$ count low and high openings.
+
+Let $U,Q$ count check-calls strictly between and strictly above the two post-check boundaries. The middle contains $6s+4$ ranks. Fractional mixing requires $w(d_1)=w(d_2)=0$, hence
+\[
+ Q-U=0,\qquad 2U+Q+1-(6s+4)=0 .
+\]
+It follows that $U=Q=2s+1$. Of the $4s+2$ ranks above $d_2$, an odd number $2s+1$ must therefore open, contradicting $H=2P$. This excludes every pure optimum on the last class. The value at residue 0 differs from the values at residues 4 and 6. A sequence of period twelve possessing any other eventual period also has their greatest common divisor as a period on the tail (by translation and B\'ezout's identity). Every proper divisor of twelve divides four or six. Thus twelve is least.
+
+\subsection{Second-player certificate}
+
+Write $H_r(n)$ for the proposed $W_2$ line in Theorem~\ref{two}, $r=n\bmod6$. A finite exact check of \eqref{planes} gives $W_2(n)=H_r(n)$ on $3\le n\le72$. To prove that no later deck is exceptional, start on the six decks $N=73,\ldots,78$. The four coefficients of the offset penalties in \eqref{boxeq} are at least $N/4$ on these decks and all increase by two when six cards are added. Dropping the rounding term and using $2\phi+2\psi\le4$ gives
+\[
+ E\ge \tfrac n4(|x|+|z|)-4
+\]
+on their progressions. Since $H_r(n)\le n/2+2$, any strategy attaining or improving the proposed line must satisfy $|x|+|z|\le2+24/n<3$. It suffices to include the slightly larger box $|x|,|z|\le3$.
+
+At $N$ all box candidates have $l,j\ge0$ and $l+j\le N$ for the lengths in \eqref{ramps}. Under a six-card increase their counts $C,T$ increase by three, $A$ stays fixed, $J$ decreases by two and $D$ increases by six. Thus $l,j$ increase by one and two, and separation persists. Each candidate's excess above $H_r$ is then affine, by \eqref{ramps} and the cancellation proved in Section~\ref{second}. It suffices to check a nonnegative initial excess and increment for every candidate, and zero in both places for a witness. The following are witnesses as offsets $x=C-(N-1)/2$, $z=C-T$.
+\[
+\begin{array}{c|rrrrrr}
+N&73&74&75&76&77&78\\ \hline
+\text{number of candidates}&49&42&49&42&49&42\\
+x&0&-1/2&0&-1/2&1&1/2\\
+z&0&0&0&0&0&0
+\end{array}
+\]
+The appendix gives all loops for these finite checks. This proves Theorem~\ref{two}.
+
+\section*{Acknowledgments}
+Kulhia and Kuikanm\"aki supplied the conjectures, the mixed-equilibrium formulas and the numerical two-chip predictions. This research and manuscript were prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{kuhn}
+H.~W. Kuhn, A simplified two-person poker, in H.~W. Kuhn and A.~W. Tucker (eds.),
+\emph{Contributions to the Theory of Games}, vol.~I, Annals of Mathematics Studies 24,
+Princeton University Press, 1950, 97--103.
+\href{https://sites.math.rutgers.edu/~zeilberg/akherim/PokerPapers/Kuhn1951.pdf}{Scanned original}.
+
+\bibitem{ganzfried}
+S. Ganzfried, Human strategic decision making in parametrized games,
+\emph{Mathematics} \textbf{10} (2022), 1147.
+\href{https://doi.org/10.3390/math10071147}{doi:10.3390/math10071147}.
+Revised preprint, 24 March 2026, \S6.2 and Appendix~C,
+\href{https://arxiv.org/abs/2104.14744v5}{arXiv:2104.14744v5}.
+
+\bibitem{kk}
+J. Kulhia and J. Kuikanm\"aki, \emph{Kuhn poker with $n$ cards and any bet size:
+the value and optimal play without randomisation}, preprint, 7 December 2026.
+\href{https://doi.org/10.5281/zenodo.24950569}{doi:10.5281/zenodo.24950569}.
+\href{https://github.com/jaakkokulhia/game-theory-pack/tree/main/kuhn}{Programs and Lean proofs}.
+\end{thebibliography}
+
+\appendix
+\section{Finite arithmetic for the six second-player lines}\label{appendix}
+
+This Python 3 listing uses only integer sums and exact fractions. The small-deck guarantees in Table~\ref{certs} justify the use of \eqref{m2} below seven cards. In the tail calculation \texttt{total} evaluates \eqref{planes} directly. The two comparisons per candidate certify a whole progression by the preceding affine argument.
+
+{\small
+\begin{verbatim}
+from fractions import Fraction as Q
+from math import floor, ceil
+
+rates = [(Q(1,6),-Q(2,3)), (0,0), (Q(1,6),Q(4,3)),
+         (Q(1,3),-1), (Q(1,2),1), (Q(1,3),-Q(1,3))]
+
+def mixed(n):
+    f, p = Q((n-1)%6,6), Q((n-1)%3,3)
+    return -Q(n*n-1,12) + f*(1-f) + 2*p*(1-p)
+
+def target(n):
+    rate, intercept = rates[n%6]
+    return rate*n + intercept
+
+def planes(n,C,T):
+    i = T//3
+    J = min(max(-2*t,2*(2*t-T)) for t in (i,i+1))
+    return max(2*n-4*C,2), J, 2*(max(C,T)-1)
+
+def total(n,C,T):
+    A,J,D = planes(n,C,T)
+    return sum(max(A-2*c,J,D-4*(n-c)) for c in range(1,n+1))
+
+for n in range(3,73):
+    best = min(total(n,C,T) for C in range(n+1) for T in range(n+1))
+    assert best-mixed(n) == target(n)
+
+witness = (0,-Q(1,2),0,-Q(1,2),1,Q(1,2))
+for N in range(73,79):
+    s,v = (N-1)//6, (N-1)//3
+    u = N-s-v
+    alpha,delta = 2*v-Q(2*u,3), Q(2*u,3)
+    assert min(alpha,4*s-alpha,delta,2*v-delta) >= Q(N,4)
+    center = Q(N-1,2)
+    found = False
+    for C in range(ceil(center-3),floor(center+3)+1):
+        for T in range(C-3,C+4):
+            assert 0 <= min(C,T) <= max(C,T) <= N
+            A,J,D = planes(N,C,T)
+            l,j = (A-J)//2, 1+(D-J)//4
+            assert min(l,j) >= 0 and l+j <= N
+            E0 = total(N,C,T)-mixed(N)-target(N)
+            E1 = total(N+6,C+3,T+3)-mixed(N+6)-target(N+6)
+            assert 0 <= E0 <= E1
+            if C-center == witness[N-73] and C == T:
+                found = E0 == E1 == 0
+    assert found
+\end{verbatim}
+}
+\end{document}
