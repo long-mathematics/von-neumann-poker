@@ -14,7 +14,7 @@ The finite-game inputs are Theorem 15 and Lemma 27 of Kulhia and Kuikanmäki, *S
 - [Source identities, localization, and quantitative escape](audits/audit_escape_source.md).
 - [Bounded-type distribution, Fourier averaging, and geometry](audits/audit_bounded_distribution.md).
 
-The audits preceded the final integration. Suggestions described as optional in those reports—using the exponent of the bet itself, quantitative escape, and the common small tail—were incorporated into the final paper. The public source adds author metadata and otherwise retains the audited mathematical text. See [provenance](../../docs/provenance.md) and the [verification record](../../docs/verification.json).
+The audits preceded the final integration. Suggestions described as optional in those reports—using the exponent of the bet itself, quantitative escape, and the common small tail—were incorporated into the final paper. The public manuscript includes author metadata and credits the finite-deck experiments of Krityakierne, Thanatipanonda and Zeilberger. The audits were internal project reviews. See [provenance](../../docs/provenance.md) and the [verification record](../../docs/verification.json).
 
 ## Build
 
