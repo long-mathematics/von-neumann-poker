@@ -2,6 +2,8 @@
 
 This catalogue is the current status index. Earlier overviews in `research/history/` are preserved snapshots. All models below use the source conventions stated in the corresponding note; the finite distinct-card games deal without replacement.
 
+For the original 28 problems, their Chapter 23 follow-ups, and the companion Kuhn, war-of-attrition and auction papers, see the [source-by-source register](finite-game-problems.md).
+
 ## Two-player Kuhn poker
 
 For every fixed positive rational bet, the first player’s total pure loss is eventually constant on each residue class modulo the source’s $L(b)$. The second player’s is eventually affine on each class modulo $D_2(b)$, zero on the class of 1 and increasing on every other class. The bet-two formulas in source Table 5 hold from the first legal deck in every class. Both players have least common cutoff 3. For arbitrary rational bets, the sharp cutoffs are computable. Player 2 has cutoff 39 at bet 1/2 and 24 at bet 3. [Sharp onsets and proof](../research/kuhn/sharp-onsets.md) · [Rational-bet calculator](../research/kuhn/second_onsets.py). [Project proof of Conjectures 28 and 29](../research/kuhn/rational-periods.md) · [Exact checker](../research/kuhn/check_rational_periods.py) · [Source conjectures](https://zenodo.org/records/24950569)

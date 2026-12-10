@@ -2,6 +2,8 @@
 
 The [results catalogue](results.md) records what is proved. The items here remain open in this repository. The [conjecture register](../README.md#conjecture-status-and-sources) also tracks earlier solutions, partial answers, and open questions from the source literature.
 
+Two companion papers supply further problems on discrete games. In the [war of attrition](finite-war-of-attrition.md), the conceding-bidder question W5 is open for general grids. In [discrete auctions](discrete-auctions.md), A5 asks whether a three-bidder pure first-price equilibrium in undominated strategies can be asymmetric. A9 asks whether subtracting the logarithmic correction leaves a convergent expected-payment remainder in a two-bidder all-pay auction.
+
 ## Finite games and equilibrium forms
 
 - **Raises and combined menus.** At bet 2 and additional raise 6 the finite certificates settle decks 2 through 140. Determine whether every deck permitting a pure equilibrium also permits one in the continuous threshold order, including other stakes and more betting rounds. Classify values for general menus combining opening bets and raises. [Raised games](../research/raises/README.md) · [13-card value](../research/raises/mixed-value-13.md) · [Finite extensions](../research/finite-extensions/README.md)

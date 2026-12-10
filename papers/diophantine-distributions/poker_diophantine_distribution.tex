@@ -65,6 +65,10 @@ amount \(b>0\). The second player then folds or calls. The first player's
 net payoff is \(1\) after a fold and \(\pm(1+b)\) after a called bet;
 a checked showdown gives \(\pm1\).
 
+Krityakierne, Thanatipanonda and Zeilberger asked which finite decks
+admit pure equilibria \cite{KTZ}. Kulhia and Kuikanm\"aki derived the
+separate costs of pure play \cite{KK}.
+
 Let \(V(n)\) be the value with both players unrestricted and \(V_1(n)\)
 the first player's best guaranteed value when his strategy must be pure.
 Only the first player is restricted in the definition of \(V_1\).
@@ -1121,16 +1125,15 @@ when the entire distribution has no limit. Nonconvergence of
 
 \paragraph{Proof status and dependencies.}
 The finite-game input is Theorem 15 and Lemma 27 of \cite{KK}.
-All asymptotic arguments, including the quantitative escape,
-the moving-basis Fourier estimate, and geometric nonconstancy,
-are proved in this note. Three independent proof audits checked
-the growth argument, the bounded-type distribution argument,
-and the source reduction with mass escape. No numerical
-experiment is a premise. The note has not been formalized in a
-proof assistant, and it makes no claim of priority beyond its
-relationship to the cited version of \cite{KK}.
+The asymptotic proofs, including quantitative escape, the moving-basis
+Fourier estimate and geometric nonconstancy, are analytic. Three internal
+audits examined growth, bounded-type distributions and the finite-game
+reduction used for mass escape. The paper awaits formalization.
+Priority comparisons refer to the cited version of \cite{KK}.
 
 \begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
 \bibitem{KK}
 J. Kulhia and J. Kuikanm\"aki,
 \emph{Solutions to Twenty-Eight Problems on von Neumann Poker},
@@ -1138,6 +1141,12 @@ J. Kulhia and J. Kuikanm\"aki,
 Zenodo record 24840890,
 \url{https://zenodo.org/records/24840890}.
 Theorem 15, Theorem 16, Lemma 27, and Section 23.1.
+
+\bibitem{KTZ}
+T. Krityakierne, T. A. Thanatipanonda, and D. Zeilberger,
+\emph{Von Neumann and Newman Pokers with Finite Decks},
+The Mathematical Intelligencer 47 (2025), 314--322.
+\url{https://doi.org/10.1007/s00283-025-10420-2}.
 
 \bibitem{HW}
 G. H. Hardy and E. M. Wright,

@@ -42,6 +42,8 @@ python3 research/newman/newman_pure_player1.py --cap 2 --deck 40
 python3 research/three-player/check_exceptional_density.py
 ```
 
+The [war-of-attrition enumeration](../research/attrition/check_concessions.py) also runs under `make check`. It enumerates ordered pairs of nondecreasing pure bid schedules with the value and bid grids both equal to $\{0,\ldots,x\}$ and random allocation at ties. It reproduces the published counts for $3\le x\le6$ and extends them to $x=7,8$. Every unilateral bid is available when testing a best reply.
+
 ## Exact symbolic theory certificates
 
 Install SymPy 1.14.0 from the pinned requirements. The all-bet negative-FGM resultant certificate also requires the PARI/GP executable `gp` (Debian/Ubuntu package `pari-gp`).
