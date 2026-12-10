@@ -3,6 +3,8 @@ CXX ?= g++
 CXXFLAGS ?= -O3 -std=c++17
 PAPER_DIR = papers/diophantine-distributions
 PAPER = poker_diophantine_distribution
+KUHN_DIR = papers/rational-bet-kuhn
+KUHN_PAPER = rational-bet-kuhn
 
 .PHONY: check check-theory check-numerics paper figures
 
@@ -40,6 +42,8 @@ paper:
 	mkdir -p build/paper
 	tectonic --keep-logs --outdir build/paper $(PAPER_DIR)/$(PAPER).tex
 	cp build/paper/$(PAPER).pdf $(PAPER_DIR)/$(PAPER).pdf
+	tectonic --keep-logs --outdir build/paper $(KUHN_DIR)/$(KUHN_PAPER).tex
+	cp build/paper/$(KUHN_PAPER).pdf $(KUHN_DIR)/$(KUHN_PAPER).pdf
 
 figures:
 	$(PYTHON) research/quadratic-bets/plot_oscillation.py --output-dir build/figures
