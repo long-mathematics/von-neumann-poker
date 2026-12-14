@@ -10,7 +10,7 @@ The starting point is Jaakko Kulhia and Jari Kuikanmäki, *Solutions to Twenty-E
 - [The cost of deterministic play in finite Kuhn poker at rational bets](https://hexagonmath.org/2612.00994v1) · [PDF](papers/rational-bet-kuhn/rational-bet-kuhn.pdf) · [LaTeX](papers/rational-bet-kuhn/rational-bet-kuhn.tex) · [mathematical audit](papers/rational-bet-kuhn/audits/submission-review.md).
 - [Pure-strategy loss in finite Kuhn poker at irrational bets](https://hexagonmath.org/2612.01000v1) · [PDF](papers/irrational-bet-kuhn/irrational-bet-kuhn.pdf) · [LaTeX](papers/irrational-bet-kuhn/irrational-bet-kuhn.tex) · [mathematical audit](papers/irrational-bet-kuhn/audits/submission-review.md).
 - All three papers were deposited on 9 December 2026 under CC BY 4.0. Hexagon assigned the irrational-bet Kuhn paper version 2612.01000v1.
-- **Research drafts, 13 December.** [Kuhn values and cutoffs](papers/kuhn-all-bets/kuhn-cutoff.pdf) · [Optimal strategies, pure play and betting menus](papers/kuhn-all-bets/kuhn-extensions.pdf) · [Code and examples](papers/kuhn-all-bets/README.md)
+- **Research drafts, 13 December.** [Kuhn values and cutoffs](papers/kuhn-all-bets/kuhn-cutoff.pdf) · [Optimal strategies, pure play and betting menus](papers/kuhn-all-bets/kuhn-extensions.pdf) · [Independent menus on any deck](papers/kuhn-all-bets/kuhn-independent-menus.pdf) · [Code and examples](papers/kuhn-all-bets/README.md)
 - **All results and their status:** [results catalogue](docs/results.md).
 - **Reproduction:** [build and verification commands](docs/reproduction.md).
 - [Conjecture status and sources](#conjecture-status-and-sources) tracks prior answers, project proofs, partial results, and open problems.
@@ -41,7 +41,8 @@ The [problem-by-problem index](docs/finite-game-problems.md) follows all 28 numb
 | Question | Project proof and scope |
 | --- | --- |
 | When do the Kuhn value and optimal-strategy descriptions first hold permanently? | The drafts give both sharp cutoffs for every positive real bet, the value and both optimal sets on every deck, and least periods for pure play at rational bets. At bet 6 the value cutoff is 8 and the strategy cutoff is 15. [Source, §12][kuhn-source] · [Value proof](papers/kuhn-all-bets/kuhn-cutoff.pdf) · [Strategy proof](papers/kuhn-all-bets/kuhn-extensions.pdf) |
-| When do additional Kuhn opening sizes help? | With a fixed bet after a check, any improvement has a witness of at most two added sizes. On three cards the draft solves arbitrary finite menus for both players without raises. [Menu theorems](papers/kuhn-all-bets/kuhn-extensions.pdf#page=7) · [Solver](research/kuhn/kuhn_menu.py) |
+| When do additional Kuhn opening sizes help? | Starting from one common bet and adding only openings, any improvement has a witness of at most two added sizes. On three cards the draft solves arbitrary finite menus for both players without raises. [Menu theorems](papers/kuhn-all-bets/kuhn-extensions.pdf#page=7) · [Solver](research/kuhn/kuhn_menu.py) |
+| What if both Kuhn players can choose their own bet sizes? | For any $n\ge2$ and independent finite menus without raises, a linear program with at most $3n+1$ variables gives the value and both strategies. An eight-card game requires all three openings and all six bets after a check. [Proof and infinite-menu extension](papers/kuhn-all-bets/kuhn-independent-menus.pdf) · [Exact solver](research/kuhn/kuhn_any_menus.py) |
 | How large can irrational-bet losses get in von Neumann poker? Do normalized losses have an ordinary limiting distribution? | The upper growth exponent is $2(\mu(b)-1)/(2\mu(b)-1)$, interpreted as one for Liouville bets. The ordinary empirical laws of $W_1(n)/n^{2/3}$ converge exactly at rational bets. For almost every bet, logarithmic weighting gives a limit. [Source question, §23.1][vn-source] · [Growth and ordinary laws][vn-proof] · [Logarithmic law](research/diophantine-extensions/haar_logarithmic_law.md) |
 | Is $W_1(n)$ unbounded for every irrational bet in Kuhn poker, and at what upper exponent? | Yes. Every fixed sublevel set has deck-size density zero, with a bounded subsequence along convergents. The upper exponent is the same function of $\mu(b)$ as in von Neumann poker. The proof supplies a pure plan that controls the extra post-check decision. [Source question, §12][kuhn-source] · [Unboundedness](research/kuhn/irrational-loss.md) · [Standalone manuscript](papers/irrational-bet-kuhn/irrational-bet-kuhn.pdf) · [Exact exponent](research/kuhn/exact-growth.md) |
 | **Kuhn Conjecture 28.** For rational $b$, is the first player’s total pure loss eventually periodic with modulus $L(b)$? | **Yes for every positive rational bet.** Bounded regret leaves finitely many possible boundary actions and counts on each residue class. The minimum of their fixed costs gives the period. At bet two all 12 constants hold from their first legal decks. The least common cutoff is **3**. A finite procedure determines the sharp onset for any input rational bet. [Original conjecture and computations][kuhn-source] · [Period theorem](research/kuhn/rational-periods.md) · [Sharp onsets](research/kuhn/sharp-onsets.md) |
@@ -208,7 +209,7 @@ python3 -m pip install -r requirements-theory.txt
 make check-theory
 ```
 
-To compile the three deposited papers with Tectonic and the two Kuhn drafts with pdfLaTeX, run
+To compile the three deposited papers with Tectonic and the three Kuhn drafts with pdfLaTeX, run
 
 ```bash
 make paper

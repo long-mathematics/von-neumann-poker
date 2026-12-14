@@ -85,6 +85,16 @@ make kuhn-drafts
 
 The last command uses pdfLaTeX with the New TX fonts and runs twice per source. It leaves logs in `build/paper/`. See [examples and conventions](../papers/kuhn-all-bets/README.md) and [test coverage](audit-record.md#13-december-2026-all-deck-kuhn-drafts).
 
+To run the [independent-menu solver](../research/kuhn/kuhn_any_menus.py) and its checks separately, use
+
+```bash
+python3 research/kuhn/kuhn_any_menus.py 8 3/4,1,3 1/4,1/2,3/4,1,2,3
+python3 research/kuhn/check_any_menus.py
+python3 research/kuhn/check_any_menus.py --lp
+```
+
+Only the last command needs SciPy. It adds comparisons with a numerical linear program that allows an independent call probability at every rank and opening size. [Independent-menu audit](audit-record.md#13-december-2026-independent-kuhn-menus)
+
 ## Compile the manuscripts
 
 With Tectonic and pdfLaTeX installed:
@@ -93,7 +103,7 @@ With Tectonic and pdfLaTeX installed:
 make paper
 ```
 
-The build writes logs to `build/paper/` and copies the five PDFs into their respective paper directories. Each standalone source also compiles with two passes of `pdflatex`. The [Diophantine audit](../papers/diophantine-distributions/audits/submission-review.md), [rational-bet Kuhn audit](../papers/rational-bet-kuhn/audits/submission-review.md), and [irrational-bet Kuhn audit](../papers/irrational-bet-kuhn/audits/submission-review.md) document the source checks and independent calculations.
+The build writes logs to `build/paper/` and copies the six PDFs into their respective paper directories. Each standalone source also compiles with two passes of `pdflatex`. The [Diophantine audit](../papers/diophantine-distributions/audits/submission-review.md), [rational-bet Kuhn audit](../papers/rational-bet-kuhn/audits/submission-review.md), and [irrational-bet Kuhn audit](../papers/irrational-bet-kuhn/audits/submission-review.md) document the source checks and independent calculations.
 
 ## Numerical distribution illustration
 

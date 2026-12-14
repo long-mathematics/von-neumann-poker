@@ -119,3 +119,13 @@ The [value draft](../papers/kuhn-all-bets/kuhn-cutoff.pdf) and [companion draft]
 - Separately, 805 numerical minimax LPs agreed with the predicted effect of adding openings at absolute tolerance $10^{-7}$. Of these, 618 gave strict improvement. This comparison is floating-point evidence only.
 
 [Reproduction commands](reproduction.md#all-deck-kuhn-drafts)
+
+## 13 December 2026, independent Kuhn menus
+
+The [draft](../papers/kuhn-all-bets/kuhn-independent-menus.pdf) treats distinct ranks dealt without replacement, independent positive betting menus and no raises. The [rational solver](../research/kuhn/kuhn_any_menus.py) checks every returned pair of strategies by summing the original deal payoffs. Both players can respond to each observed size separately. The upper and lower guarantees must agree exactly with the reported value.
+
+- The [test suite](../research/kuhn/check_any_menus.py) covered all 1,280 ordered pairs of subsets of $\{1/4,1,2,5\}$ on decks of two through six cards, including empty menus, and 120 seeded rational games. The optional SciPy comparison agreed within $10^{-8}$ per deal in all 1,400 games.
+- The [earlier planar solver](../research/kuhn/kuhn_menu.py) gave the same exact value on 1,681 three-card menu pairs.
+- The eight-card game gave $-427949/9720480$ per hand. The checker verified positive reach for each of the nine choices in the computed equilibrium and independently solved each deletion game to check every loss in the table on page 6.
+
+The finite checks support the implementation. The support bounds, asymptotic constructions and infinite-menu results depend on the analytic arguments and await independent review. [Reproduction commands](reproduction.md#all-deck-kuhn-drafts)

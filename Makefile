@@ -17,9 +17,11 @@ check-kuhn:
 	$(PYTHON) $(KUHN_SOLVERS)/kuhn.py --test
 	$(PYTHON) $(KUHN_SOLVERS)/kuhn_structure.py --test
 	$(PYTHON) $(KUHN_SOLVERS)/kuhn_menu.py --test
+	$(PYTHON) $(KUHN_SOLVERS)/check_any_menus.py
 
 check-kuhn-lp:
 	$(PYTHON) $(KUHN_SOLVERS)/kuhn_menu.py --test-lp
+	$(PYTHON) $(KUHN_SOLVERS)/check_any_menus.py --lp
 
 check: check-kuhn
 	$(PYTHON) scripts/verify_exact.py
@@ -54,7 +56,7 @@ check-numerics: build/quadratic_loss_probe
 
 kuhn-drafts:
 	mkdir -p build/paper
-	@set -e; for name in kuhn-cutoff kuhn-extensions; do \
+	@set -e; for name in kuhn-cutoff kuhn-extensions kuhn-independent-menus; do \
 		for pass in 1 2; do \
 			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build/paper $(KUHN_DRAFTS)/$$name.tex; \
 		done; \
