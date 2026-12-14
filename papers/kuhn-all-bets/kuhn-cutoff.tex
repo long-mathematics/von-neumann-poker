@@ -1,0 +1,257 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.92in,bottom=0.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{teal}{HTML}{006861}
+\definecolor{pale}{HTML}{E9F4F1}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Finite Kuhn poker: the exact value and sharp cutoff for every positive bet}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}FINITE KUHN POKER}
+\fancyhead[R]{\small\sffamily\color{teal}Research note \quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Exact equilibria and the sharp value cutoff}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\color{ink}\Large\bfseries #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{teal}\large\bfseries #1\par}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries Finite Kuhn poker for every positive bet\par}
+{\large\color{teal}Exact values, equilibrium strategies and the last exceptional deck\par}
+
+Two players ante one chip each and receive distinct uniform ranks from $1,\ldots,n$, with $n\ge3$. Either player may bet the fixed real amount $b>0$ if no one has bet yet. A bet ends in a fold or call. Two checks or a call lead to showdown, where the higher rank wins. Write $V$ for the first player's net value per deal and $W=n(n-1)V$ for its sum over ordered deals.
+
+\sub{Theorem 1 \enspace The exact correction}
+Set
+\[
+ m=n-1,\quad g=\frac b{b+2},\quad h=\frac m{1+b},\quad
+ \mu=gh,\quad \lambda=(1+g)h=\frac{2m}{b+2}.
+\]
+Write $\{x\}=x-\fl{x}$. The baseline is the expression in Kulhia and Kuikanm\"aki [1, Theorem 2], extended algebraically to every deck size.
+\[
+ W_0=-\frac{bm(bn+2)}{(1+b)(b+2)^2}
+        +\fr{\mu}(1-\fr{\mu})+b\fr{h}(1-\fr{h}).
+\]
+For $k=1,2,\ldots$ write $R_k=(b+3)k-2-b/2$ and $U_k=(b+1)k$.
+\panel{\textbf{For every real $b>0$ and integer $n\ge3$,}
+\[
+W=\begin{cases}
+ W_0-bg(h-m+1),& b(m-1)\le1,\\
+ 0,& b\ge2(m-1),\\
+ W_0-2g(m-R_k)(k-h),& R_k<m<U_k,\\
+ W_0,&\text{otherwise}.
+\end{cases}
+\]
+Only $k=\fl{h}+1$ can apply. The cases are disjoint. At the two weak boundary equalities the correction is zero.}
+The baseline always bounds the value from above. It is strictly too high exactly when
+\[
+ b(n-2)<1,\qquad b>2(n-2),\qquad\text{or}\qquad R_k<n-1<U_k\ \text{for some }k.
+\]
+The interval exceptions arise when the usual equilibrium would require a negative amount of opening bets with high cards. The replacement strategy checks every card.
+
+\sub{Theorem 2 \enspace The sharp cutoff}
+Let $N(b)$ be the least integer $N\ge3$ such that $W=W_0$ for every $n\ge N$.
+For $0<b\le1$ it is $2+\ce{1/b}$. For $b>1$ put $K=\ce{b/4}$ and use
+\[
+ q=\begin{cases}K,&\ce{U_K}-1>R_K,\\ K-1,&\text{otherwise},\end{cases}
+ \qquad \boxed{N(b)=\max\{3,\,1+\ce{(1+b)q}\}.}
+\]
+This is a cutoff for the value. It makes no assertion about the dimension of the set of optimal strategies or when optimal play can be deterministic.
+
+\newpage
+\heading{1 \quad Strategies for both players}
+The following instructions give one equilibrium in each case. A block of length $a$ at the bottom or top means probabilities equal to the lengths of overlap with $[0,a]$ or $[n-a,n]$, respectively. Rank $c$ occupies the unit interval $[c-1,c]$.
+
+Player 1 chooses a plan for each card. Write $B$ for opening, $F$ for checking and then folding to a bet, and $K$ for checking and then calling. A block with label $K$ specifies the joint probability of checking and calling. To obtain a call probability conditional on checking, divide it by $F+K$ whenever that sum is positive.
+
+Player 2 chooses a call probability $\gamma$ facing an opening and a betting probability $\eta$ after a check. Define $Y(H)$ by the following blocks.
+\[
+ \gamma:\ \text{top }(1+g)H,\qquad
+ \eta:\ \text{bottom }gH\ \text{and top }H .
+\]
+Unspecified probabilities for Player 2 are zero. In the following, use the same cases as in Theorem 1.
+
+\sub{Small bet \quad $b(m-1)\le1$}
+Put $a=g(m-1)$. Player 1 opens with probability $a$ on rank 1 and otherwise plays $F$ there. On rank 2 play $K$ with probability $1-g$ and $F$ with probability $g$. Open on all higher ranks.
+
+Player 2 calls with the top $\lambda$ cards. After a check, bet with probability $a$ on rank 1, check rank 2, and bet on all higher ranks.
+
+\sub{Zero value \quad $b\ge2(m-1)$}
+Both players always check when first able to bet, and call a bet only with rank $n$.
+
+\sub{Interval exception \quad $R_k<m<U_k$}
+Player 1 checks every card, calling with the top $T=2(n-k)/(b+2)$ cards and folding with the rest. Player 2 uses $Y(k)$. The response to an opening still matters since it must discourage Player 1 from deviating.
+
+\sub{Regular case \quad all other parameters}
+We use the following notation throughout the proof.
+\[
+ i=\fl{\mu},\quad j=\fl h,\quad l=m-i-j,\quad u=i+1,\quad v=n-j=u+l.
+\]
+Player 2 uses $Y(h)$. Player 1 assigns the following blocks from low to high.
+\[
+\begin{array}{c|cccc}
+\text{interval}&[0,p]&[p,s]&[s,t]&[t,n]\\ \hline
+\text{plan}& B& F& K& B
+\end{array}
+\qquad
+\begin{aligned}
+ s&=u+\frac{b(l-1/2)}{1+b},\\
+ t&=2v-1-s,\qquad p=g(n-t).
+\end{aligned}
+\]
+These are the strategies of [1, Theorem 2]. We prove below that they work throughout this larger region by identifying the two inequalities that control block feasibility.
+
+
+\sub{Check on the smallest deck}
+For three cards these strategies recover the earlier result [2]. The small-bet, first-interval and zero-value cases give, respectively,
+\[
+ 6V(3,b)=-\frac{b}{2+b}
+ \begin{cases}
+ b,&0<b\le1,\\
+ 2-b,&1<b<2,\\
+ 0,&b\ge2.
+ \end{cases}
+\]
+In particular $V(3,1)=-1/18$ and the baseline agrees on three cards only at $b=1,2$.
+\newpage
+\heading{2 \quad Payoffs and the common upper bound}
+For a vector $f$, write $f^-(c)$ and $f^+(c)$ for its sums strictly below and above $c$. With $S(c)=2c-n-1$, the first player's three payoffs summed over opposing cards are
+\[
+ B_c=m+b\gamma^--(2+b)\gamma^+,\quad
+ F_c=S(c)-2\eta^-,\quad K_c=S(c)+b(\eta^--\eta^+).
+\]
+For instance, opening wins one against a fold and changes that outcome by $b$ or $-(2+b)$ against a call. Conversely, at rank $d$ the changes in Player 1's payoff if Player 2 calls instead of folding, or bets instead of checking, are respectively
+\[
+ z(d)=b B^+(d)-(2+b)B^-(d),\qquad
+ w(d)=b(K^+(d)-K^-(d))-2F^+(d).
+\]
+Here $B,F,K$ without subscripts denote plan probabilities. Player 2 can call where $z\le0$ and bet where $w\le0$, mixing only at equality. These tests and maximization of the three payoffs suffice for equilibrium by linearity at each card.
+
+\sub{A block calculation}
+Let $i,j$ be nonnegative integers, $u=i+1<v=n-j$, and $l=v-u$. Suppose
+\[
+ i\le A=gH<i+1,\qquad j\le H\le j+1,\qquad
+ L=A+H\ge\lambda,\qquad u<d=n-\fl L\le v .
+\]
+Against $Y(H)$ a best plan is $F$ through rank $v-1$ and $K$ from $v$ onward. To see this, the difference $K_c-F_c=(2+b)\eta^--b\eta^+$ is nondecreasing. At $u$ it is $-(2+b)(A-i)$, strictly between $u$ and $v$ it is zero, and at $v$ it is $b(H-j)$.
+
+For $c<d$, $B_c=m-(2+b)L\le-m\le F_c$, with both equalities through $u$ if $L=\lambda$. For $c=d<v$, $B_c-F_c=2A-b\fl L\le0$ since $\fl L\ge j+1\ge H$. If $c=d=v$, $B_c-K_c=2A-bH\le0$. For $d<c\le v$, putting $r=n-c$ gives
+\[
+ B_c-F_c=b(L-1-2r)+2A=2b(H-\half-r).
+\]
+This is negative below $v$, and at $v$ we get $B_v-K_v=b(H-j-1)\le0$. Above $v$, both $\gamma$ and $\eta$ are one and have the same total mass, hence $B_c=K_c$.
+
+\sub{Summing the maximum}
+Relative to $S(c)$, which sums to zero, the first $u$ cards contribute $-i(i+1)$, the next $l$ contribute $-2Al+b(H-j)$ including the change at $v$, and the top $j$ contribute $bj(L-j)$. Thus the best response earns
+\[
+ P_{ij}(H)=-i(i+1)-bj(j+1)+2gH\,[i+(b+2)j+1+b/2-m].
+\]
+For $i=\fl{\mu},j=\fl h$, expanding the two fractional parts gives $P_{ij}(h)=W_0$ identically, even without the block assumptions. This affine expression will also price the interval correction.
+
+\newpage
+\heading{3 \quad When the regular strategy works}
+Return to $i=\fl{\mu}$ and $j=\fl h$. First $l\ge m-\lambda=bm/(b+2)>0$, so $u<v$. For $H=h$ the block calculation always applies. Indeed $d=n-\fl\lambda\le v$, and
+\[
+ d-u=m-i-\fl\lambda\ \ge\ m-\mu-\lambda=b\mu>0 .
+\]
+Thus $Y(h)$ always caps the sum at $W_0$.
+
+\sub{Two possible obstructions}
+The first feasibility requirement is $l\ge1+b/2$. If this fails and $b\le2$, the integer $l$ must equal 1. Since $\mu\le l/(1+b)$, this forces $i=0$ and $j=m-1$, whence $b(m-1)\le1$. If it fails and $b>2$, then
+\[
+ m<\frac{(b+2)^2}{2b}=b/2+2+2/b<b+2 .
+\]
+Now $i=0$ and $j\le1$. If $j=1$ then $l=m-1\ge b>1+b/2$, a contradiction. Thus $j=0$ and $m=l<1+b/2$, the strict zero-value regime.
+
+The second requirement is $t\le n$, or equivalently
+\[
+ (1+b)(n-t)=i+(b+2)j+1+b/2-m\ge0 .
+\]
+If this fails, combine $m>i+(b+2)(j+\half)$ with $m<(1+b)(j+1)$ to obtain $i+j<b/2$. Hence
+\[
+ \mu>\frac{b(j+\half)}{1+b}>j ,
+\]
+and $i=j$ since $\mu<h$. With $k=j+1$, the failure condition becomes exactly $R_k<m<U_k$. Conversely, in such an interval $R_k>U_{k-1}$ (take $U_0=0$), so $j=k-1$. Since $i\le j$, the displayed requirement fails and again $i=j$.
+
+\sub{Mutual best responses}
+In the regular case both requirements hold. From $v-1-s=t-v=(l-1-b/2)/(1+b)$ we have
+\[
+ 0\le p\le gj\le\mu<u\le s\le v-1<v\le t\le n.
+\]
+All four blocks therefore use maximizing actions from Section 2. For the second player, $z$ is nonincreasing and $z(d)=b(n-t)-(2+b)p=0$ because $u<d\le v$. The definitions give
+\[
+ w(u)=b(t-s)-2(s-u)=0,\qquad w(v)=b(t+s+1-2v)=0.
+\]
+To see the signs everywhere, use
+\[
+ w(c+1)-w(c)=2F(c+1)-b\big(K(c)+K(c+1)\big).
+\]
+Up to $u$ this is nonnegative, and from $v$ onward nonpositive. Between them the folds precede the calls, with at most one shared rank, so the increments can change sign only from positive to negative. Thus $w\ge0$ between $u$ and $v$, and $w\le0$ outside. This proves optimality of $Y(h)$ against the stated strategy, including ties.
+
+\newpage
+\heading{4 \quad Equilibria in the exceptional cases}
+\sub{The open intervals}
+Assume $R_k<m<U_k$. Then $i=j=k-1$ by Section 3, and $U_k-R_k=2+b/2-2k>0$. In particular $b>4(k-1)$, so $k-1<gk<k$. Also $m>R_k\ge 3k-2$, giving $n\ge3k$. For $H=k$ the block calculation applies with $u=k$, $v=n-k+1$, $d=n-2k+1$ and $L=(1+g)k>\lambda$.
+
+The announced strategy checks and calls with mass $T=2(n-k)/(b+2)$ at the top. The lower and upper bounds on $m$ give
+\[
+ 2k-1<T<2k,\qquad T<n-k.
+\]
+Consequently the strategy folds through $k$ and calls throughout the top $k$ ranks. All these plans and all intervening mixtures maximize the payoff by Section 2.
+
+As Player 1 never opens, $z$ vanishes. At rank $k$, $w(k)=bT-2(n-k-T)=0$. At $v$ and $v-1$ the respective values are
+\[
+ w(v)=b(2k-1-T)<0,\qquad w(v-1)=b\big(k-\max(0,T-k-1)\big)>0.
+\]
+Up to $k$ the increments of $w$ are nonnegative. Between $k$ and $v-1$ the minimum occurs at an endpoint by the increment rule in Section 3. From $v$ onward the increments are nonpositive. Thus $Y(k)$ is a best response. The affine function $P_{ij}$ has slope $2g(R_k-m)$, so $P_{ij}(k)-P_{ij}(h)=2g(R_k-m)(k-h)$.
+
+\sub{Small bets}
+Here $i=0$, $j=m-1$, $u=1$, $v=2$, $j\le h<j+1$, and $j<\lambda<j+1$. Put $a=gj$. Against the stated strategy rank 1 has $B_1=F_1=-m\ge K_1$. At rank 2, $K_2-F_2=(2+b)a-bj=0$ and $B_2-F_2=2a-bj<0$. Above it $K_c\ge F_c$ by monotonicity, and $B_c-K_c=b(\lambda-a-j)\ge0$. Conversely $z(2)=bj-(2+b)a=0$ with $z$ nonincreasing, while
+\[
+ w(1)=b(1-g)-2g=0,\qquad w(2)=0,\qquad w(c)=-b(1-g)\quad(c>2).
+\]
+Summing relative to showdown yields $-2a+bj(\lambda-j)$. Subtracting $P_{0j}(h)$ gives $-bg(h-j)$, as asserted.
+
+\sub{Large bets and zero value}
+When $b\ge2(m-1)$, opening below the top gains $2(n-c)-(2+b)\le0$ relative to showdown, and opening at the top gains zero. Against the all-check plan with only the top calling, $w(d)=b-2(n-1-d)\ge0$ for $d<n$ and $w(n)=0$. Thus both players can secure zero. Here $i=j=0$ and $W_0=2gh(1+b/2-m)$, positive only for the strict inequality. This completes the value proof.
+
+\newpage
+\heading{5 \quad Locating the last failure}
+The interval conditions are disjoint since $R_k>U_{k-1}$. They require $m>R_1=1+b/2$, excluding the zero-value case. For $b\le1$ the only possible interval is the first and $U_1\le2$, which excludes legal $m$. For $b>1$ the small-bet case cannot occur. These observations also verify the case partition in Theorem 1.
+
+\sub{Proof of Theorem 2}
+For $0<b\le1$ failures occur exactly at the integers $2\le m<1+1/b$. The largest such $m$ is $\ce{1/b}$ when $b<1$, and there are no failures at $b=1$. The first permanently correct deck is two more than the last failing $m$, giving the stated formula.
+
+For $b>1$, intervals have positive length only for $k<1+b/4$, so the last candidate is $K=\ce{b/4}$. Its largest integer strictly below $U_K$ is $\ce{U_K}-1$. This integer lies in the interval precisely when it is strictly greater than $R_K$.
+
+If the test fails and $K\ge2$, the preceding interval has width $U_K-R_K+2>2$ and therefore contains an integer. Every integer in it is legal and larger than any zero-value failure. If $K=1$ and the test fails, then $b=2$. Indeed for $1<b<2$ the first interval contains 2, and for $b>2$ it has length greater than 1. At $b=2$ no legal deck fails. These cases give exactly the formula on page 1. In particular $N(b)=b^2/4+O(b)$ as $b\to\infty$.
+
+\panel{\textbf{Why a first match is insufficient.} At $b=29/5$ the exceptional decks are $3$ through $7$, then $14$ alone. The second interval is $12.7<m<13.6$. At $n=14$ the baseline per deal is $-27/340$, whereas the game gives $-471/5915$. The cutoff is $15$.}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+$b$ & $1/5$ & $1/2$ & $1$ & $3/2$ & $2$ & $3$ & $4$ & $29/5$ & $6$ & $8$ & $12$ & $20$\\
+$N(b)$ & 7&4&3&4&3&5&6&15&8&19&40&106\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Reproduction and scope}
+The accompanying \texttt{kuhn.py} uses Python's standard library. Run \texttt{python3 kuhn.py 14 29/5} for both strategies or \texttt{python3 kuhn.py --test} for 31,096 exact checks across 596 bets. The checker compares the two best-response bounds with the formula using integer arithmetic after clearing denominators. The real-parameter result follows from the inequalities above. This research draft has no independent referee report or proof-assistant verification.
+
+\sub{Sources and prior cases}
+{\small
+[1] J. Kulhia and J. Kuikanm\"aki, \href{https://doi.org/10.5281/zenodo.24950569}{\emph{Kuhn Poker with $n$ Cards and Any Bet Size}}, 7 Dec 2026. Sections 3--6 supply the payoff identities, baseline and regular strategies. Section 12 poses the cutoff question.
+
+[2] C. D. Long, \href{https://github.com/long-mathematics/von-neumann-poker/blob/main/research/kuhn/small-deck-values.md}{\emph{The mixed-value cutoff at bets between one and two}}, 9 Dec 2026. Earlier results include the three-card value, zero-value regime and $1\le b\le2$ cutoff. This note extends the value calculation to all positive bets and makes no priority claim.}
+\end{document}
