@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.92in,bottom=0.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{teal}{HTML}{006861}
+\definecolor{pale}{HTML}{E9F4F1}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Optimal faces, pure play and betting menus in finite Kuhn poker}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}FINITE KUHN POKER}
+\fancyhead[R]{\small\sffamily\color{teal}Research note \quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Optimal strategies and betting menus}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\color{ink}\Large\bfseries #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{teal}\large\bfseries #1\par}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\raggedbottom
+\newcommand{\Ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\dimx}{D_1}
+\newcommand{\dimy}{D_2}
+\newcommand{\caseword}[1]{\textsf{#1}}
+\begin{document}
+{\color{ink}\LARGE\bfseries Beyond the value of finite Kuhn poker\par}
+{\large\color{teal}Optimal strategies, least periods and the effect of adding bet sizes\par}
+
+Two players ante one each and draw distinct uniform ranks from $1,\ldots,n$, $n\ge3$. The first may bet $b>0$ or check. After a check the second may bet $b$ or check. Facing a bet, the only actions are fold and call. Higher rank wins at showdown. We use the first player's net payoff $W$ summed over the $n(n-1)$ ordered deals. Divide by $n(n-1)$ for value per hand.
+
+\sub{Main results}
+\textbf{All optimal strategies.} We give linear conditions for both optimal sets on every deck and compute their dimensions. The sharp cutoff for the description in [1, Theorem 24] uses a weak comparison where the value cutoff in [2] uses a strict one. At $b=6$ the value formula holds from $n=8$, the strategy description from $n=15$.
+
+\textbf{Deterministic play.} Each player's ability to avoid randomization is decided by a constant number of arithmetic tests. For a rational bet we give the least eventual periods, their exact starting points and a direct construction of the successful residues. For irrational bets, beyond the zero-value regime neither player has a pure optimal strategy.
+
+\textbf{More opening choices.} With the bet after a check still fixed, any improvement from adding opening sizes can be witnessed by at most two new sizes. Two are sometimes necessary. For larger opening sizes a single inequality suffices.
+
+\textbf{Independent menus on three cards.} We solve the game with any two finite nonempty sets of positive bet sizes. At equilibrium each player needs at most two bet sizes. The second player's sizes can be chosen adjacent in sorted order.
+
+\sub{Notation and scope}
+Throughout the fixed-bet analysis put
+\[
+ m=n-1,\quad g=\frac b{b+2},\quad h=\frac m{1+b},\quad
+ \mu=gh,\quad \lambda=\mu+h,\quad i=\fl\mu,\quad j=\fl h,
+\]
+\[
+ \phi=\mu-i,\quad \psi=h-j,\quad u=i+1,\quad v=n-j,\quad
+ M=v-u-1,\quad R_k=(b+3)k-2-b/2,\quad U_k=(1+b)k .
+\]
+We use the block comparisons and value proof in the accompanying note [2]. The ordinary case extends the interior construction of [1, Lemma 26]. The strategy coordinates are realization probabilities. Mixing over complete contingent plans can have a different dimension.
+
+\panel{\textbf{Guide.} Pages 2--4 characterize every equilibrium. Pages 5--6 classify pure play. Pages 7--8 treat additional bet sizes. Page 9 gives implementation details, checks and references. This is a research draft, with no priority claim.}
+
+\newpage
+\heading{1 \quad Complete optimal sets and their dimensions}
+On each rank let $B,K,F$ be the probabilities of opening, checking and calling, and checking and folding. Player 2 uses $\gamma$ to call and $\eta$ to bet after a check. Superscripts $-,+$ sum strictly below and above a card. With $S_c=2c-n-1$, the three plan payoffs and two changes to Player 1's payoff when Player 2 calls or bets are
+\[
+ B_c=m+b\gamma^--(2+b)\gamma^+,\quad K_c=S_c+b(\eta^--\eta^+),\quad F_c=S_c-2\eta^- ,
+\]
+\[
+ z=bB^+-(2+b)B^-,\qquad w=b(K^+-K^-)-2F^+ .
+\]
+A star in the table below means a freely mixed binary choice at an interior equilibrium. Strings in the support column give the plans used with positive probability. Empty ranges disappear.
+
+\sub{Theorem 1 \enspace Dimensions and support}
+Apply the rows in order. In the two interval rows $k=j+1$. Write $e_0=[\phi=0]$, $f_0=[\psi=0]$, using brackets for truth indicators.
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}
+\toprule Case & Condition & $\dimx$ & $\dimy$\\\midrule
+Over & $b>2(n-2)$ &2&2\\
+Zero boundary & $b=2(n-2)$ &0&$n+2$\\
+Small & $b(n-2)<1$ &0&1\\
+Small boundary & $b(n-2)=1$ &$n-2$&0\\
+Gap & $R_k<m<U_k$ &$M-1$&$n$\\
+Left boundary & $R_k=m<U_k$ &$M-1$&$n+1$\\
+Ordinary & otherwise &$n-4+2e_0+2f_0$&$M$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{How to recover the entire sets.} Take the supports specified below and on pages 3--4. Permit any subset of each support. For Player 1, impose the best-response signs for the indicated Player 2 support. For $\gamma=0,*,1$ impose $z\ge0,=0,\le0$ respectively, and likewise for $\eta,w$. For Player 2, require every indicated Player 1 plan to attain the maximum of $B_c,K_c,F_c$. These two independent linear systems describe all optimal strategies. Any two solutions form an equilibrium.
+
+\textbf{Reason.} The witnesses we construct are strictly complementary. Every used choice is best and every excluded choice is strictly worse. Every optimal strategy must pair with the opposing witness, giving necessity. The systems also ensure mutual best responses. Since all remaining inequalities are strict at the witnesses, the dimensions are the numbers of free coordinates less the ranks of the tie equations.
+
+\sub{Sharp onset of the description in [1, Theorem 24]}
+For $b\le1$ the cutoff is $2+\ce{1/b}$. For $b>1$ put $J=\ce{b/4}$. Use $q=J$ if $\ce{U_J}-1\ge R_J$, and $q=J-1$ otherwise. The cutoff is $1+\ce{(1+b)q}$. The proof on page 4 includes the boundaries where the value alone gives a different answer.
+
+\newpage
+\heading{2 \quad Ordinary play and small bets}
+\sub{Ordinary support}
+Below $u$ use $BF$, at $u$ use $BF$ and add $K$ if $\phi=0$. Strictly between $u,v$ use $FK$. At $v$ use $K$ and add $F$ if $\psi=0$. Above $v$ use $BK$. The calling vector $\gamma$ is zero through $u$, starred on $u+1,\ldots,v$, one above $v$. The post-check vector $\eta$ is one below $u$ and above $v$, zero strictly between, and starred at $u,v$ precisely when $\phi,\psi$ respectively are positive, otherwise zero.
+
+By [2, Section 3], $M\ge b/2$ and $r=(M-b/2)/(1+b)<j$. Equality $M=b/2$ requires even $b$ and $i=0$, since $\mu\le(M+1)/(1+b)<1$. Then $j\le1$ by $m=j+1+b/2\ge(1+b)j$. The case $j=0$ is the zero boundary, leaving only $(b,n)=(2,4)$ with $j=1$.
+
+First suppose $r>0$. Spread total $K$ mass $X=r$ uniformly in the middle $M$ ranks and total $K$ mass $H=r$ uniformly above $v$. At $v$ use $K$. Spread $B$ mass $g(j-H)$ uniformly through $u$, folding the rest there. Use $F$ in the remaining middle slots and $B$ in the remaining high slots. Then $z$ is zero on $u+1,\ldots,v$ with strict signs outside. Both $w(u),w(v)$ vanish. The differences
+\[
+ w(c+1)-w(c)=2F(c+1)-b(K(c)+K(c+1))
+\]
+give strict signs elsewhere. In the middle the internal increments are $2-2(1+b)r/M=b/M>0$, and the first increment is larger.
+
+To include the optional plans take $K(u)=e=\epsilon e_0$, $F(v)=f=\epsilon f_0$, subtracting from the previous plans $F,K$. Recompute $X,H$ by
+\[
+ (2+b)X+bH+b-2M-(2+b)f=e,\qquad b(H-X-e)=f.
+\]
+These equations set $w(u)=e,w(v)=f$. For sufficiently small $\epsilon>0$ all strict signs persist. At $(2,4)$ they give $X=\epsilon/2,H=\epsilon$ and the same signs hold directly.
+
+For Player 2 start with $\gamma$ on the top $\lambda$ ranks and $\eta$ on the bottom $\mu$ and top $h$, allowing fractional end ranks. By [2, Section 2] all required comparisons are strict except the indicated ties. Spread a small fraction of the call mass on $u+1,\ldots,v$ uniformly within that range, preserving its sum $\mu+\psi\in(0,v-u)$. This makes all those calls interior without losing a strict inequality.
+
+For the dimension of Player 1 there are $n-1+e_0+f_0$ coordinates. The call balance and the applicable $w$ equations have independent rows by varying low openings, $X,H$. For Player 2 the low, middle and high ties give respectively $\sum\gamma=\lambda$, $(2+b)\eta^-=b\eta^+$ in the middle, and $\sum\eta=\lambda$. Thus $\eta$ is fixed, and the free calls have one sum constraint. The resulting systems are exactly [1, Theorem 24].
+
+\sub{Small bet and its boundary}
+Use $BF,FK,B$ on ranks $1,2,>2$ respectively. Use $\gamma=(0,*,1,\ldots,1)$ and $\eta=(*,*,1,\ldots,1)$. The witness in [2] becomes strict by taking $0<\eta_2<\lambda-(1+g)j$ when $b(n-2)<1$. Here $z(2)=w(1)=0$ fix Player 1 and $w(2)=0$ is automatic. The two plan ties fix $\gamma_2,\eta_1$. At equality $\eta_2=0$ and $BK$ replaces $B$ above 2. Give each high card $K$ probability $\epsilon$, set $B(1)=gj(1-\epsilon)$ and $K(2)=1-g-gj\epsilon$. Now $w(2)>0$, and all other required strict signs persist. The $j$ high choices are free locally. This is [1, Theorem 24] with $M=0$.
+
+\newpage
+\heading{3 \quad Checking every card and the sharp boundary}
+\sub{Gap and left boundary}
+Here $i=j=k-1$, $u=k$, $v=n-k+1$, $M=n-2k$. Use $F$ through $u$, $FK$ in the middle and $K$ from $v$ upward. All calls $\gamma$ are starred. Use $\eta=1$ below $u$ and above $v$, zero in the middle, starred at $u$. At $v$ bet surely in the gap and star the bet on the left boundary.
+
+Put $T=2(n-k)/(b+2)$. Give each middle card $K$ probability $(T-k)/M$. Indeed $2k-1\le T<2k$, with equality on the left only, where $k\ge2$. Thus $0<T-k<M$. The internal increments of $w$ are positive since $(T-k)/M<1/(1+b)$, equivalent to $M<k(1+b)$. Also $w(u)=0$ and $w(v)=b(2k-1-T)$. This gives the required strict signs, with the jump from $v-1$ to $v$ negative. All $z$ vanish.
+
+Take $H=k$ in the gap or $h<H<k$ sufficiently close to $k$ on the left. Put $\eta$ on the bottom $gH$ and top $H$ ranks. Here $k-1<gH<k$. Begin with $\gamma$ on the top $(1+g)H$ ranks. By [2, Section 2] the low folds and middle ties are optimal, as are calls from $v$ onward. Decrease the total call mass slightly, keeping it above $\lambda$. This strictly discourages openings. Indeed below the lowest positive call an opening earns less than $-m$. At that call the opening was already strictly worse since its rank is below $v$. Above it the decrease strictly reduces the payoff. Perturb toward the constant vector $1/2$ to make every call interior.
+
+The single independent constraint on the $M$ probabilities is $w(u)=0$, fixing total calls to $T$. The left tie $w(v)=0$ follows automatically. For Player 2 the middle tie fixes the low betting mass at $gH$ given the high mass $H$. This leaves $n$ free calls and one extra parameter only on the left.
+
+\sub{Large bets}
+For $b>2(n-2)$ use $F$ below $n$ and $BFK$ at $n$. Both opposing vectors are zero below $n$ and starred at $n$. Choose $\lambda<\gamma_n<1$ and $0<\eta_n<1$. Choose $K(n)>\lambda$ sufficiently close to one and split the rest between $B,F$. All comparisons off the stated supports are strict, and the ties at the top are automatic.
+
+At equality use $F$ below $n$, $K$ at $n$. All calls are starred and only $\eta_1,\eta_n$ are starred, with the rest zero. Take $\eta_n=1/2,\eta_1=g/4$, $\gamma_n=1-\epsilon/2$ and all other calls $\epsilon$. At $\epsilon=0$ only rank 1 has a competing opening tie, removed by small positive $\epsilon$. The only $w$ ties are at $1,n$, and there are no restrictions from Player 1 plan ties.
+
+\sub{Proof of the cutoff}
+Exactly the ordinary and small-boundary rows satisfy the full description in [1]. Elsewhere the dimensions or supports differ. For $b>1$ the final failures lie in $R_k\le m<U_k$, now including the left endpoint. The last possible index is $J$, and the preceding interval has width greater than two if needed. The first interval always contains a legal integer when $1<b\le4$, including $m=2$ at $b=2$. For $b\le1$ only the strict small row fails. This proves the cutoff on page 2.
+\newpage
+\heading{4 \quad A constant-size test for pure play}
+\sub{Theorem 2 \enspace Exactly when one or both players can avoid mixing}
+If $b\ge2(n-2)$ both players have pure optimal strategies. Elsewhere Player 2 can play purely exactly when $\mu,h$ are both integers. For Player 1 the following test works at \emph{every} $b\le2(n-2)$, including equality.
+
+\panel{Try $d=0$ if $\psi>0$, or $d=0,1,2$ if $\psi=0$. For each candidate set
+\[
+ H=\ce{\frac{2M-b+(2+b)d}{2(1+b)}},\qquad
+ A=2(1+b)H+b-2M-(2+b)d .
+\]
+Accept if some candidate satisfies $A\le 2[\phi=0]$ and $g(j-H)\in\mathbb Z$.}
+
+In the ordinary case an accepted candidate gives the following strategy in increasing rank order, with superscripts denoting repetition and $L_0=g(j-H)$,
+\[
+ B^{L_0}\ F^{u-L_0+M-H+d}\ K^{2H-d+1}\ B^{j-H}.
+\]
+Player 2's criterion follows from the support descriptions. In the ordinary case the post-check bets are fixed and the top-$\lambda$ calls suffice. In the gap and left rows the low fractional bet is forced since $h\le H'\le k$ for the high betting mass $H'$ (page 7). In the small rows the low bet $gj$ is strictly fractional.
+
+\sub{Proof for Player 1}
+In an ordinary pure plan, $K$ at $u$ is impossible. It would require $\phi=0$, hence $u\ge2$, but then $w(u)-w(u-1)=-b$ contradicts the signs. Let $X,H$ count middle and high calls, and $f$ indicate folding at $v$. The signs at $v$ and $v+1$ imply $0\le H-X\le2-f$. Thus $d=H-X+f$ is allowed, and if $\psi>0$ then $f=0$ and $H=X$. At $u$ we have $w(u)=A\ge0$. For $\phi>0$ it must vanish. Otherwise $u\ge2$ and $w(u-1)\le0$ gives $A\le2$. This interval has length less than the step $2(1+b)$, forcing the ceiling in the test. Call balance forces $L_0$ integral.
+
+Conversely the inequalities automatically give $d\le H\le j$. For $d=0$, $H=\ce r$ with $0\le r<j$. For $d>0$ use $M\ge b/2$ to exclude $H<d$ by $A<0$. Here $\psi=0$ and $j-\mu\ge2/(b+2)$. In
+\[
+ A=2(1+b)(H-\mu)+(b+2)(1-d)-2(\phi+\psi)
+\]
+substituting $H\ge j+1$ gives $A>2[\phi=0]$ since $2(1+b)(1+2/(b+2))>b+4$. Also $H-d\le M$ by $A\le2$, and $L_0<u$. Use the displayed plan, with $K$ at $v$. Then $w(u)=A$, $w(v)=bd$. The first high card calls if $d>0$, giving $w(v+1)\le0$. The increments on page 3 give all remaining signs by the order of folds and calls.
+
+In the small rows $M=0$, and none of the permitted expressions for $H$ before rounding is integral, while $\phi>0$ forces exact equality. The small supports also force mixing on rank 2. In the gap and left rows $d=0$ and $r=j+(m-R_k)/(1+b)\in[j,j+1)$. Thus only the left endpoint succeeds, exactly when $T=2k-1$ is integral. Calling the top $T$ after checking works there by [2]. At the zero boundary $H=0,d=0$ works.
+
+\newpage
+\heading{5 \quad Exact arithmetic of the pure-play pattern}
+For irrational $b$ outside the zero regime, $\psi>0$ forces $d=0$. If $\phi>0$, $A=0$ would make $b(2H+1)=2(M-H)$ rational. If $\phi=0$, the formula for $A$ on page 5 gives $|H-\mu|<1$. Thus $H=\mu$ and the irrationality of $g$ forces $j=H$. Now $\psi=2\mu/b<1$ gives $b>2$ and $A=b+2-2\psi>2$, impossible.
+
+\sub{Theorem 3 \enspace Least periods and sharp starting decks}
+For rational $b$ write $g=a/c$ in lowest terms. Put $D=c-a$, $S=c+a$, $e=\gcd(D,S)$, $P=cS/e$, $L=cP$. The eventual least periods in deck size are
+\[
+ \text{Player 1}: L,\qquad \text{Player 2}: P,\qquad
+ \text{both}: \begin{cases}P&b=2,\\L& b\ne2.\end{cases}
+\]
+The sharp starting deck is $2+\ce{b/2}$ for Player 1 and $3+\fl{b/2}$ for Player 2 and the joint event. Here and below a period concerns the yes/no answer, not the game value.
+
+Indeed $h=mD/S$, $\mu=ah/c$. Thus $\mu$ integral implies $h$ integral, and both are integral exactly for $P\mid m$. When $P\mid m$, the test gives $H=\mu,d=1$ or $H=\mu+1,d=2$ with the latter possible only for $b\le2$. Since $c\mid j$, we need $c\mid\mu$ or, when $b\le2$, $c\mid(\mu+1)$. Each is one residue modulo $L$ on $P\mid m$, because $\mu$ steps by $aD/e$, coprime to $c$. The test is $L$-periodic on all integer $m$ by translation of $h,\mu,H$ (the last two shift equally by multiples of $c$). For $m<1+b/2$ we have $i=j=0$ and $-1<r<0$, so the periodic test fails despite pure play. For Player 2 the periodic test fails also at equality. This proves the sharp starts, since any eventual period must preserve the entire periodic tail. For example, at $b=6$ the respective periods are $112,28,112$. Player 1 succeeds eventually on $n\equiv 1,5,14,99,108\pmod{112}$, but only the first of those classes allows both players to play purely.
+
+\textbf{Minimality.} A smaller period would give opposite successful residues $m,-m$ since 0 succeeds. If $\psi>0$, both have $\phi>0$ and $d=0$. Their $M$ values sum to zero, so $A=A'=0$ gives $H+H'=-b/(1+b)$, impossible. If $\psi=0,\phi>0$, their $M$ values sum to $-1$ and $(1+g)(H+H'+1)=d+d'$, yet $c\mid H+H'$ by balance. The remaining joint residues contain an opposite nonzero pair only at $c=2$. At $b=2$ Player 1 succeeds on $m=0,2,6,9\bmod 12$, and translation by 6 fails. The joint period follows from the same argument.
+
+\sub{Listing the residues without scanning $L$ decks}
+Include the joint classes. For $\phi>0$ take $t=S\psi=0,e,\ldots,S-e$, allowed $d$ as on page 5, and $s=H-i$. From $A=0$,
+\[
+ 2c\phi=c(1-d)+Ss-Dt/S,\qquad Z=c(\mu-H)-a\psi=\frac{c(1-d)-Ds-t}{2}.
+\]
+The strict bounds $0<\phi<1$ force $s\in\{0,1,2\}$. Keep these bounds and integral $Z$. Solve $Dj\equiv-Z\pmod{c^2}$ and $Sj\equiv-t\pmod D$. These are precisely $c\mid j-H$ with $H$ integral, and $m=(Sj+t)/D$ integral. After dividing the second congruence by $e$, the moduli are coprime, giving one class modulo $L$ in $O(c)$ total candidates. Conversely these congruences reconstruct $\mu=H+\phi-s$, so every listed class works.
+
+\newpage
+\heading{6 \quad Which additional openings improve the value?}
+Keep the original $b$ for both players and allow Player 1 extra positive opening sizes. The responder sees the size and can only call or fold. The following test uses the base game alone.
+
+\sub{Theorem 4 \enspace Two sizes always witness a gain}
+Let $Q_c$ be the best payoff at rank $c$ against an optimal Player 2 in the original game. The possible vectors $Q$ form a point or a line segment, specified below. Write $r=n-c$ and
+\[
+ \lambda_a=2m/(2+a),\qquad
+ J_a(c)=m-(2+a)\min(r,\lambda_a)+a\max(0,\lambda_a-r-1).
+\]
+The value stays unchanged exactly when a single vector $Q$ satisfies $J_a(c)\le Q_c$ at every rank for every added size $a$. Each size restricts the segment parameter to a closed interval, so an empty intersection is witnessed by one or two sizes. This holds for infinite menus too by compactness and the explicit threshold responses.
+
+\textbf{Proof.} Every optimal opponent concedes $Q_1=-m$ since some optimal first player uses $F$ there. An added size therefore requires at least $\lambda_a$ calls above rank 1. At rank $c$ at most $r$ calls can lie above and at most one at $c$ itself. Thus the opening payoff is at least $J_a(c)$, and calling on the top $\lambda_a$ ranks attains all those minima simultaneously. If the value stays fixed in a finite expansion, an optimal opponent restricted to the original actions must already be optimal, with no profitable deviation on any card. Conversely the same responses cap all openings. For infinite menus a finite witness suffices for strict improvement.
+
+\textbf{The payoff segment.} In the ordinary, gap and left cases set $H=h$, $H=k$ and $H\in[h,k]$, respectively. The supports on pages 3--4 give
+\[
+ Q_c=\begin{cases}
+ -m&c\le u,\\
+ S_c-2gH&u<c<v,\\
+ S_c-2gH+b(H-j)&c=v,\\
+ S_c+b((1+g)H-1-2r)&c>v .
+ \end{cases}
+\]
+On the left, middle indifference fixes the low mass at $gH$. The bottom requires at least $\lambda$ calls and the top requires $b((1+g)H-1)\ge b(\lambda-1)$, so $H\ge h$. Every such $H\le k$ works by [2, Section 2], using calls on the top $(1+g)H$ ranks. In both small rows the fixed payoffs are $-m,S_2-2gj,J_b(c)$ on ranks $1,2,>2$. In the over case $Q_c=S_c$. At the zero boundary $Q_1=-m$, $Q_c=S_c-2t$ for $1<c<n$, and $Q_n=m+bt$, $0\le t\le g$. Indeed $t=\eta_1\le g\eta_n$ by middle folding, and every $t$ works with $\eta_n=\gamma_n=1$ and other calls zero.
+
+\sub{Corollary \enspace A single test for all $a\ge b$}
+Use $C=\max Q_n-m$ over the indicated segment (use $H=k$ on the left). A size $a\ge b$ improves the value exactly when $a(\lambda_a-1)>C$. To prove sufficiency for unchanged value use the listed maximizing endpoint. If $r\ge\lambda_a$ then $J_a=-m$. If $r<\lambda_a\le r+1$, the old opening already pays at least $m-(2+b)r\ge J_a$. Otherwise $J_a=S_c+a(\lambda_a-1)-2ar$. In nonzero regimes the old opening with the specified top calls pays $S_c+C-2br$ there, and in zero regimes $\lambda_a\le1$. This proves simultaneous sufficiency.
+
+In the ordinary and both small cases $C=b(\lambda-1)$. Factoring the difference shows that a larger opening helps precisely for $b<a<4m/(b+2)-2$. For example, with four cards and $b=1$, every added opening strictly between one and two chips helps, while two chips gives no improvement.
+
+\newpage
+\heading{7 \quad Three cards with two independent bet menus}
+Let $\mathcal A$ be Player 1's finite nonempty set of positive openings and $\mathcal R$ the corresponding menu for Player 2 after a check. Both may call or fold facing a bet, with no raises. No common size is required. Define
+\[
+ d=\min(2,\min\mathcal A),\qquad f=\max\left(0,\max_{a\in\mathcal A}\frac{a(2-a)}{2+a}\right),
+ \qquad g_z=\frac z{2+z}.
+\]
+\sub{Theorem 5 \enspace A planar formula and an equilibrium}
+Let $P$ be the convex hull of the origin and $(g_z,zg_z)$ for $z\in\mathcal R$. Then
+\panel{\[
+ \boxed{\displaystyle 6V=\min_{(x,y)\in P}\big[\max(f,y)-\min(d,2x)\big].}
+\]
+Only the consecutive lower edges in increasing order of $z$ are needed. Check their endpoints and intersections with $x=d/2$ and $y=f$.}
+Indeed these points lie on $y=2x^2/(1-x)$, strictly convex for $0\le x<1$. At fixed $x$ the lowest $y$ is sufficient. Write the minimizing point as a mixture of two adjacent vertices, with weights $u_z$ and any remaining weight at the origin. Player 2 calls each opening on the top $4/(2+a)$ ranks. After a check, bet size $z$ with probability $u_z$ on the high card and $g_zu_z$ on the low card, never on the middle. Facing each size, the middle card is indifferent. The three best payoffs are $-2$, $-\min(d,2x)$ and $2+\max(f,y)$, proving the upper bound.
+
+For the lower bound, write the objective as the maximum over $0\le p,q\le1$ of
+\[
+ (1-p)f-(1-q)d+py-2qx .
+\]
+Exchange maximum and minimum by finite minimax on the vertices. Choose $p,q$ maximizing
+\[
+ (1-p)f-(1-q)d-\max\big(0,\max_{z\in\mathcal R} g_z(2q-zp)\big).
+\]
+Take $p=1$ if $f=0$ and $q=1$ if $d=2$, which cannot hurt. Check the high card with probability $p$ and always call. Otherwise open a maximizing size $a$ for $f$ and balance it by opening the low card with probability $(1-p)g_a$, playing $F$ otherwise. Check the middle card with probability $q$, otherwise open the smallest size. Its joint check-call probability against $z$ is $\max(0,2q-zp)/(2+z)$.
+
+Compared with showdown the balanced openings guarantee $(1-p)f$ in total and the middle opening loses at most $(1-q)d$. After a check the opponent's low-card bet changes the payoff by $zp-2q+(2+z)K_z\ge0$, where $K_z$ is the middle check-call mass. A middle bet cannot hurt and a high bet costs $zK_z$. This proves the matching guarantee for unrestricted size-dependent responses.
+
+\sub{Two harmless additions can help together}
+For $b=2$ on three cards, adding $1$ or $1/10$ separately leaves value zero. Adding both gives $6V=1/3-1/10=7/30$. Open the high card for 1, bluff the low card for 1 with probability $1/3$, and open the middle for $1/10$. This proves the two-size bound on page 7 sharp.
+
+\newpage
+\heading{8 \quad Computation, verification and sources}
+\sub{Constructing the three-card strategy}
+The maximization over $p,q$ on page 8 needs only the corners of the unit square and the points on its upper and right sides where
+\[
+ p/q=2(x'-x)/(y'-y)
+\]
+for adjacent vertices $(x,y),(x',y')$ of the lower chain, including the origin. The objective is affine along rays and the penalty changes its maximizing vertex only at these slopes. On each resulting sector an optimum is attained at a vertex. This also covers ties and vanishing probabilities. The code evaluates the penalty by a direct scan.
+
+\sub{Reproduction}
+Run these commands from \texttt{research/kuhn/}. The analytic routines use Python 3.10 or later and its standard library. The separate numerical LP check in the menu test uses SciPy.
+
+\begin{verbatim}
+python3 kuhn_structure.py 14 6
+python3 kuhn_structure.py --test
+python3 kuhn_menu.py 3 2 1/10 1
+python3 kuhn_menu.py --test
+python3 kuhn_menu.py --test-lp    # optional SciPy comparison
+\end{verbatim}
+The structure module's \texttt{faces}, \texttt{interior}, \texttt{pure} and \texttt{residues} give dimensions, a strictly complementary pair, deterministic plans when possible, and least periods with classes of $n$. In \texttt{kuhn\_menu}, \texttt{witness} returns an empty tuple for unchanged value or a sufficient set of added sizes. The function \texttt{three\_cards} returns exact value and both strategies. Pass fractional strings or rational objects for nonintegral inputs.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule Test & Cases checked\\\midrule
+Strict supports, exact ranks, values and pure witnesses & 3,556\\
+Residues in 63 complete periods & 97,957\\
+Exhaustive deterministic plans on both sides, $3\le n\le7$ & 65\\
+Exact two-sided best replies for three-card menu pairs & 8,464\\
+Exact larger-size criterion versus the rankwise test & 1,065\\
+Independent expanded-game minimax LPs, floating point & 805\\\bottomrule
+\end{tabular}
+\end{center}
+Dimensions were checked by taking the rank over the rationals of the payoff differences between supported actions on both sides. The two tie systems have transpose coefficient matrices. The pure-play search exhausts $3^n$ and $4^n$ strategies separately in each small test. The LP comparison uses absolute tolerance $10^{-7}$. These checks support the proofs and do not establish universal validity by themselves.
+
+\sub{Sources and limitations}
+{\small
+[1] J. Kulhia and J. Kuikanm\"aki, \href{https://doi.org/10.5281/zenodo.24950569}{\emph{Kuhn Poker with $n$ Cards and Any Bet Size}}, 7 December 2026, Theorems 4, 5, 24, Lemma 26 and Section 12. The ordinary support construction and the eventual-period question come from this paper.
+
+[2] Accompanying draft, \emph{Finite Kuhn poker for every positive bet}, 13 December 2026, file \texttt{kuhn-cutoff.pdf}. The two notes use the same normalization.
+
+The opening test determines whether the value increases. It does not give the new value for a general larger deck. The independent-menu solution assumes three ranks and no raises. The results have not been independently refereed or machine-formalized.}
+\end{document}

@@ -73,15 +73,27 @@ python3 research/kuhn/check_value_interval.py
 
 The geometric density argument, physical transition existence, Newman leading-constant asymptotic, metric consequences, and logarithmic-law proofs are analytic arguments in their respective notes. Exact polynomial computation checks their finite algebraic inputs; it does not replace those analytic arguments. The retained [publication check record](theory_extensions_verification.json) describes the environment and evidence scope.
 
+## All-deck Kuhn drafts
+
+Run these commands from the repository root. The exact suite is part of `make check`. The optional comparison requires SciPy and uses a numerical minimax LP.
+
+```bash
+make check-kuhn
+make check-kuhn-lp
+make kuhn-drafts
+```
+
+The last command uses pdfLaTeX with the New TX fonts and runs twice per source. It leaves logs in `build/paper/`. See [examples and conventions](../papers/kuhn-all-bets/README.md) and [test coverage](audit-record.md#13-december-2026-all-deck-kuhn-drafts).
+
 ## Compile the manuscripts
 
-With Tectonic installed:
+With Tectonic and pdfLaTeX installed:
 
 ```bash
 make paper
 ```
 
-The build writes logs to `build/paper/` and copies the three PDFs into their respective paper directories. Each standalone source also compiles with two passes of `pdflatex`. The [Diophantine audit](../papers/diophantine-distributions/audits/submission-review.md), [rational-bet Kuhn audit](../papers/rational-bet-kuhn/audits/submission-review.md), and [irrational-bet Kuhn audit](../papers/irrational-bet-kuhn/audits/submission-review.md) document the source checks and independent calculations.
+The build writes logs to `build/paper/` and copies the five PDFs into their respective paper directories. Each standalone source also compiles with two passes of `pdflatex`. The [Diophantine audit](../papers/diophantine-distributions/audits/submission-review.md), [rational-bet Kuhn audit](../papers/rational-bet-kuhn/audits/submission-review.md), and [irrational-bet Kuhn audit](../papers/irrational-bet-kuhn/audits/submission-review.md) document the source checks and independent calculations.
 
 ## Numerical distribution illustration
 

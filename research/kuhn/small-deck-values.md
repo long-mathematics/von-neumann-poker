@@ -4,6 +4,8 @@
 
 For every **real** bet $1<b<2$ the least deck size for the mixed-value formula is **4**. At $b=1$ and $b=2$ it is **3**. On a three-card deck the formula agrees with the value exactly at those two positive bets.
 
+The [13 December drafts](../../papers/kuhn-all-bets/README.md) extend this calculation to all positive real bets and determine the sharp onset for the full optimal sets. The interval argument below remains a separate check.
+
 ## Three cards at all bets
 
 The actual value multiplied by six is

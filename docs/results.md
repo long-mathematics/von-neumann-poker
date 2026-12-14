@@ -12,7 +12,15 @@ For each fixed irrational bet, the deck sizes with first-player loss $W_1(n)$ be
 
 For every irrational $b$, the summed loss is $o(n)$ and its logarithmic upper exponent is $2(\mu(b)-1)/(2\mu(b)-1)$, with value one for Liouville bets. The logarithmic lower exponent is zero. The uniform bound $O_b(n^{2/3})$ holds exactly when $b/(2+b)$ has bounded partial quotients. The proof gives matching upper and lower orders for the maximum on the deck intervals associated to each consecutive pair of convergent denominators. [Irrational-bet Kuhn manuscript](../papers/irrational-bet-kuhn/irrational-bet-kuhn.pdf) · [Mathematical audit](../papers/irrational-bet-kuhn/audits/submission-review.md) · [Two-sided estimate and growth theorem](../research/kuhn/exact-growth.md)
 
-The least deck size for the mixed-value formula is 4 when $1<b<2$ and 3 at either endpoint. The three-card mixed value is explicit for every real bet. [Small decks and exact interval certificate](../research/kuhn/small-deck-values.md)
+### Fixed-bet values, optimal strategies and betting menus
+
+The [all-deck value draft](../papers/kuhn-all-bets/kuhn-cutoff.pdf) extends the [earlier interval proof](../research/kuhn/small-deck-values.md) to every real $b>0$ and integer $n\ge3$. It gives a correction to the extrapolation of [Kulhia and Kuikanmäki, Theorem 2](https://zenodo.org/records/24950569), an equilibrium in each case and the last failure of the uncorrected formula. At $b=29/5$ it fails on 3–7 cards and again at 14. The cutoff is 15.
+
+The [companion draft](../papers/kuhn-all-bets/kuhn-extensions.pdf) characterizes all optimal realization probabilities, their dimensions and the least permanent onset of the source's Theorem 24. It also classifies pure optimality for each player. For rational bets write $b/(b+2)=a/c$ in lowest terms and $P=c(c+a)/\gcd(c-a,c+a)$. The least eventual periods of the **existence** of pure optima are $cP$ for Player 1, $P$ for Player 2, and $cP$ for joint pure play except at $b=2$, when the joint period is $P$. These statements concern zero loss. The separate loss papers study its magnitude.
+
+With no raises, the [menu results](../papers/kuhn-all-bets/kuhn-extensions.pdf#page=7) test whether additional openings improve the value on any deck when the post-check bet stays fixed. On three cards they also give the value and an equilibrium for two independent finite menus. [Examples and code](../papers/kuhn-all-bets/README.md) · [Verification record](audit-record.md#13-december-2026-all-deck-kuhn-drafts)
+
+### Distribution of losses
 
 The normalized first-player loss admits a continued-fraction criterion for tightness under logarithmic weighting. Ordinary prefixes fail to converge for all unbounded-type bets and for a family of quadratic bets. One bounded-type example has no logarithmic law. [Cusp classification](../research/diophantine-extensions/cusp_loss.md)
 

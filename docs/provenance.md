@@ -35,6 +35,8 @@ The [Kuhn growth note](../research/kuhn/exact-growth.md) extends the block const
 
 Conjectures 28 and 29 and the predicted bet-two table are due to Kulhia and Kuikanmäki. The [rational-bet proof](../research/kuhn/rational-periods.md) uses their finite equilibrium, cardwise payoffs, interior optimal strategy of Lemma 26 and bounded-regret estimates of Theorem 27. The reduction of arbitrary betting sets, the bounded-offset residue arguments and the exact evaluation of the eventual bet-two coefficients are developed in the project. The [upstream authors’ record](https://github.com/jaakkokulhia/game-theory-pack/tree/9f577b8de9906895cd86e60296ff2b3e1ee268e2/kuhn) labels the conjectures open. The [sharp-onset sequel](../research/kuhn/sharp-onsets.md) proves the authors’ Table 5 from the first legal decks. It supplies the four-block first-player certificate, the exact three-piece second-player rank formula, and effective finite cutoffs. The project proofs have not been independently peer reviewed.
 
+The [13 December drafts](../papers/kuhn-all-bets/README.md) start from the 7 December preprint, especially its payoff identities, Theorem 2, Theorem 24, Lemma 26 and the questions in §12, together with the [9 December interval result](../research/kuhn/small-deck-values.md). The authors of the source announced [all-deck results on 13 December](https://x.com/jarikuikanmaki/status/2132125005404082403). The project derived its corrections and extensions without a later proof from those authors. The drafts and verification programs were prepared with OpenAI Codex. They have not received independent mathematical review and make no priority claim.
+
 ## Imported research packages
 
 The repository consolidates work developed on 5 December 2026:

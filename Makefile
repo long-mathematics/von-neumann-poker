@@ -1,3 +1,4 @@
+.DEFAULT_GOAL := check
 PYTHON ?= python3
 CXX ?= g++
 CXXFLAGS ?= -O3 -std=c++17
@@ -7,9 +8,20 @@ KUHN_DIR = papers/rational-bet-kuhn
 KUHN_PAPER = rational-bet-kuhn
 IRRATIONAL_KUHN = papers/irrational-bet-kuhn/irrational-bet-kuhn
 
-.PHONY: check check-theory check-numerics paper figures
+KUHN_DRAFTS = papers/kuhn-all-bets
+KUHN_SOLVERS = research/kuhn
 
-check:
+.PHONY: check check-kuhn check-kuhn-lp check-theory check-numerics paper kuhn-drafts figures
+
+check-kuhn:
+	$(PYTHON) $(KUHN_SOLVERS)/kuhn.py --test
+	$(PYTHON) $(KUHN_SOLVERS)/kuhn_structure.py --test
+	$(PYTHON) $(KUHN_SOLVERS)/kuhn_menu.py --test
+
+check-kuhn-lp:
+	$(PYTHON) $(KUHN_SOLVERS)/kuhn_menu.py --test-lp
+
+check: check-kuhn
 	$(PYTHON) scripts/verify_exact.py
 	$(PYTHON) scripts/check_algebraic_bounds.py
 	$(PYTHON) research/attrition/check_concessions.py
@@ -40,7 +52,16 @@ check-numerics: build/quadratic_loss_probe
 	./build/quadratic_loss_probe 1000 > build/quadratic_smoke.json
 	$(PYTHON) scripts/check_numerical_smoke.py build/quadratic_smoke.json
 
-paper:
+kuhn-drafts:
+	mkdir -p build/paper
+	@set -e; for name in kuhn-cutoff kuhn-extensions; do \
+		for pass in 1 2; do \
+			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build/paper $(KUHN_DRAFTS)/$$name.tex; \
+		done; \
+		cp build/paper/$$name.pdf $(KUHN_DRAFTS)/; \
+	done
+
+paper: kuhn-drafts
 	mkdir -p build/paper
 	tectonic --keep-logs --outdir build/paper $(PAPER_DIR)/$(PAPER).tex
 	cp build/paper/$(PAPER).pdf $(PAPER_DIR)/$(PAPER).pdf

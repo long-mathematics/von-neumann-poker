@@ -108,3 +108,14 @@ The [private-value enumeration](../research/attrition/check_concessions.py) repr
 ## 9 December 2026, irrational-bet Kuhn manuscript
 
 The six-page standalone paper derives the density and growth results from the two-sided loss comparison. The [review](../papers/irrational-bet-kuhn/audits/submission-review.md) traces the finite-game inputs to Kulhia and Kuikanmäki, checks the bounds at both post-check boundaries and verifies the convergent-denominator argument. The exact eight-card example gives summed loss $127\sqrt2-178$ at bet $\sqrt2$. The [checker](../papers/irrational-bet-kuhn/audits/check_eight_cards.py) enumerates all 6,561 pure strategies. Hexagon's private build matched the reviewed local PDF in text and rendered pixels on all six pages, and its source checks reported no warnings. The archive and the committed TeX matched the uploaded hashes. The submission receipt assigned version [2612.01000v1](https://hexagonmath.org/2612.01000v1).
+
+## 13 December 2026, all-deck Kuhn drafts
+
+The [value draft](../papers/kuhn-all-bets/kuhn-cutoff.pdf) and [companion draft](../papers/kuhn-all-bets/kuhn-extensions.pdf) use mutually optimal strategies and exact inequalities for the real-parameter arguments. The checks below cover finite samples. They are not independent peer review or proof-assistant verification.
+
+- The [value checker](../research/kuhn/kuhn.py) cleared denominators and evaluated both best-response bounds in 31,096 games across 596 rational bets. It compared the last exceptions with the cutoff, including exact interval endpoints and nearby bets.
+- The [structure checker](../research/kuhn/kuhn_structure.py) verified strict supports, dimensions by exact matrix rank, and values in 3,556 games. It checked 97,957 residues across 63 complete periods and compared the existence tests with exhaustive deterministic searches in 65 games on three through seven ranks.
+- The [menu checker](../research/kuhn/kuhn_menu.py) checked both best replies for 8,464 pairs of independent three-card menus, allowing calls to depend on bet size. It compared the larger-opening shortcut with all ranks in 1,065 cases and verified the two-size example with value $7/180$ per hand.
+- Separately, 805 numerical minimax LPs agreed with the predicted effect of adding openings at absolute tolerance $10^{-7}$. Of these, 618 gave strict improvement. This comparison is floating-point evidence only.
+
+[Reproduction commands](reproduction.md#all-deck-kuhn-drafts)
