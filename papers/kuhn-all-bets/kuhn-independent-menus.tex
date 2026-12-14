@@ -1,0 +1,270 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.92in,bottom=0.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{teal}{HTML}{006861}
+\definecolor{pale}{HTML}{E9F4F1}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Independent betting menus in finite Kuhn poker}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}FINITE KUHN POKER}
+\fancyhead[R]{\small\sffamily\color{teal}Research note \quad 13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Independent betting menus}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\color{ink}\Large\bfseries #1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{teal}\large\bfseries #1\par}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\raggedbottom
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\sumlo}{\sum_{d<i}}
+\begin{document}
+{\color{ink}\LARGE\bfseries Independent betting menus in finite Kuhn poker\par}
+{\large\color{teal}A value formula, two optimal strategies and the number of necessary sizes\par}
+
+Deal two distinct ranks uniformly from $0,\ldots,m$, where $m=n-1$ and $n\ge2$. Each player antes one. Player 1 checks or bets $a\in A$. After a check, Player 2 checks or bets $z\in R$. The size is observed, and the only responses are fold and call. A fold pays the bettor one net chip. At showdown the higher card wins one plus the amount called. The menus are independent finite sets of positive reals, possibly empty. Page 7 treats infinite menus.
+
+\sub{Theorem 1 \enspace A common calling parameter and one polygon}
+Write $V$ for Player 1's net chips per deal and $W=n(n-1)V$. Put $g(t)=t/(2+t)$. In each summand indexed by $i$, write $r=m-i$ for the number of higher cards. For $A\ne\varnothing$ put $a_0=\min A$ and define
+\[
+ E_i(s)=\max\left\{2(r-s),-a_0r,\ \max_{a\in A}\big[2g(a)s-a(2r+1)\big]\right\}.
+\]
+Use $E_i=-\infty$ for an empty opening menu. Take $C_R$ to be the convex hull of $(0,0)$ and all $(g(z),z)$ with $z\in R$.
+\panel{Choose one point $(x_d,y_d)\in C_R$ per rank and set $B=\sum_d x_d$. Then
+\[
+\boxed{\displaystyle W=\min_{\substack{0\le s\le m\\(x_d,y_d)\in C_R}}
+  \sum_{i=0}^m\max\left\{E_i(s),-2i,-2B+2\sumlo y_d+y_i\right\}.}
+\]
+Both players have explicit strategies attaining this value. Pages 2 and 3 construct them.}
+
+\sub{A linear program with at most $3n+1$ variables}
+The vertices lie on the strictly convex curve $y=2x/(1-x)$. Decreasing any $y_d$ can only help the minimizer. Use just the lower boundary, interpolating between adjacent sizes including zero. For consecutive $u<v$ in $\{0\}\cup R$ impose
+\[
+ y_d\ \ge\ \tfrac12(2+u)(2+v)x_d-\tfrac12uv,\qquad
+ 0\le x_d\le g(\max R).
+\]
+For $R=\varnothing$ set $x_d=y_d=0$. One upper bound variable per summand, the $2n$ coordinates and $s$ suffice, with $O(n(1+|A|+|R|))$ inequalities. Prefix sums can be maintained recursively. A rational input admits rational optimal play.
+
+\lab{How much of the three-card solution survives?} The opening sizes still share one parameter. The reply menu now enters through a copy of the same polygon at each rank. Eight cards already allow three indispensable openings and six indispensable bets after a check. In general the number required can grow linearly with $n$ for either seat.
+
+\newpage
+\heading{2 \quad Building Player 2's strategy}
+Use gains relative to showdown. On card $i$ the showdown sum is $S_i=2i-m$, and $\sum_i S_i=0$. A mass of $c$ top cards means filling the ranks from the top down, one unit per rank with a fractional last unit. Superscripts $-$ and $+$ on a vector denote its sums strictly below and strictly above the rank under discussion.
+
+\sub{Facing an opening}
+Given a minimizing solution, call size $a$ on the top $C_a=2s/(2+a)$ cards. If $c$ is this vector of calls, the gain from opening on $i$ equals
+\[
+  2r+a c^--(2+a)c^+
+  =\max\{2(r-s),-ar,2g(a)s-a(2r+1)\}.
+\]
+The three expressions apply in order as $C_a$ runs up to $r$, from $r$ to $r+1$, and above $r+1$. Maximizing over $a$ gives $E_i(s)$.
+
+\sub{After a check}
+Express the polygon points by weights $H_{dz}\ge0$ with $\sum_z H_{dz}\le1$, $x_d=\sum_z g(z)H_{dz}$ and $y_d=\sum_z zH_{dz}$. These are provisional value bets. We need room for $B$ units of bluffs.
+
+\lab{Sort.} Treat idle capacity as size zero and pack the largest sizes on the highest ranks, splitting masses at rank boundaries. This preserves $B$ and minimizes every prefix sum of the $y_d$. The term $2\sumlo y_d+y_i$ is the sum of two successive prefixes.
+
+\lab{Trim.} While the lowest occupied rank $d$ satisfies $B>d$, remove mass $\delta=\min\{H_{dz},(B-d)/g(z)\}$ of its smallest occupied size $z$. Update all quantities. For $i<d$ the last entry of the maximum stays at most $-2i$, since the new $B$ is at least $d$. At $i=d$ its change is $(2g(z)-z)\delta\le0$, and above $d$ it is $(2g(z)-2z)\delta\le0$. Each step finishes the procedure or exhausts an entry. The objective has not increased.
+
+\lab{Bluff.} Write $H_z=\sum_d H_{dz}$. Add $g(z)H_z$ bluffs of each size, packing the bottom $B$ cards consecutively in any size order. This fits strictly below the first value rank. With no value bets simply check throughout.
+
+\sub{Checking the guarantee}
+Let $\eta_z$ be the resulting probability vector for betting $z$. Player 1's best gain from checking is $\sum_z\max\{-2\eta_z^-,z(\eta_z^--\eta_z^+)\}$. Below the first value rank, folding is optimal since $\eta_z^-\le g(z)H_z$ and $\eta_z^+\ge H_z$. This gives $-2\min(i,B)$. From the first value rank up, both inequalities reverse, so calling is optimal. Using $z(g(z)-1)=-2g(z)$ gives $-2B+2\sumlo y_d+y_i$. The best check gain is thus the maximum of the last two entries in Theorem 1, proving the upper bound.
+
+\newpage
+\heading{3 \quad Building Player 1's strategy}
+\sub{The dual formula}
+Allow $s$ to range over the real line. Clamping a negative $s$ to zero cannot hurt the minimum since the value lines there lie below $-a_0r$. Clamping $s>m$ to $m$ lowers the value lines and leaves the bluff line at $-2i$.
+
+At each rank choose nonnegative weights $\alpha_i,\beta_i,(\gamma_{ia})_{a\in A},f_i,p_i$ summing to one. They weight the entries in Theorem 1 in order, expanding $E_i$. Omit the first three groups when $A$ is empty. Impose the single balance equation
+\[
+ \sum_i\alpha_i=\sum_{i,a}g(a)\gamma_{ia}.
+\]
+Put $P=\sum_i p_i$, $k_d=2\sum_{i>d}p_i+p_d$ and $L_d=\max(\{0\}\cup\{2Pg(z)-zk_d:z\in R\})$.
+\panel{The dual maximizes
+\[
+\sum_i \left[2r\alpha_i-a_0r\beta_i-\sum_{a\in A}a(2r+1)\gamma_{ia}-2i f_i\right]-\sum_d L_d .
+\]}
+Indeed the upper bound variables give the unit sums and the free $s$ gives balance. Minimizing the remaining $-2Px_d+k_d y_d$ over each polygon gives $-L_d$ at a vertex. Finite linear programming duality gives equality of the two optima.
+
+\sub{Openings}
+Open $\gamma_{ia}$ at $a$ and $\beta_i$ at $a_0$. Distribute the bluff mass $\alpha_i$ over the sizes in proportion to $g(a)\sum_j\gamma_{ja}$, skipping this step for zero mass. For arbitrary opposing call probabilities $c$ at size $a$ with sum $C_a$, the opening gain on page 2 is at least each of
+\[
+ 2r-(2+a)C_a,\qquad -ar,\qquad a C_a-a(2r+1).
+\]
+Use $c^+\le r$ and $c^-\ge C_a-1-r$ for the last bound. Apply these bounds to bluffs, cheapest openings and value bets respectively. The $C_a$ terms cancel separately for every size.
+
+\sub{Checks}
+Check and fold with mass $f_i$, losing at most $2i f_i$ relative to showdown. Also check with mass $p_i$. Against $z$, call on the highest $T=2P/(2+z)$ units of $p$, filling downwards with capacities $p_i$. Denote these joint call masses by $K_i$. The conditional call probability is $K_i/(p_i+f_i)$ whenever the denominator is positive.
+
+Against a bet on rank $d$, the gain on the $p$ part is
+\[
+ z(K^+-K^-)-2(p^+-K^+).
+\]
+If $K^+=T$ this is $2P-2p^+\ge0$. If $K^+<T$ and $K^-=0$, it is $zp^+\ge0$. Otherwise $K^+=p^+$ and $K_d=p_d$, giving $z(k_d-T)\ge-L_d$. A check back costs zero. This proves the dual guarantee against every play and completes the proof of Theorem 1.
+
+\newpage
+\heading{4 \quad How many sizes can matter?}
+\sub{Theorem 2 \enspace Linear support bounds}
+There is an equilibrium using at most
+\[
+ \boxed{\ \min\{n,\lfloor (n-1)/2\rfloor+2\}\ \text{opening sizes}
+ \qquad\text{and}\qquad 2(n-1)\ \text{sizes after a check}.\ }
+\]
+These counts concern distinct bets across the whole deck. Players still respond to every legal bet, including those their opponent never uses.
+
+\lab{Openings.} Fix optimal $p$ in the dual, then take a basic optimal solution for the remaining variables. The $n$ unit sums and balance allow at most $n+1$ positive entries. A positive $\gamma$ requires at least one positive $\alpha$, and all bluff sizes already occur among the $\gamma$ entries. This gives the bound $n$, including the cheapest opening. With no $\gamma$, at most one size is used.
+
+For the sharper estimate, pair this solution with a primal optimum. If $\gamma_{ia}>0$ for $a>a_0$, equality of that value line with the card maximum requires it to be at least the value line at $a_0$. Subtracting and dividing by $a-a_0$ gives
+\[
+ 2r+1\le \frac{4s}{(2+a_0)(2+a)}<m .
+\]
+Only $\lfloor m/2\rfloor$ ranks qualify. Among ranks with $p_i<1$, at most one can split between two positive remaining variables, and none can split three ways. Indeed ranks with $p_i=1$ can be removed before counting the independent equations. This leaves at most one additional nonminimum size, plus $a_0$.
+
+\lab{Bets after a check.} After sorting and trimming on page 2, replace each remaining point by its lower boundary point with the same $x_d$. This preserves $B$ and the occupied ranks, and can only decrease the objective. Each occupied rank uses at most two adjacent sizes, and rank zero is unoccupied. Pack the bluffs using these same sizes.
+
+\sub{Testing menu expansions}
+Expanding only $A$ leaves $W$ unchanged precisely when some old minimizer keeps all new opening lines, including the updated cheapest price, below or equal to the old card maxima. Expanding only $R$ leaves $W$ unchanged precisely when some old dual optimum incurs no increase in any $L_d$. Both follow by monotonicity and attainment in the two formulas. A violation at a single selected optimum may be inconclusive.
+
+If a one-sided expansion improves the owner's value, keeping just the new sizes used by the corresponding optimal strategy preserves the whole improvement. Theorem 2 bounds their number. If both menus expand and the value moves, enlarging only the benefiting side's menu gives at least that much movement in its favor. These are bounds for arbitrary baselines. The earlier two-addition test [1] concerns a single common starting bet.
+
+\newpage
+\heading{5 \quad A family requiring linearly many bets}
+Call a size \emph{essential} when deleting it strictly hurts the owner. Then every optimal strategy for that owner must use the size. A strategy omitting it would keep its guarantee in the smaller game.
+
+\sub{Theorem 3 \enspace No uniform bound for either player}
+For either choice of seat there are games with both menus finite, nonempty and rational in which that seat has $(3/7+o(1))n$ essential sizes as $n\to\infty$. The two constructions are separate. We make no claim that $3/7$ is best possible.
+
+\lab{Start with one bettor.} For $R=\varnothing$ Theorem 1 minimizes over $0\le s\le m$ the sum over $r=0,\ldots,m$ of
+\[
+ \max\left\{0,\,2(r-s),\,\sup_{a\in A}\big[2g(a)s-a(2r+1)\big]\right\}.
+\]
+First use all $a>0$ as a design device. The positive part of the supremum equals $2\pos{\sqrt{s}-\sqrt{2r+1}}^2$ by differentiation. When positive it is attained uniquely at
+\[
+ a_r=2\sqrt{s/(2r+1)}-2 .
+\]
+The bluff and value terms cannot both be positive. Let $s_*$ minimize this continuum sum. Keep exactly the $a_r$ computed at $s_*$ for $2r+1<s_*$. This finite menu has the same minimum. Indeed the value terms retain their tangents at $s_*$, including zero slope at equality, and the bluff terms retain both one-sided slopes. The convex sum therefore still has a minimum there, also at a domain endpoint. Deleting any selected size strictly lowers its own rank's term at $s_*$ and cannot raise any other term. All are essential.
+
+\lab{Count.} Set $s=mx$. Dividing the sum by $m^2$ gives Riemann sums converging uniformly for $0\le x\le1$ by joint continuity on the unit square. The limit is
+\[
+ \int_x^1 2(t-x)\,dt+\int_0^{x/2}2(\sqrt{x}-\sqrt{2t})^2\,dt
+ =(1-x)^2+x^2/6 .
+\]
+Its unique minimum is $1/7$ at $6/7$. Thus $s_*/m\to6/7$ and the number of selected ranks is $s_*/2+O(1)$. For each fixed deck, strict deletion gaps persist under small rational perturbations by continuity of finite game values in their payoff entries.
+
+\lab{Embed either seat.} For Player 2 use this menu as $R$ and a single opening $a\ge 2(n-2)$, $a>0$. Calling just with the top card holds every lower opening to at most $-m$, and the top to $m$. Checking can always match these bounds on each rank, so the value is the negative of the one-bettor value, also after any deletion.
+
+For Player 1 use the menu as $A$ and a single large $z$ as $R$. With probability $1-\epsilon$ use a one-bettor optimum and fold after checks. Otherwise always check and call only on top. Against each lower opposing rank a bet improves the check payoff by at least $\epsilon z-2(n-2)$, and against the top it changes nothing. Choose $\epsilon$ so that $\epsilon W_A$ is smaller than every deletion gap and then take $z\ge2(n-2)/\epsilon$. The guarantee is $(1-\epsilon)W_A$, where $W_A$ is the one-bettor sum. Each deletion still permits Player 2 to check back throughout.
+
+\newpage
+\heading{6 \quad Nine essential sizes on eight cards}
+\sub{An exact two-sided example}
+Use $n=8$ and the menus
+\[
+ A=\{3/4,1,3\},\qquad R=\{1/4,1/2,3/4,1,2,3\}.
+\]
+\panel{The first player's net value per deal is
+\[
+ V=-\frac{427949}{9720480}\ \simeq\ -0.0440255 .
+\]
+All three opening sizes and all six sizes after a check occur with positive probability in the computed equilibrium. Every one is essential.}
+
+The table gives the loss to the owner in chips per deal when just that size is removed. For openings this is $V(A,R)-V(A\setminus\{a\},R)$. For bets after a check it is $V(A,R\setminus\{z\})-V(A,R)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}lrr@{}}
+\toprule Decision & Deleted bet & Loss to owner \\\midrule
+Opening & $3/4$ & $752911/33049632$\\
+ & $1$ & $143/88368$\\
+ & $3$ & $352013/29161440$\\\midrule
+After a check & $1/4$ & $11293/16127160$\\
+ & $1/2$ & $3172/29870225$\\
+ & $3/4$ & $5573/10125500$\\
+ & $1$ & $114203/65613240$\\
+ & $2$ & $1/2630$\\
+ & $3$ & $29803/7327180$\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Verification directly from the rules}
+For each of the ten games, the supplied program constructs both strategies and checks their guarantees with exact fractions. Against Player 2, maximize separately on each first card over its opening payoffs and its check payoff, choosing the better of call and fold for each observed size. Against Player 1, minimize separately on each second card over call and fold for each opening, then add the minimum over checking back or betting each possible size.
+
+These tests use the original deal payoffs. In particular the best responses may depend on both rank and size without any threshold restriction. Equality of the two sums divided by $n(n-1)$ certifies the claimed value. The same tests with upper bound $V$ and lower bound $V$ separately describe all optimal strategies. For the on-path test at size $z$, the code checks $\sum_d\eta_{dz}\sum_{i\ne d}q_i>0$, where $q_i$ is the probability of checking on card $i$. This excludes the impossible equal-card deals.
+
+\newpage
+\heading{7 \quad Infinite menus and arbitrarily small openings}
+Allow arbitrary subsets of $(0,\infty)$, with Borel strategies in the relative topology and finite expected stakes on each card. The guarantees below use only finitely many betting sizes and measurable responses to the full menus.
+
+\sub{Theorem 4 \enspace Value, approximation and attainment}
+Theorem 1 holds with infimum in place of minimum, $\inf A$ for $a_0$, supremum over opening sizes and the ordinary convex hull (finite combinations) for $C_R$. For every $\epsilon>0$, each player has an $\epsilon$-optimal strategy with the support bounds on page 4. Compact menus admit exact optimal strategies with those bounds.
+
+\lab{Proof.} Take finite submenus $A',R'$. Extend the resulting strategies to respond to all wagers by the same call rules. For $A'$ use a $\delta$-net from $A$ below $2(n-2)$, including one arbitrary opening if $A$ is nonempty and the net empty. Each of the three gain lines on page 2 is Lipschitz in $a$ with constant at most $2m+1$. For $a\ge2(n-2)$ the call mass is at most one. On a nontop rank the gain is $2(r-s)$, already present. On top it is at most zero, covered by checking. Thus the full opening envelope in the card maxima raises the sum by at most $n(2m+1)\delta$.
+
+For bounded $R$ use a $\delta$-net from $R$. For unbounded $R$ take a large $Z\in R$, include it and cover the part below $Z$. Each penalty line $2Pg(z)-zk_d$ has derivative between $-2n$ and $n$. Its increase above $Z$ is at most $2P(1-g(Z))\le4n/(2+Z)$. Thus the extended Player 1 strategy guarantees at least
+\[
+ W(A',R')-2n^2\delta-\frac{4n^2}{2+Z},
+\]
+omitting the last term for bounded $R$. These are summed units. Empty menus require no approximation. The gap tends to zero. The proposed infimum lies between the guarantees since every finite polygon construction gives an upper bound and the restricted minimizer is feasible with the stated opening error.
+
+For compact menus take convergent subsequences of the bounded lists of betting sizes and their rank masses, together with $s,p,f$ and the opening allocations on page 3. Pad lists with zero weights. The inequalities on pages 2 and 3 pass to the limit by continuity, merging tied sizes. In particular the check gain against Player 2 can only decrease when observed sizes coalesce, since a maximum of sums is bounded by a sum of maxima. This proves attainment.
+
+\sub{Arbitrarily small openings neutralize the second menu}
+If $\inf A=0$, then $E_i(s)\ge0$ everywhere. Choosing all polygon points zero attains the smallest possible objective for each $s$. Consequently
+\[
+ \boxed{W(A,R)=W(A,\varnothing)\quad\text{for every }R.}
+\]
+With all positive real openings, page 5 gives the finite-deck scalar formula and $V\to1/7$. Very small openings let the first player approximate a showdown without giving up the initiative.
+
+\newpage
+\heading{8 \quad When the first player cannot attain the value}
+\sub{Theorem 5 \enspace A sharp distinction at zero}
+Suppose $n\ge3$, $\inf A=0$ and $R\ne\varnothing$. Then Player 1 has no optimal strategy, even allowing randomization over infinitely many sizes. Player 2 attains the value by using a minimizing $s$ in the one-bettor formula, calling as on page 2 and always checking back. Such an $s$ exists since the summed envelope is continuous on $[0,m]$ (all slopes are bounded).
+
+\lab{Locate two forced actions.} A minimizer satisfies $s\ge2$. Indeed for $0\le s<2$ at least the bottom bluff term decreases at rate two. Only the top card can have a positive value term there. A size with a positive top term satisfies $a<2s-2<2$, so the top envelope increases at rate at most one. The sum is strictly decreasing up to two.
+
+At the top, some sufficiently small opening has strictly positive gain since $s>1$. Now consider the card with $r=\lceil(s-1)/2\rceil$ higher cards. It is strictly interior, since $1\le r\le m-1$. Here $r<s$ and $2r+1\ge s$, so every positive opening has strictly negative gain by the three lines on page 2. Checking gives zero gain.
+
+\lab{Exploit the forced check.} Any optimal Player 1 must attain the card maximum almost surely on every rank against the stated Player 2 strategy. Thus the top never checks and the interior card always checks. Fix any $z\in R$. If any checking card calls $z$ with positive joint probability, betting $z$ on the top card after a check strictly improves Player 2's result. Every caller loses an extra $z$ and every folder does as before. Otherwise bet $z$ on the bottom card after a check. Every possible opponent folds, including the forced interior checker who would have won at showdown. Either deviation contradicts optimality.
+
+\sub{All positive real sizes \enspace An explicit finite calculation}
+For $A=(0,\infty)$ the sum on page 5 needs only a finite list of candidates. Test all integers $0,\ldots,m$. On each interval $(j,j+1)$ let $D=\{r:2r+1\le j\}$ and $h=|D|$. The derivative divided by two is
+\[
+ h-(m-j)-\frac{\sum_{r\in D}\sqrt{2r+1}}{\sqrt{s}} .
+\]
+If $h>m-j$, also test $s=(\sum_{r\in D}\sqrt{2r+1}/(h-m+j))^2$ when interior. This exhausts the possible minima.
+
+\lab{Three cards.} The minimum occurs at $s=2$ and $6V=6-4\sqrt2$ for every $R$. Open $a=2(\sqrt2-1)$ on top, balance by bluffing with probability $g(a)$ on the bottom and fold after bottom checks. Opening $\delta>0$ in the middle gives a summed guarantee of at least $6-4\sqrt2-\delta$. For nonempty $R$, Theorem 5 shows that the gap can approach zero but cannot vanish.
+
+\newpage
+\heading{9 \quad Implementation and checks}
+\sub{Solving finite rational games}
+The standard-library Python solver uses a rational simplex tableau for the dual on page 3, eliminating $f_i$ and bounding each $L_d$ by linear inequalities. It starts with the cheapest opening if available and no bets after a check. After each solve it adds violating sizes for either player. Both searches maximize $2w g(t)-kt$ with $w,k\ge0$. For adjacent $u<v$ the value increases precisely when $4w>k(2+u)(2+v)$. Binary search therefore suffices on each sorted menu. If neither side violates its bound, the guarantees agree on the full menus. Otherwise the finite submenus grow. This is a termination argument, with no polynomial pivot bound claimed.
+
+\begin{verbatim}
+python3 kuhn_any_menus.py 8 3/4,1,3 1/4,1/2,3/4,1,2,3
+python3 check_any_menus.py
+python3 check_any_menus.py --lp
+\end{verbatim}
+Run these commands from \texttt{research/kuhn/} with Python 3.10 or later. A dash denotes an empty menu. Rows run low to high. Divide joint check-call probabilities by the check probability for conditional play. The optional SciPy comparison uses a separate unrestricted linear program. Its values matched within $10^{-8}$ on all 1,280 pairs of subsets of $\{1/4,1,2,5\}$ across $2\le n\le6$ and 120 seeded rational cases. Each solve also checks both best responses exactly.
+
+\sub{Cross-check against the three-card solution}
+For $n=3$ with both menus nonempty, set $d=\min(2,\min A)$ and $F=\max(\{0\}\cup\{a(2-a)/(2+a):a\in A\})$. The earlier planar solution [1] gives a second route to the value,
+\[
+ 6V=\min_{(u,v)\in\operatorname{conv}(\{(0,0)\}\cup\{(g(z),zg(z)):z\in R\})}
+ \left[\max(F,v)-\min(d,2u)\right].
+\]
+On the lower boundary it suffices to test vertices and crossings of $u=d/2$ and $v=F$. The exact suite compares this calculation with Theorem 1 for all 1,681 ordered pairs of one-, two- or three-element subsets of $\{1/10,1/2,4/5,1,3,7\}$. All values agree.
+
+\sub{Relation to earlier results}
+{\small
+[1] \href{https://github.com/long-mathematics/von-neumann-poker/blob/main/papers/kuhn-all-bets/kuhn-extensions.pdf}{Earlier project note on fixed bets and menu extensions}, sections 6--7. The three-card polygon uses $(g(z),zg(z))$. Theorem 1 uses $(g(z),z)$ because it keeps the common bluff term separate.
+
+[2] J. Kulhia and J. Kuikanm\"aki, \href{https://doi.org/10.5281/zenodo.24840890}{\emph{Solutions to Twenty-Eight Problems on von Neumann Poker}}, Theorem 45, and the \href{https://github.com/long-mathematics/von-neumann-poker/blob/main/research/newman/newman_extension_notes.md}{project's Newman notes} concern the one-bettor integer-menu setting. See also their \href{https://doi.org/10.5281/zenodo.24950569}{fixed-bet Kuhn analysis}. This draft makes no priority claim. The proofs have not been refereed or formally verified.}
+\end{document}

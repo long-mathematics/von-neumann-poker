@@ -37,6 +37,8 @@ Conjectures 28 and 29 and the predicted bet-two table are due to Kulhia and Kuik
 
 The [13 December drafts](../papers/kuhn-all-bets/README.md) start from the 7 December preprint, especially its payoff identities, Theorem 2, Theorem 24, Lemma 26 and the questions in §12, together with the [9 December interval result](../research/kuhn/small-deck-values.md). The authors of the source announced [all-deck results on 13 December](https://x.com/jarikuikanmaki/status/2132125005404082403). The project derived its corrections and extensions without a later proof from those authors. The drafts and verification programs were prepared with OpenAI Codex. They have not received independent mathematical review and make no priority claim.
 
+The [independent-menu draft](../papers/kuhn-all-bets/kuhn-independent-menus.pdf) extends the project's [three-card solution](../papers/kuhn-all-bets/kuhn-extensions.pdf#page=8) to uniform distinct ranks and arbitrary positive menus without raises. Kulhia and Kuikanmäki's [Theorem 45](https://zenodo.org/records/24840890) treats the related one-bettor integer menu. The draft derives the two-player reduction from the deal payoffs and uses real stakes to construct the support lower bounds. The draft and exact solver were developed with OpenAI Codex and await independent review.
+
 ## Imported research packages
 
 The repository consolidates work developed on 5 December 2026:

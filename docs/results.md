@@ -20,6 +20,10 @@ The [companion draft](../papers/kuhn-all-bets/kuhn-extensions.pdf) characterizes
 
 With no raises, the [menu results](../papers/kuhn-all-bets/kuhn-extensions.pdf#page=7) test whether additional openings improve the value on any deck when the post-check bet stays fixed. On three cards they also give the value and an equilibrium for two independent finite menus. [Examples and code](../papers/kuhn-all-bets/README.md) · [Verification record](audit-record.md#13-december-2026-all-deck-kuhn-drafts)
 
+The [independent-menu draft](../papers/kuhn-all-bets/kuhn-independent-menus.pdf) solves the no-raise game on $n\ge2$ distinct ranks. For finite positive menus $A$ and $R$, either possibly empty, one calling parameter and one polygon point per rank give a linear program with at most $3n+1$ variables. The proof constructs both strategies. The [exact solver](../research/kuhn/kuhn_any_menus.py) takes rational stakes and checks both unrestricted best responses. The number of distinct sizes required can grow linearly with $n$ for either seat. The [eight-card example](../papers/kuhn-all-bets/kuhn-independent-menus.pdf#page=6) requires three openings and six bets after a check in the same game.
+
+[Theorems 4–5](../papers/kuhn-all-bets/kuhn-independent-menus.pdf#page=7) extend the value formula to arbitrary positive menus with finite expected stakes. Compact menus admit optimal strategies. If $\inf A=0$, the value equals the one-bettor value for every $R$. For $n\ge3$ and nonempty $R$, Player 1 then has no optimal strategy. With all positive real openings the per-hand value tends to $1/7$. The integer-menu limit below uses a different set of stakes.
+
 ### Distribution of losses
 
 The normalized first-player loss admits a continued-fraction criterion for tightness under logarithmic weighting. Ordinary prefixes fail to converge for all unbounded-type bets and for a family of quadratic bets. One bounded-type example has no logarithmic law. [Cusp classification](../research/diophantine-extensions/cusp_loss.md)
